@@ -2,7 +2,7 @@
 //ff:what OnceDone — reports whether a once-guarded do has already fired successfully
 package tango
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // OnceDone reports whether the once guard identified by key has already been
 // marked (via OnceMark) on ctx. Keys follow the codegen convention

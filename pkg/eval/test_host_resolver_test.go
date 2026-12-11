@@ -2,7 +2,7 @@
 //ff:what hostResolver — a fakeResolver whose x.Has predicate holds when ctx "x" is "1" and x.Specs reports the Spec count
 package eval
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // hostResolver returns a fakeResolver with two host predicates: `x`.`Has`
 // holds when ctx key "x" is "1" (evidence: the value), and `x`.`Specs` holds

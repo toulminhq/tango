@@ -2,7 +2,7 @@
 //ff:what Resolver — host lookup of rule predicate functions by alias/name
 package eval
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // Resolver resolves the host rule function of a tango:Rules declaration
 // (“ `n` uses `alias`.`F` “). The bool reports whether the reference

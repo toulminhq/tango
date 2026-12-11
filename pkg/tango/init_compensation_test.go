@@ -5,7 +5,7 @@ package tango
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func TestInitCompensation(t *testing.T) {

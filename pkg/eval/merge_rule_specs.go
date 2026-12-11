@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // mergeRuleSpecs returns owned followed by every supplied Spec whose name is not

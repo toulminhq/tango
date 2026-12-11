@@ -2,7 +2,7 @@
 //ff:what PushCompensation — arms one compensation closure on the current pass's stack
 package tango
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // PushCompensation arms fn to run during Compensate, called by a `do` handler
 // immediately after its action succeeds. If InitCompensation was never called on

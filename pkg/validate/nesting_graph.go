@@ -2,7 +2,7 @@
 //ff:what nestingGraph — TGV-020 nesting depth as a toulmin graph: too deep, except an array element object
 package validate
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // nestingGraph declares the nesting-depth rule of a do or rule argument
 // value (DIAGNOSTICS.ko.md TGV-020): containerTooDeep claims a violation and

@@ -8,7 +8,7 @@ import (
 )
 
 func TestHelperImports(t *testing.T) {
-	const tm = "github.com/toulminhq/toulmingo/pkg/toulmin"
+	const tm = "github.com/toulminhq/toulmin/go/pkg/toulmin"
 	cases := []struct {
 		f    genFlags
 		want []string

@@ -33,9 +33,9 @@ func TestResolveAliasImport(t *testing.T) {
 	})
 
 	t.Run("keyword alias is imported under its pkg-suffixed name", func(t *testing.T) {
-		doc := &ast.Document{Sees: []ast.See{{Alias: "error", Package: "github.com/toulminhq/tangostd/errors"}}}
+		doc := &ast.Document{Sees: []ast.See{{Alias: "error", Package: "github.com/toulminhq/tangostd/go/errors"}}}
 		spec := resolveAliasImport(doc, "error", nil)
-		if spec.Alias != "errorpkg" || spec.Path != "github.com/toulminhq/tangostd/errors" {
+		if spec.Alias != "errorpkg" || spec.Path != "github.com/toulminhq/tangostd/go/errors" {
 			t.Errorf("spec = %+v", spec)
 		}
 	})

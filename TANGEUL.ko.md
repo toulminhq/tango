@@ -198,7 +198,7 @@ JSON 목록은 정확히 문자열 배열만 허용한다. 빈 배열은 유효�
 
 ### 규칙 (tango:규칙)
 
-**판정은 세 층으로 나눈다.** 원자 판정은 규칙 함수(Go 호스트 함수)가 하고, 조합(근거·반박·예외·무효다·배제한다·다른 사안 `판정`)은 사안이 하고, 결론은 evaluate가 낸다. 규칙 절은 원자 판정 하나하나에 이름을 붙이고 그 함수와 기준·근거를 선언하는 곳이다 — 조건식(비교·논리·경로·한정사)을 쓰는 문법은 없다. 비교 같은 흔한 원자 판정은 tangostd의 `expression` 패키지(`github.com/toulminhq/tangostd/expression`)의 규칙 함수를 쓴다.
+**판정은 세 층으로 나눈다.** 원자 판정은 규칙 함수(Go 호스트 함수)가 하고, 조합(근거·반박·예외·무효다·배제한다·다른 사안 `판정`)은 사안이 하고, 결론은 evaluate가 낸다. 규칙 절은 원자 판정 하나하나에 이름을 붙이고 그 함수와 기준·근거를 선언하는 곳이다 — 조건식(비교·논리·경로·한정사)을 쓰는 문법은 없다. 비교 같은 흔한 원자 판정은 tangostd의 `expression` 패키지(`github.com/toulminhq/tangostd/go/expression`)의 규칙 함수를 쓴다.
 
 규칙 섹션은 판정 구현과 판정 입력의 정본이다. 필요한 기준과 근거는 규칙 선언에 둔다. 사안은 동명 규칙에 역할·레벨·가중치만 부여한다. 규칙 하나를 여러 사안에 서로 다른 역할·레벨·가중치로 묶을 수 있다.
 
@@ -216,7 +216,7 @@ JSON 목록은 정확히 문자열 배열만 허용한다. 빈 배열은 유효�
 - `계정 행 있음` 은 {value: 맥락["users"]} 을 기준으로 하는 `expression`.`IsNotEmpty` 쓰는 규칙이다
 ```
 
-(참조 절에 `` `expression` 은 `github.com/toulminhq/tangostd/expression` 에서 참조한다 `` 를 선언한다.) `expression` 함수의 입력은 모두 `any`다: `IsEmpty`/`IsNotEmpty`·`IsTrue`/`IsNotTrue`는 `value`, `Equals`/`NotEquals`·`IsGreaterThan`/`IsNotGreaterThan`·`IsLessThan`/`IsNotLessThan`·`IsAtLeast`/`IsNotAtLeast`·`IsAtMost`/`IsNotAtMost`는 `value`·`target`, `IsIn`/`IsNotIn`은 `value`·`list`를 받는다. 정의 목록(`` `x` 는 ["a", "b"] 을 뜻한다 ``)을 `IsIn`의 `list`에 잇는 방법은 아직 정하지 않았다 — 지금은 `list`에 배열 리터럴을 쓴다.
+(참조 절에 `` `expression` 은 `github.com/toulminhq/tangostd/go/expression` 에서 참조한다 `` 를 선언한다.) `expression` 함수의 입력은 모두 `any`다: `IsEmpty`/`IsNotEmpty`·`IsTrue`/`IsNotTrue`는 `value`, `Equals`/`NotEquals`·`IsGreaterThan`/`IsNotGreaterThan`·`IsLessThan`/`IsNotLessThan`·`IsAtLeast`/`IsNotAtLeast`·`IsAtMost`/`IsNotAtMost`는 `value`·`target`, `IsIn`/`IsNotIn`은 `value`·`list`를 받는다. 정의 목록(`` `x` 는 ["a", "b"] 을 뜻한다 ``)을 `IsIn`의 `list`에 잇는 방법은 아직 정하지 않았다 — 지금은 `list`에 배열 리터럴을 쓴다.
 
 **조합은 사안이 한다.** 여러 원자 판정을 "그리고·또는·아니다"로 묶는 일은 사안의 일반·반박·예외 규칙과 무효다·배제한다 간선, 다른 사안의 `판정`으로 쓴다(§사안). 한정사("하나라도", "모두")도 사안 조합(toulmin 그래프)으로 표현한다. 목록 원소마다 판정하는 사안 꼴은 결정 대기다.
 
@@ -226,7 +226,7 @@ JSON 목록은 정확히 문자열 배열만 허용한다. 빈 배열은 유효�
 
 `기준으로 하는`과 `근거로 하는`은 판정(술어)의 속성이므로 규칙 선언에 속한다. 그 규칙을 인용하는 사안은 이 속성을 되풀이하지 않는다.
 
-- **실행 바인딩** — 술어 실행은 **엔진(`github.com/toulminhq/toulmingo/pkg/toulmin`)에 내장되어 있지 않다.** 구현은 **참조 평가기**(`eval`)를 제공한다: 소비자가 문서를 읽고 호스트 함수 `Resolver`를 주입하면, `tango:규칙` 항목마다 그 규칙의 기준 Spec을 받는 `func(toulmin.Context, toulmin.Specs) (float64, any)`가 바인딩된다. 별칭 없는 함수 이름은 먼저 같은 이름의 문서 규칙으로, 없으면 `Resolver`로 해석한다. 다른 경로는 코드 생성기(`gen`)다: 사안 그래프마다 호스트 함수를 직접 등록한다.
+- **실행 바인딩** — 술어 실행은 **엔진(`github.com/toulminhq/toulmin/go/pkg/toulmin`)에 내장되어 있지 않다.** 구현은 **참조 평가기**(`eval`)를 제공한다: 소비자가 문서를 읽고 호스트 함수 `Resolver`를 주입하면, `tango:규칙` 항목마다 그 규칙의 기준 Spec을 받는 `func(toulmin.Context, toulmin.Specs) (float64, any)`가 바인딩된다. 별칭 없는 함수 이름은 먼저 같은 이름의 문서 규칙으로, 없으면 `Resolver`로 해석한다. 다른 경로는 코드 생성기(`gen`)다: 사안 그래프마다 호스트 함수를 직접 등록한다.
 
 #### 규칙 인자 — 기준절의 `{…}`
 
@@ -408,7 +408,7 @@ verdict = 2 · q · a_eff / (1 + S) − 1
   4. `응시 가능` 이면 한 번만 {exam: 맥락["exam"]} 로 `시험`.`Start` 해서 {session: 맥락["session"]} 에 쓴다
 ```
 
-`error` 는 참조 절에 `` `error` 는 `github.com/toulminhq/tangostd/errors` 에서 참조한다 `` 로 선언한다. 별칭이 Go 키워드나 Go의 미리 선언된 식별자(`error`, `string`, `len`, `nil` 등)와 같아도 된다 — `tango gen`이 그런 import를 `<별칭>pkg`(예: `errorpkg`)라는 이름으로 가져온다. 함수 이름은 Go 함수 이름을 적힌 그대로 쓴다(`Response`).
+`error` 는 참조 절에 `` `error` 는 `github.com/toulminhq/tangostd/go/errors` 에서 참조한다 `` 로 선언한다. 별칭이 Go 키워드나 Go의 미리 선언된 식별자(`error`, `string`, `len`, `nil` 등)와 같아도 된다 — `tango gen`이 그런 import를 `<별칭>pkg`(예: `errorpkg`)라는 이름으로 가져온다. 함수 이름은 Go 함수 이름을 적힌 그대로 쓴다(`Response`).
 
 감사자가 읽으면: "응시를 한다면 — 응시자는 필수다. 내 세션 번호로 세션을 찾아 맥락에 쓴다. 응시가 가능하지 않으면 exam_close로 거절하고 멈춘다. 응시가 가능하면 시험을 한 번만 시작해서 세션을 맥락에 쓴다."
 
@@ -683,7 +683,7 @@ verdict = 2 · q · a_eff / (1 + S) − 1
 ## tango:참조
 - `은행` 은 `bank/core` 에서 참조한다
 - `기록` 은 `app/log` 에서 참조한다
-- `error` 는 `github.com/toulminhq/tangostd/errors` 에서 참조한다
+- `error` 는 `github.com/toulminhq/tangostd/go/errors` 에서 참조한다
 
 ## tango:규칙
 - `잔액 충분` 은 `은행`.`hasBalance` 쓰는 규칙이다

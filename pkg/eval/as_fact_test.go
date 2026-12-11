@@ -5,7 +5,7 @@ package eval
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // asFact asserts that ev is a toulmin.Fact and returns it, failing the test

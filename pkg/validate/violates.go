@@ -2,7 +2,7 @@
 //ff:what violates — evaluate a validation rule graph on one fact: true when its "violation" rule prevails
 package validate
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // violates evaluates g — a validation rule graph whose single general rule
 // claims a violation and whose Except rules carve out the exceptions — with

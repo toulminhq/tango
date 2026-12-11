@@ -2,7 +2,7 @@
 //ff:what undefinedTermGraph — TGV-013 as a toulmin graph: an undefined with term
 package validate
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // undefinedTermGraph declares the undefined-term rule (DIAGNOSTICS.ko.md
 // TGV-013): termUndefined claims a violation.

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func TestRequired(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 
 	// Keeps the tangostd require in go.mod (go mod tidy drops it otherwise):
 	// GoMod pins generated demo modules to the tangostd version required here.
-	_ "github.com/toulminhq/tangostd/expression"
+	_ "github.com/toulminhq/tangostd/go/expression"
 )
 
 // TestGoMod checks the rendered go.mod with and without local toulmin and

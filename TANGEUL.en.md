@@ -133,7 +133,7 @@ In a file Definition the loader type is a backtick **name** and the path is one 
 
 ## Rules (tango:Rules)
 
-**Judgment has three layers.** An atomic judgment is made by a rule function (a Go host function); combining judgments (warrants, rebuttals, exceptions, `don't`, `supersedes`, `checking` another case) is the job of a case; the conclusion comes from evaluate. A Rules entry names one atomic judgment and declares its function, its criteria and its grounds — there is no condition-expression grammar (comparisons, logic, paths, quantifiers). Common atomic judgments such as comparisons use the rule functions of tangostd's `expression` package (`github.com/toulminhq/tangostd/expression`).
+**Judgment has three layers.** An atomic judgment is made by a rule function (a Go host function); combining judgments (warrants, rebuttals, exceptions, `don't`, `supersedes`, `checking` another case) is the job of a case; the conclusion comes from evaluate. A Rules entry names one atomic judgment and declares its function, its criteria and its grounds — there is no condition-expression grammar (comparisons, logic, paths, quantifiers). Common atomic judgments such as comparisons use the rule functions of tangostd's `expression` package (`github.com/toulminhq/tangostd/go/expression`).
 
 Rule declarations own the predicate implementation and its predicate inputs. A
 rule may be bound into multiple Cases with different roles, levels, and
@@ -149,7 +149,7 @@ qualifiers.
 - `account rows exist` uses `expression`.`IsNotEmpty` with {value: ctx["users"]}
 ```
 
-(The See section declares `` see `expression` from `github.com/toulminhq/tangostd/expression` ``.) Every input of an `expression` function is `any`: `IsEmpty`/`IsNotEmpty` and `IsTrue`/`IsNotTrue` take `value`; `Equals`/`NotEquals`, `IsGreaterThan`/`IsNotGreaterThan`, `IsLessThan`/`IsNotLessThan`, `IsAtLeast`/`IsNotAtLeast` and `IsAtMost`/`IsNotAtMost` take `value` and `target`; `IsIn`/`IsNotIn` take `value` and `list`. How a Definitions list (`` `x` means ["a", "b"] ``) is passed as the `list` of `IsIn` is not decided yet — for now `list` is an array literal.
+(The See section declares `` see `expression` from `github.com/toulminhq/tangostd/go/expression` ``.) Every input of an `expression` function is `any`: `IsEmpty`/`IsNotEmpty` and `IsTrue`/`IsNotTrue` take `value`; `Equals`/`NotEquals`, `IsGreaterThan`/`IsNotGreaterThan`, `IsLessThan`/`IsNotLessThan`, `IsAtLeast`/`IsNotAtLeast` and `IsAtMost`/`IsNotAtMost` take `value` and `target`; `IsIn`/`IsNotIn` take `value` and `list`. How a Definitions list (`` `x` means ["a", "b"] ``) is passed as the `list` of `IsIn` is not decided yet — for now `list` is an array literal.
 
 **Combination belongs to cases.** Joining atomic judgments with "and / or / not" is written with a case's general, counter and except rules, its `don't` and `supersedes` edges, and `checking` another case (§Cases). Quantifiers ("any", "all") are also expressed as case combination (the toulmin graph). The form of a case that judges each element of a list is decision pending.
 
@@ -169,7 +169,7 @@ be removed in the next cleanup.
 `with` and `grounded on` are predicate properties and therefore belong to the
 Rules declaration. A Case that cites the rule does not repeat these properties.
 
-- **Execution binding** — predicate execution is **not built into the engine** (`github.com/toulminhq/toulmingo/pkg/toulmin`). The implementation provides a **reference evaluator** (`eval`): a consumer loads a document, injects a host-function `Resolver`, and binds each `tango:Rules` entry to a `func(toulmin.Context, toulmin.Specs) (float64, any)` that receives the rule's `with` Specs. A bare (alias-less) function name resolves to a document rule of that name first, then to the `Resolver`. The code generator (`gen`) is the other path: it registers the host function directly in each case graph.
+- **Execution binding** — predicate execution is **not built into the engine** (`github.com/toulminhq/toulmin/go/pkg/toulmin`). The implementation provides a **reference evaluator** (`eval`): a consumer loads a document, injects a host-function `Resolver`, and binds each `tango:Rules` entry to a `func(toulmin.Context, toulmin.Specs) (float64, any)` that receives the rule's `with` Specs. A bare (alias-less) function name resolves to a document rule of that name first, then to the `Resolver`. The code generator (`gen`) is the other path: it registers the host function directly in each case graph.
 
 ### Rule arguments — `{…}` in the `with` clause
 
@@ -395,7 +395,7 @@ The **entry points** this Subject exposes externally. Judgment lives in Cases; e
   4. do `exam`.`Start` once with {exam: ctx["exam"]} into {session: ctx["session"]} when `can take exam`
 ```
 
-`error` is declared in See as `` see `error` from `github.com/toulminhq/tangostd/errors` ``. An alias may equal a Go keyword or a Go predeclared identifier (`error`, `string`, `len`, `nil`, …): `tango gen` imports such a package under the name `<alias>pkg` (e.g. `errorpkg`). Function names are Go function names as written (`Response`).
+`error` is declared in See as `` see `error` from `github.com/toulminhq/tangostd/go/errors` ``. An alias may equal a Go keyword or a Go predeclared identifier (`error`, `string`, `len`, `nil`, …): `tango gen` imports such a package under the name `<alias>pkg` (e.g. `errorpkg`). Function names are Go function names as written (`Response`).
 
 Read by an auditor: "To take an exam — the examinee is required. Look up my session by its id and write it to ctx. If the exam cannot be taken, reject with exam_close and stop. If it can be taken, start the exam **once** and write the session to ctx."
 
@@ -671,7 +671,7 @@ Withdraw, then deposit. If a withdrawal or deposit is not possible, reject.
 ## tango:See
 - see `bank` from `bank/core`
 - see `log` from `app/log`
-- see `error` from `github.com/toulminhq/tangostd/errors`
+- see `error` from `github.com/toulminhq/tangostd/go/errors`
 
 ## tango:Rules
 - `balance sufficient` uses `bank`.`hasBalance`

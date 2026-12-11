@@ -5,7 +5,7 @@ package validate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func TestDefinitionNotSpec(t *testing.T) {

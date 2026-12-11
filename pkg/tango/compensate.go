@@ -2,7 +2,7 @@
 //ff:what Compensate — runs the armed compensation stack in LIFO order, stopping at the first error
 package tango
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // Compensate runs every armed compensation closure in reverse arming order (LIFO).
 // It stops at the first error and returns it, leaving any remaining (deeper, earlier

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // Review builds a *ReviewError from the original failure (cause) and the

@@ -2,7 +2,7 @@
 //ff:what Predicate — test-Resolver predicate lookup keyed by alias and name
 package eval
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // Predicate looks up a predicate function by alias and name.
 func (f fakeResolver) Predicate(alias, name string) (func(toulmin.Context, toulmin.Specs) (float64, any), bool) {

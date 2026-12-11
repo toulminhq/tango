@@ -20,7 +20,7 @@ func stubSource(name string, syms map[string]string) string {
 		"spec":   "func %s(v any) toulmin.Spec { return stubSpec{} }\n",
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "package %s\n\nimport %q\n\n", name, "github.com/toulminhq/toulmingo/pkg/toulmin")
+	fmt.Fprintf(&b, "package %s\n\nimport %q\n\n", name, "github.com/toulminhq/toulmin/go/pkg/toulmin")
 	b.WriteString("type stubSpec struct{}\n\nfunc (stubSpec) SpecName() string { return \"stub\" }\nfunc (stubSpec) Validate() error { return nil }\n\n")
 	names := make([]string, 0, len(syms))
 	for n := range syms {

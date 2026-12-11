@@ -42,7 +42,7 @@ func TestTranslateCompile(t *testing.T) {
 	writeTree(t, root, map[string]string{
 		"shop/host.go": `package shop
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 var calls []string
 
@@ -72,7 +72,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func TestShop(t *testing.T) {

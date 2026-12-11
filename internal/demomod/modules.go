@@ -4,6 +4,6 @@ package demomod
 
 const (
 	tangoModule    = "github.com/toulminhq/tango"
-	toulminModule  = "github.com/toulminhq/toulmingo"
-	tangostdModule = "github.com/toulminhq/tangostd"
+	toulminModule  = "github.com/toulminhq/toulmin/go"
+	tangostdModule = "github.com/toulminhq/tangostd/go"
 )

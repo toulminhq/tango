@@ -2,7 +2,7 @@
 //ff:what nodeCarriesPredicateProps — rule: a case node carrying predicate properties (using, with, {…}, grounded on) is a violation
 package validate
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // nodeCarriesPredicateProps is the general rule of bindingGraph: predicate
 // properties — the host function (using), with terms, rule arguments and

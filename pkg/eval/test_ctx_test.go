@@ -2,7 +2,7 @@
 //ff:what testCtx — a Context seeded with x="1" and y="9" for compile tests
 package eval
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // testCtx returns a Context seeded so that `x` equals "1" (truthy) and `y`
 // equals "9" (falsy against "2").

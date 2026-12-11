@@ -2,7 +2,7 @@
 //ff:what Predicate — resolves a bare predicate to a sibling doc rule, else the host
 package eval
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // Predicate resolves a bare (alias-less) function name to the compiled sibling
 // document rule of that name when one exists, wrapping it to run in a fresh

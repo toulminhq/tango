@@ -2,7 +2,7 @@
 //ff:what CommitCompensation — discards the current pass's compensation stack on success
 package tango
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // CommitCompensation discards the armed compensation stack after a successful Run
 // pass, so a later Compensate call on the same ctx becomes a no-op.

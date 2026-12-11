@@ -2,7 +2,7 @@
 //ff:what newScope — seeds a fresh evaluation scope from a ctx and specs
 package eval
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // newScope creates a fresh scope for one top-level rule evaluation.
 func newScope(ctx toulmin.Context, specs toulmin.Specs) *scope {

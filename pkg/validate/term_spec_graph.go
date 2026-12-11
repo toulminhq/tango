@@ -2,7 +2,7 @@
 //ff:what termSpecGraph — TGV-014 as a toulmin graph: a with term's definition is no Spec, except a list/file or a typed value
 package validate
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // termSpecGraph declares the Spec rule of a rule's with term
 // (DIAGNOSTICS.ko.md TGV-014): definitionNotSpec claims a violation, and

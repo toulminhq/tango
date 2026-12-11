@@ -5,7 +5,7 @@
 
 ## tango:See
 - see `정책` from `app/policy`
-- see `expression` from `github.com/toulminhq/tangostd/expression`
+- see `expression` from `github.com/toulminhq/tangostd/go/expression`
 - see `관리자` from `admin`
 
 ## tango:Definitions

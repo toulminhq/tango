@@ -2,7 +2,7 @@
 //ff:what snapshotLists — copy each materialized string-list Spec into a plain name → values map
 package gen
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // snapshotLists returns the string values of every materialized list keyed by
 // definition name, the embeddable snapshot generation writes into source.

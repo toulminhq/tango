@@ -25,7 +25,7 @@ import (
 func TestCompileSyntheticDoc(t *testing.T) {
 	src := "" +
 		"## tango:Subject\n- this document is `demo` of `demo`\n\n" +
-		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/expression`\n\n" +
+		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/go/expression`\n\n" +
 		"## tango:Definitions\n- `threshold` means 5\n\n" +
 		"## tango:Rules\n- `qualifies` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
 		"## tango:Cases\n" +
@@ -58,7 +58,7 @@ func TestCompileSyntheticDoc(t *testing.T) {
 	dir := t.TempDir()
 	files := map[string]string{
 		"demo.go": out,
-		"stub.go": "package demo\n\nimport (\n\t\"errors\"\n\n\t\"github.com/toulminhq/toulmingo/pkg/toulmin\"\n)\n\n" +
+		"stub.go": "package demo\n\nimport (\n\t\"errors\"\n\n\t\"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n" +
 			"var calls []string\n\nvar failAudit bool\n\n" +
 			"func logIt(ctx toulmin.Context, specs toulmin.Specs) error { calls = append(calls, \"logIt\"); return nil }\n" +
 			"func deny(ctx toulmin.Context, specs toulmin.Specs) error { calls = append(calls, \"deny\"); return nil }\n" +
@@ -66,7 +66,7 @@ func TestCompileSyntheticDoc(t *testing.T) {
 			"func audit(ctx toulmin.Context, specs toulmin.Specs) error {\n\tcalls = append(calls, \"audit\")\n" +
 			"\tif failAudit {\n\t\treturn errors.New(\"audit failed\")\n\t}\n\treturn nil\n}\n",
 		"demo_test.go": "package demo\n\nimport (\n\t\"errors\"\n\t\"reflect\"\n\t\"testing\"\n\n" +
-			"\t\"github.com/toulminhq/tango/pkg/tango\"\n\t\"github.com/toulminhq/toulmingo/pkg/toulmin\"\n)\n\n" +
+			"\t\"github.com/toulminhq/tango/pkg/tango\"\n\t\"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n" +
 			"func run(t *testing.T, ctx toulmin.Context, want []string) error {\n\tt.Helper()\n\tcalls = nil\n" +
 			"\terr := Approve(ctx, nil)\n\tif !reflect.DeepEqual(calls, want) {\n\t\tt.Fatalf(\"calls = %v, want %v\", calls, want)\n\t}\n\treturn err\n}\n\n" +
 			"func TestApprove(t *testing.T) {\n" +

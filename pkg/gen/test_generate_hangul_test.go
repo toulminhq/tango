@@ -24,7 +24,7 @@ import (
 func TestGenerateHangulDoc(t *testing.T) {
 	src := "" +
 		"## tango:Subject\n- this document is `demo` of `demo`\n\n" +
-		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/expression`\n\n" +
+		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/go/expression`\n\n" +
 		"## tango:Definitions\n- `기준값` means 5\n\n" +
 		"## tango:Rules\n- `자격` uses `expression`.`IsAtLeast` with {value: ctx[\"점수\"], target: 5}\n\n" +
 		"## tango:Cases\n" +
@@ -58,7 +58,7 @@ func TestGenerateHangulDoc(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "demo.go"), []byte(out), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	stub := "package demo\n\nimport \"github.com/toulminhq/toulmingo/pkg/toulmin\"\n\nfunc logIt(ctx toulmin.Context, specs toulmin.Specs) error { return nil }\n"
+	stub := "package demo\n\nimport \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\nfunc logIt(ctx toulmin.Context, specs toulmin.Specs) error { return nil }\n"
 	if err := os.WriteFile(filepath.Join(dir, "stub.go"), []byte(stub), 0o644); err != nil {
 		t.Fatal(err)
 	}

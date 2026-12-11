@@ -8,5 +8,5 @@ func helperImports(f genFlags) []importSpec {
 	if !f.NeedsCaseHelper {
 		return nil
 	}
-	return []importSpec{{Alias: "toulmin", Path: "github.com/toulminhq/toulmingo/pkg/toulmin"}}
+	return []importSpec{{Alias: "toulmin", Path: "github.com/toulminhq/toulmin/go/pkg/toulmin"}}
 }

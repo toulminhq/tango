@@ -1,6 +1,6 @@
 # tango — Manual for AI Agents
 
-tango is TANGEUL, a markdown policy language compiled onto the toulmin rule engine (`github.com/toulminhq/toulmingo/pkg/toulmin`, imported as a dependency, v0.10.0). For engine concepts (Graph, Rule, Spec, Ground, h-Categoriser, evaluation flow), see the toulmingo MANUAL: https://github.com/toulminhq/toulmingo/blob/main/MANUAL.md
+tango is TANGEUL, a markdown policy language compiled onto the toulmin rule engine (`github.com/toulminhq/toulmin/go/pkg/toulmin`, imported as a dependency, v0.10.0). For engine concepts (Graph, Rule, Spec, Ground, h-Categoriser, evaluation flow), see the toulmingo MANUAL: https://github.com/toulminhq/toulmin/blob/main/go/MANUAL.md
 
 Module: `github.com/toulminhq/tango`. Install the CLI: `go install github.com/toulminhq/tango/cmd/tango@latest`.
 
@@ -35,7 +35,7 @@ summaries — and the two editions differ only in language: one fault is one
 diagnostic code in either ([DIAGNOSTICS.ko.md](./DIAGNOSTICS.ko.md)).
 
 Judgment has three layers: an atomic judgment is a rule function (Go —
-your host function or tangostd's `github.com/toulminhq/tangostd/expression`
+your host function or tangostd's `github.com/toulminhq/tangostd/go/expression`
 comparisons such as `IsAtLeast`, `IsIn`, `IsNotEmpty`, declared through See
 and a `tango:Rules` host rule with `{…}` arguments); combining judgments
 (warrants, rebuttals, exceptions, `checking` another case) is a case; the
@@ -249,7 +249,7 @@ import (
 	log "app/log"
 	bank "bank/core"
 	tango "github.com/toulminhq/tango/pkg/tango"
-	toulmin "github.com/toulminhq/toulmingo/pkg/toulmin"
+	toulmin "github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 $ tango gen transfer.geul --target go | grep -n 'bank\.Withdraw'

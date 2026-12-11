@@ -49,7 +49,7 @@ func TestTranslateNoCases(t *testing.T) {
 	writeTree(t, root, map[string]string{
 		"ops/host.go": `package ops
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 var calls []string
 
@@ -69,7 +69,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func TestShip(t *testing.T) {
@@ -98,7 +98,7 @@ func TestShip(t *testing.T) {
 `,
 		"solo/host.go": `package solo
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 var greeted int
 
@@ -112,7 +112,7 @@ func greet(ctx toulmin.Context, specs toulmin.Specs) error {
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func TestHello(t *testing.T) {

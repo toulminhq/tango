@@ -2,7 +2,7 @@
 //ff:what OnceMark — marks a once guard as fired, consumed only after a successful action
 package tango
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // OnceMark marks the once guard identified by key as fired. Callers (codegen'd
 // RunOn handlers) must call this only after the guarded action has succeeded,

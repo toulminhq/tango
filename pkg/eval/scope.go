@@ -2,7 +2,7 @@
 //ff:what scope — runtime evaluation state (ctx, specs)
 package eval
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // scope carries the runtime state threaded through compiled closures: the
 // evaluation Context and the rule's Specs.

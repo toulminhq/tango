@@ -2,7 +2,7 @@
 //ff:what compensationStackOf — retrieves the compensation stack from ctx, nil if absent or malformed
 package tango
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // compensationStackOf returns the *compensationStack stored in ctx, or nil if
 // InitCompensation was never called (or the stack was cleared/miskeyed).

@@ -17,7 +17,7 @@ func TestDocImports(t *testing.T) {
 		}
 		return out
 	}
-	if got := paths(docImports(&genContext{Doc: &ast.Document{}, Flags: genFlags{NeedsCaseHelper: true}})); !reflect.DeepEqual(got, []string{"github.com/toulminhq/toulmingo/pkg/toulmin"}) {
+	if got := paths(docImports(&genContext{Doc: &ast.Document{}, Flags: genFlags{NeedsCaseHelper: true}})); !reflect.DeepEqual(got, []string{"github.com/toulminhq/toulmin/go/pkg/toulmin"}) {
 		t.Errorf("helper flags only = %v", got)
 	}
 	doc := &ast.Document{
@@ -25,7 +25,7 @@ func TestDocImports(t *testing.T) {
 		Provides: []ast.Endpoint{{Name: "pay", Execs: []ast.Exec{{Kind: ast.DoExec, Func: &ast.Ref{Alias: "bank", Name: "charge"}}}}},
 	}
 	got := paths(docImports(&genContext{Doc: doc, Flags: genFlags{NeedsTango: true, NeedsTime: true}}))
-	want := []string{"github.com/toulminhq/toulmingo/pkg/toulmin", "github.com/toulminhq/tango/pkg/tango", "time", "shop/bank"}
+	want := []string{"github.com/toulminhq/toulmin/go/pkg/toulmin", "github.com/toulminhq/tango/pkg/tango", "time", "shop/bank"}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("all = %v, want %v", got, want)
 	}

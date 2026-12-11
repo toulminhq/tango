@@ -2,7 +2,7 @@
 //ff:what legacyCaseLocalProps — exception: without a same-name rule declaration, case-local predicate properties are legacy input
 package validate
 
-import "github.com/toulminhq/toulmingo/pkg/toulmin"
+import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // legacyCaseLocalProps is the exception of bindingGraph: a node with no
 // same-name tango:Rules declaration may still carry its predicate properties

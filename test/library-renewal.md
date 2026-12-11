@@ -21,7 +21,7 @@
 ## tango:See
 - see `catalog` from `library/catalog`
 - see `log` from `tango/log`
-- see `expression` from `github.com/toulminhq/tangostd/expression`
+- see `expression` from `github.com/toulminhq/tangostd/go/expression`
 
 ## tango:Definitions
 - `long term membership years` means 3 as `catalog`.`Threshold`
