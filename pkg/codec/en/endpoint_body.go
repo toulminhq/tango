@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what endpointBody — find the Provides endpoint declared at a source line and return its body slices
 package en
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // endpointBody returns the Runs/Checks slices and index of the Provides endpoint
 // whose declaration is on source line no, or ok=false if none matches.

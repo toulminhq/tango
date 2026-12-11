@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
 //ff:what checkOrderedKo — verify ordered list numbering is 1-based and contiguous at every level
 package ko
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // checkOrderedKo verifies that, within each sibling list (at every nesting

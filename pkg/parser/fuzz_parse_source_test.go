@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what FuzzParseSource — the EN parser never panics; it returns a Document or a located, coded diag.List
 package parser
 
@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // FuzzParseSource feeds arbitrary text to ParseSource, seeded with every

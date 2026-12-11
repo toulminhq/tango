@@ -1,6 +1,6 @@
 # tangeul
 
-TANGEUL is the **binary single source of truth (SSOT)** for the `tangl`
+TANGEUL is the **binary single source of truth (SSOT)** for the `tango`
 toolchain. An authored markdown surface (`.md`) is *absorbed* into a compact,
 locale-independent `.geul` file — exactly one GEUL DOC (GEUL t002) whose records
 follow the TOULMIN codec ([grammar](https://geul.org/grammar/toulmin/)); `ast`/`effects`/`gen` all run on
@@ -14,7 +14,7 @@ a document can be checked where it is authored (MANUAL.md §Commands).
                       ├──> .geul (SSOT) ───────┤
  KO .md ──[KO codec]──┘          │             └──[mode 2]── EN/KO normalized rendering
                                  ▼
-                     tangl loader: Load → doc.Doc{ AST, Source, Blocks }
+                     tango loader: Load → doc.Doc{ AST, Source, Blocks }
                                  │
                   ┌──────────────┼──────────────┐
                   ▼              ▼              ▼
@@ -95,13 +95,13 @@ END
 | `tangeul` | loader: `Load`/`Save` (`.geul` ↔ `doc.Doc`), `EqualIgnoringLine` AST comparison |
 | `github.com/geul-org/gogeul/pkg/core` | GEUL t002 core (imported, not part of this repo): TAG WORD/Length/ISSUER record framing, DOC container (wrap/split), Values (UTF-8, integer, decimal), declared-width ids |
 | `github.com/geul-org/gogeul/pkg/toulmin` | TOULMIN codec (imported): code tables, codec/format-number mapping, VFix/Gate/Span, NODE/LINK/control/TEXT/SOURCE records |
-| `tangeul/codebook` | tangl AST ↔ TOULMIN code mappings (role, level, certainty operators, field types, exec kinds) |
+| `tangeul/codebook` | tango AST ↔ TOULMIN code mappings (role, level, certainty operators, field types, exec kinds) |
 | `tangeul/stream` | Doc ↔ GEUL DOC serialization (HEAD, Writer/Reader, Edge Id issue/resolve, order preservation) |
 | `tangeul/doc` | `Doc` container + `VerifyTiling` + the surface `Codec` interface + `Register/LookupCodec` |
 
 Surface codecs live outside this tree: the EN codec is `codec/en`
 (`ENCodec.Encode`/`.RenderStmt`) and the KO codec is `codec/ko` (`KoCodec`). The
-CLI wires them in `internal/tanglcli/register_codecs.go`.
+CLI wires them in `internal/tangocli/register_codecs.go`.
 
 ## Key API
 
@@ -129,9 +129,9 @@ CLI wires them in `internal/tanglcli/register_codecs.go`.
   tests (`Test*Parity`) assert `Load(golden).AST == parser.Parse(.md)` up to `Line`,
   on the judgment-only form of the fixture (provides do statements removed, since
   the stream cannot carry them; `TANGEUL_UPDATE=1` regenerates the goldens).
-- **Step-2 cross-check** (`TestEncoderGoldenXCheck`) confirms the tangl-en encoder
+- **Step-2 cross-check** (`TestEncoderGoldenXCheck`) confirms the tango-en encoder
   now produces a stream structurally equivalent to the step-1 golden: same AST (up
   to `Line`) and the same ordered sequence of statement/section blocks (`StmtRef`
   coordinates). Prose spans differ by design (placeholder vs real), so byte equality
   is *not* the criterion; mode-1 byte identity is verified on the encoder's own
-  output by the CLI e2e (`TestEncodeDecodeEN` in `internal/tanglcli`).
+  output by the CLI e2e (`TestEncodeDecodeEN` in `internal/tangocli`).

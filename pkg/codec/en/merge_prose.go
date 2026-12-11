@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what mergeProse — fill the gaps between sorted anchor blocks with verbatim ProseBlocks
 package en
 
 import (
 	"sort"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // mergeProse assembles the final stream-order tiling: it sorts the anchor blocks

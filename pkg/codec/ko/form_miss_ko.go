@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what formMissKo — the error for a statement that matches no pattern of its form (TGP-013 without the final keyword, else TGP-014)
 package ko
 
-import "github.com/park-jun-woo/tangl/pkg/diag"
+import "github.com/toulminhq/tango/pkg/diag"
 
 // formMissKo reports a statement that matched no pattern of the one form its
 // section allows (canon is the canonical form, final its sentence-final

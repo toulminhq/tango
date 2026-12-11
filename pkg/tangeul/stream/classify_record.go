@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what classifyRecord — the reader class of a BODY record from its TOULMIN codec or GEUL format number
 package stream
 

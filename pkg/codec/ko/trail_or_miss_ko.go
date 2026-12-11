@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what trailOrMissKo — settle a KO statement error as text left over (TGP-015), a broken form (TGP-014) or no form (TGP-013)
 package ko
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // trailOrMissKo settles the code of err, the error parsing it gave, when that

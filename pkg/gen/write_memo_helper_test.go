@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
-//ff:what TestWriteMemoHelper — tests writeMemoHelper emits the memo key, scope and generic tanglMemo
+//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:what TestWriteMemoHelper — tests writeMemoHelper emits the memo key, scope and generic tangoMemo
 
 //go:build ignore
 
@@ -15,10 +15,10 @@ func TestWriteMemoHelper(t *testing.T) {
 	writeMemoHelper(&w)
 	got := w.String()
 	for _, want := range []string{
-		`const tanglMemoKey = "tangl:memo"`,
-		"func tanglMemoScope(ctx toulmin.Context) func() {",
-		"return func() { ctx.Set(tanglMemoKey, prev) }",
-		"func tanglMemo[V float64 | bool](ctx toulmin.Context, specs toulmin.Specs, fn func(toulmin.Context, toulmin.Specs) (V, any)) (float64, any) {",
+		`const tangoMemoKey = "tango:memo"`,
+		"func tangoMemoScope(ctx toulmin.Context) func() {",
+		"return func() { ctx.Set(tangoMemoKey, prev) }",
+		"func tangoMemo[V float64 | bool](ctx toulmin.Context, specs toulmin.Specs, fn func(toulmin.Context, toulmin.Specs) (V, any)) (float64, any) {",
 		`key := fmt.Sprintf("%p#%#v", fn, specs)`,
 	} {
 		if !strings.Contains(got, want) {

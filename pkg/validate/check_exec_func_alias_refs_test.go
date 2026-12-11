@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCheckExecFuncAliasRefs — tests checkExecFuncAliasRefs for nil-func, empty-alias, declared-alias, and undeclared-alias branches, in cases and provides bodies
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCheckExecFuncAliasRefs(t *testing.T) {

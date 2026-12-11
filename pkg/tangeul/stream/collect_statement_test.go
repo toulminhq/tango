@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestCollectStatement — prefix/body grouping over empty, prefix-only, same-span, span-break and decode-error inputs
 package stream
 

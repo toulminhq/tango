@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what seeAt — the source span of a See statement
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // seeAt returns the span of a See statement: its Line, Col, EndLine and EndCol.
 func seeAt(x ast.See) ast.Span {

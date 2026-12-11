@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what checkEndpointExecs — provides/internal body statement checks (no run/check; do only; condition rules of unless and gates)
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // checkEndpointExecs verifies the statements of every provides and internal

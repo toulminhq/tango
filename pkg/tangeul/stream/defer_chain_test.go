@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestDeferChain — the chain head gets one Chain slot per node, filled by name
 package stream
 
@@ -8,7 +8,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestDeferChain fills known names at once and a forward one after the walk.

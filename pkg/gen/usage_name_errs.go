@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what usageNameErrs — checks a call site's argument and output names against the entry's Usage
 package gen
 
 import (
 	"slices"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // usageNameErrs reports each top-level argument name (a do argument or a

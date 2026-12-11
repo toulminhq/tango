@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what emitEndpointDecl — encode a `provides x` endpoint as an Endpoint node with a name label
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/core"
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // emitEndpointDecl encodes an endpoint declaration as an Endpoint node and its

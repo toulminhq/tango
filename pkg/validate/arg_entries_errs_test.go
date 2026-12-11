@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestArgEntriesErrs — names, duplicate keys and entry paths of an argument block, nested objects and arrays included
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestArgEntriesErrs checks argEntriesErrs on whole argument blocks: the

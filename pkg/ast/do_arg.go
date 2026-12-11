@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what DoArg — one named argument of a do edge (name → ctx reference or literal)
 package ast
 

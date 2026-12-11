@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=util control=sequence
-//ff:what emitInternalDecl — encode a tangl:Internal trigger head (`on`/`every … until`)
+//ff:func feature=tango type=util control=sequence
+//ff:what emitInternalDecl — encode a tango:Internal trigger head (`on`/`every … until`)
 package stream
 
 import (
@@ -8,11 +8,11 @@ import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
-// emitInternalDecl encodes the head line of a tangl:Internal entry as a Trigger
+// emitInternalDecl encodes the head line of a tango:Internal entry as a Trigger
 // node whose role bits carry the InternalKind. A single label holds the `on`
 // event (OnEvent) or the `every` interval (EveryTick) source verbatim; an
 // EveryTick with an `until` condition adds an until Edge to that case.

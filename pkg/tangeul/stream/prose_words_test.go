@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestProseWords — proseWords encodes a PROSE record and rejects a span the width cannot hold
 package stream
 
@@ -7,7 +7,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestProseWords checks the PROSE record carries the span, and that a span past

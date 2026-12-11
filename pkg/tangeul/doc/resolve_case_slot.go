@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what resolveCaseSlot — resolve a case body slot (0 Require·1 Node·2 Attack·3 Exec·4 Supersede)
 package doc
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // resolveCaseSlot returns the slotIdx-th element of the case body slice selected

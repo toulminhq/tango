@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what defTokErrKo — the code of a 정의 entry whose delimiter is never closed, by the slot it opens
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // defTokErrKo reports a 정의 entry with a delimiter that is never closed

@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what RenderStmt — regenerate one AST element as its Korean canonical statement text (doc.Codec)
 package ko
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // Compile-time assertion that KoCodec fully satisfies the doc.Codec contract

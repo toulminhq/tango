@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what metaText — the string of a Meta record whose payload is exactly one byte-string Value
 package stream
 

@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseExecItem — parse an exec statement (parseExecForm) and give it the statement position of its item
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // parseExecItem parses exec_decl (parseExecForm) and, for a parsed statement,
 // sets its Col, EndLine and EndCol from the item (stmtPos).

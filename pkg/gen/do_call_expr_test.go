@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestDoCallExpr — local and qualified do/undo calls pass the given ctx expression and their specs; a keyword alias uses its import name
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestDoCallExpr checks that a do or undo edge calls its host function in the

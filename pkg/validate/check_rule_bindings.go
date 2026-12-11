@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what checkRuleBindings — reject ambiguous rule declarations and case bindings
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func checkRuleBindings(doc *ast.Document) []error {

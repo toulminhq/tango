@@ -1,15 +1,15 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
-//ff:what internalIdentEntries — the function identifiers gen emits for tangl:Internal entries
+//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:what internalIdentEntries — the function identifiers gen emits for tango:Internal entries
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // internalIdentEntries lists the unexported runner/handler function gen
-// emits for every tangl:Internal entry (on<Event><i> / tick<Case><i>).
+// emits for every tango:Internal entry (on<Event><i> / tick<Case><i>).
 func internalIdentEntries(doc *ast.Document) []goIdentEntry {
 	out := make([]goIdentEntry, len(doc.Internals))
 	for i, in := range doc.Internals {

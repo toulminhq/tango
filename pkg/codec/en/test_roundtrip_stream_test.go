@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRoundtripStream — L2 byte identity through the .geul stream (Save then Load)
 package en
 
@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestRoundtripStream pins mode-1 byte identity across a full .geul serialization
@@ -21,7 +21,7 @@ import (
 // provides body holds do statements cannot be streamed at all (GEUL TOULMIN has
 // no slot for a provides do statement), so for those the test pins the explicit
 // Save error instead of the byte identity. nocases.md and nocases_required.md
-// have no tangl:Cases section: the first (provides do statements) pins the
+// have no tango:Cases section: the first (provides do statements) pins the
 // Save error, the second (only required inputs) round-trips byte-identically.
 func TestRoundtripStream(t *testing.T) {
 	td := func(name string) string {

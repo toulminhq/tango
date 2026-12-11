@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what fuzzRoundTrip — a valid encoded document must survive WriteDoc→ReadDoc with the same AST
 package tangeul
 
@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/stream"
-	"github.com/park-jun-woo/tangl/pkg/validate"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/stream"
+	"github.com/toulminhq/tango/pkg/validate"
 )
 
 // fuzzRoundTrip encodes src with c. Source the codec rejects, or whose AST

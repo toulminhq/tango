@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestErrLine — line extraction from "path:line: message" violations, with 0 for anything else
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestErrLine(t *testing.T) {

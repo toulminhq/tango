@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCycleDiag — a cycle spanning documents is reported at its first checked-package case; a one-document or foreign cycle is not
 package registry
 
@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestCycleDiag(t *testing.T) {

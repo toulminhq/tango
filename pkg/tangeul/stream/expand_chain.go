@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what expandChain — the canonical pair expansion of a supersede priority chain (head carries Chain)
 package stream
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // expandChain returns every N[i] supersedes N[j] (i < j) edge of the priority
 // chain names in canonical order — the same expansion the parsers produce — with

@@ -1,17 +1,17 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestKebabNestedCtxArgs — kebab-case names and ctx references nested in objects and arrays parse in rule and do blocks
 package parser
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestKebabNestedCtxArgs(t *testing.T) {
-	src := "## tangl:Subject\n- this document is `k` of `p`\n\n## tangl:See\n- see `auth` from `app/auth`\n\n## tangl:Rules\n" +
+	src := "## tango:Subject\n- this document is `k` of `p`\n\n## tango:See\n- see `auth` from `app/auth`\n\n## tango:Rules\n" +
 		"- `ok` uses `auth`.`Verify` with {password-hash: ctx[\"user\"][\"password-hash\"], claims: {id: ctx[\"u\"][\"id\"]}, items: [{a: ctx[\"x\"]}, ctx[\"y\"][\"z\"]]}\n\n" +
-		"## tangl:Cases\n- in case of `c`\n  1. `ok` is a general rule\n\n## tangl:Provides\n- provides `p`\n" +
+		"## tango:Cases\n- in case of `c`\n  1. `ok` is a general rule\n\n## tango:Provides\n- provides `p`\n" +
 		"  1. do `auth`.`Issue` with {user-agent: {user-agent: ctx[\"r\"][\"ua\"]}} into {token-hash: ctx[\"u\"][\"token-hash\"]} when `c`\n"
 	doc, err := ParseSource(src, "k.md")
 	if err != nil {

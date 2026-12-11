@@ -1,17 +1,17 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what FuzzLoad — arbitrary .geul bytes through ReadDoc, the tiling gate, Validate/Lint and WriteDoc never panic
 package tangeul
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/stream"
-	"github.com/park-jun-woo/tangl/pkg/validate"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/stream"
+	"github.com/toulminhq/tango/pkg/validate"
 )
 
 // FuzzLoad feeds bytes through the Load path (stream.ReadDoc then
-// doc.VerifyTiling) and, when they load, through what `tangl check` runs next
+// doc.VerifyTiling) and, when they load, through what `tango check` runs next
 // (validate.Validate, validate.Lint) and a re-save (stream.WriteDoc). Any
 // error is fine; a panic is a failure. Seeds are the golden .geul files and
 // the damaged streams in testdata/corrupt (former panics), so a plain

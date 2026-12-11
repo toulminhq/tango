@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestCheckChainAt — a full expansion passes; short chains, missing or wrong edges fail
 package stream
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestCheckChainAt checks the chain head at index 1 of a case against its expansion.

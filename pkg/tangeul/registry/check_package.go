@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what CheckPackage — the package check of a directory, returning the documents it read with the diagnostics
 package registry
 
 import (
 	"path/filepath"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // CheckPackage runs the package check DiagnosePackage describes on directory
@@ -14,17 +14,17 @@ import (
 // read (file name order; a document that cannot be read or parsed is left out
 // and reported in diags). Each AST's Path is dir joined with the file name. A
 // directory that cannot be read gives no documents and one TGV-032; a
-// directory without TANGL documents gives neither documents nor diagnostics.
+// directory without TANGO documents gives neither documents nor diagnostics.
 // docs is what gen.GeneratePackage takes once diags holds no error.
 func CheckPackage(dir string) (docs []*ast.Document, diags diag.List) {
 	abs, err := filepath.Abs(dir)
 	if err != nil {
-		return nil, diag.List{diag.Errorf(diag.CodePackageLoad, dir, 0, "cannot read TANGL package directory: %v", err)}
+		return nil, diag.List{diag.Errorf(diag.CodePackageLoad, dir, 0, "cannot read TANGO package directory: %v", err)}
 	}
-	l := &packageLoader{pkgs: make(map[string]*tanglPackage)}
+	l := &packageLoader{pkgs: make(map[string]*tangoPackage)}
 	root := l.load(filepath.Clean(dir), abs)
 	if root.Err != nil {
-		return nil, diag.List{diag.Errorf(diag.CodePackageLoad, root.Dir, 0, "cannot read TANGL package directory: %v", root.Err)}
+		return nil, diag.List{diag.Errorf(diag.CodePackageLoad, root.Dir, 0, "cannot read TANGO package directory: %v", root.Err)}
 	}
 	out := append(diag.List{}, root.Diags...)
 	out = append(out, packageNameDiags(root)...)

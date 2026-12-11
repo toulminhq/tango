@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what packageIdentIndex.addDoc — reports a document's identifiers colliding with earlier documents' of the package, then records them
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // addDoc checks doc against the documents walked before it and records its
 // identifiers: each package-level declaration (packageDeclEntries) that equals

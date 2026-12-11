@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestReadStatement — readStatement consumes one statement and rejects malformed or body-less ones
 package stream
 

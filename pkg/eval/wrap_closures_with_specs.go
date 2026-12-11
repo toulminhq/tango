@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=engine control=iteration dimension=1
+//ff:func feature=tango type=engine control=iteration dimension=1
 //ff:what wrapClosuresWithSpecs — wrap each compiled rule as a (ctx, specs) func that merges its rule-owned Specs
 package eval
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // wrapClosuresWithSpecs wraps every compiled rule closure with a fresh-scope

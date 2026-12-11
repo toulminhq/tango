@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestHostRuleRoundTrip — Rules host rules and in-case nodes keep using/with/grounds through .geul
 package tangeul
 
@@ -7,19 +7,19 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/en"
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/pkg/codec/en"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
-// TestHostRuleRoundTrip parses a document whose tangl:Rules declares host rules
+// TestHostRuleRoundTrip parses a document whose tango:Rules declares host rules
 // with `with` specs and `grounded on` facts, saves it as .geul, loads it back and
 // requires the same AST — the F_FUNC/F_WITH/F_GROUNDS path of the TOULMIN codec.
 func TestHostRuleRoundTrip(t *testing.T) {
-	src := "## tangl:Subject\n- this document is `mail` of `p`\n\n## tangl:See\n- see `check` from `x/check`\n\n" +
-		"## tangl:Definitions\n- `limit` means 5\n\n" +
-		"## tangl:Rules\n- `ip blocked` uses `check`.`IsBlocked` with `limit`\n" +
+	src := "## tango:Subject\n- this document is `mail` of `p`\n\n## tango:See\n- see `check` from `x/check`\n\n" +
+		"## tango:Definitions\n- `limit` means 5\n\n" +
+		"## tango:Rules\n- `ip blocked` uses `check`.`IsBlocked` with `limit`\n" +
 		"- `source lacks email` uses `check`.`SourceLacks` grounded on `source-body` and `mx`\n\n" +
-		"## tangl:Cases\n- in case of `can send`\n  1. `ip blocked` is a counter rule\n  2. `source lacks email` is a counter rule\n"
+		"## tango:Cases\n- in case of `can send`\n  1. `ip blocked` is a counter rule\n  2. `source lacks email` is a counter rule\n"
 	dir := t.TempDir()
 	md := filepath.Join(dir, "mail.md")
 	if err := os.WriteFile(md, []byte(src), 0o644); err != nil {

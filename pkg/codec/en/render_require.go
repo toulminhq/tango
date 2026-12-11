@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what renderRequire — render a required-field declaration (`` `f` is required [as <T>]``)
 package en
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // renderRequire renders a required context field back to "`<field>` is required",
 // with an optional "as <Type>" clause. It serves both Cases and Provides bodies

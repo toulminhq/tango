@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=codegen
+//ff:type feature=tango type=codegen
 //ff:what bodyStep — one step of a provides/internal body in written order: an is-required check or a do statement
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // bodyStep is one step of a provides or internal body, in the order the
 // document writes it (orderBodySteps): exactly one of Require and Exec is set.

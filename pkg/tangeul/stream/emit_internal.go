@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=util control=sequence
-//ff:what emitInternal — dispatch a tangl:Internal statement (trigger decl, run, check; do rejected)
+//ff:func feature=tango type=util control=sequence
+//ff:what emitInternal — dispatch a tango:Internal statement (trigger decl, run, check; do rejected)
 package stream
 
 import (
@@ -7,11 +7,11 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/core"
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
-// emitInternal routes a tangl:Internal coordinate: the trigger head declaration,
+// emitInternal routes a tango:Internal coordinate: the trigger head declaration,
 // or a run (PropTriggers) or check (PropEvaluates) edge to a case. Runs and
 // Checks are separate statements routed by the trigger's TID as the edge src.
 func emitInternal(e *enc, ref doc.StmtRef, elem any, span toulmin.Span) ([]core.Word, error) {

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestParseDoArgValue — ctx refs, strings, objects, arrays and numbers parse; bad values and unterminated strings fail
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestParseDoArgValue covers every branch of parseDoArgValue.

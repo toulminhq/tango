@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseNodeModifiersKo — 0~3개 조합, 밀착 쉼표, 순서 위반 시 잔여 반환
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestParseNodeModifiersKo(t *testing.T) {

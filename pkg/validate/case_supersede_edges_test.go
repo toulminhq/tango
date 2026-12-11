@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCaseSupersedeEdges — tests caseSupersedeEdges for empty and multi-target superseder mappings
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCaseSupersedeEdges(t *testing.T) {

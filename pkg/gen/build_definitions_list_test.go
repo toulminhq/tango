@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestBuildDefinitionsLists — string-list and file definitions render from the snapshot map
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestBuildDefinitionsLists(t *testing.T) {

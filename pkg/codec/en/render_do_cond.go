@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what renderDoCond — render a do statement's condition (' when `C` [gate]', ' unless `C`', or none)
 package en
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderDoCond renders the condition that ends a do statement: nothing for an

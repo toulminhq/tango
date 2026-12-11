@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what renderWith — render a rule's with clause: definitions terms `t` and `u`, then the {…} rule argument block
 package en
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderWith renders a node's or host rule's with clause: the first part

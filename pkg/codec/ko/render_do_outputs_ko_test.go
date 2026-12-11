@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestRenderDoOutputsKo — one/many entries in source order, and the unnamed-entry and bad-key errors
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestRenderDoOutputsKo checks that renderDoOutputsKo renders entries as

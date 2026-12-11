@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestCaseNamedItems — case, requires, nodes with refs / with / grounds, exec function refs
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCaseNamedItems(t *testing.T) {

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what collectItemAnchors — anchor every non-struck list item (and its descendants) as a StmtBlock
 package en
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // collectItemAnchors flattens a section's item tree (an explicit stack, order

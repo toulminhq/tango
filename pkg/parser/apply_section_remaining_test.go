@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestApplySection_Remaining — tests applySection dispatch for the Cases, Provides, and Internal section success/error branches, plus the unknown-name fallback
 package parser
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestApplySection_Remaining(t *testing.T) {

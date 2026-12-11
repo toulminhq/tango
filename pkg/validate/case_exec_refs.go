@@ -1,13 +1,13 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what caseExecRefs — identifiers a case builder's execution statements reference after all registrations
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // caseExecRefs returns the identifiers the generated do/undo RunOn handlers
-// (toulmin, nil, error, tangl for once/undo, the action's ref root) and run
+// (toulmin, nil, error, tango for once/undo, the action's ref root) and run
 // attachments (<case>Graph) of c reference — all emitted after every node
 // variable is declared.
 func caseExecRefs(c ast.Case) map[string]bool {
@@ -18,7 +18,7 @@ func caseExecRefs(c ast.Case) map[string]bool {
 			continue
 		}
 		refs["toulmin"], refs["nil"], refs["error"] = true, true, true
-		refs["tangl"] = refs["tangl"] || e.Once || e.Kind == ast.UndoExec
+		refs["tango"] = refs["tango"] || e.Once || e.Kind == ast.UndoExec
 		if e.Func != nil {
 			refs[refRoot(*e.Func)] = true
 		}

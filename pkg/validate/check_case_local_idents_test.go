@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCheckCaseLocalIdents — node variable collisions, reserved names and shadowing, per case
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCheckCaseLocalIdents(t *testing.T) {

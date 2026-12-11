@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseDefinitionFieldsKo — collects fields, empty slice, propagates a child error
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 func TestParseDefinitionFieldsKo(t *testing.T) {

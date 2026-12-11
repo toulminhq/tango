@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCheckCrossDocCycle — tests cross-document cycle detection and independence from same-document graphs
 package registry
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCheckCrossDocCycle(t *testing.T) {

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what parseGroundedClause — parse "on" ground_arg [("and") ground_arg]* term list
 package parser
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // parseGroundedClause parses a "grounded on `g1` and `g2` ..." clause into the

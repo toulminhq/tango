@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what registerCaseAttacks — writes one Attacks statement per defeat edge (with the explicit force when set)
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // registerCaseAttacks writes one attacker.Attacks(target) statement per defeat

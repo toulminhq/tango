@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
-//ff:what needsCaseHelper — reports whether the file needs the shared tanglCaseVerdict helper
+//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:what needsCaseHelper — reports whether the file needs the shared tangoCaseVerdict helper
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // needsCaseHelper reports whether the generated file needs the shared
-// tanglCaseVerdict helper. Every case emits an exported rule func
+// tangoCaseVerdict helper. Every case emits an exported rule func
 // (buildCheckingWrappers) that judges the case through this helper, so any
 // document with at least one case needs it; the do bodies' case judgments and
 // an Internal "every ... until" clause judge through it too (and name a case).

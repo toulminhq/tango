@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what takeDoCondKeyword — consume a do statement's 'when' or 'unless' keyword
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/diag"
+import "github.com/toulminhq/tango/pkg/diag"
 
 // takeDoCondKeyword consumes the keyword that introduces a do statement's
 // condition: "when" (unless=false) or "unless" (unless=true, a negated

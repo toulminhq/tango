@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestDiagnosePackageSibling — a sibling's case is missing for the single-document check and known to the package check
 package registry
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
-	"github.com/park-jun-woo/tangl/pkg/validate"
+	"github.com/toulminhq/tango/pkg/diag"
+	"github.com/toulminhq/tango/pkg/validate"
 )
 
 func TestDiagnosePackageSibling(t *testing.T) {

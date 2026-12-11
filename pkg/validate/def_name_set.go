@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
-//ff:what defNameSet — the set of all tangl:Definitions term names
+//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:what defNameSet — the set of all tango:Definitions term names
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // defNameSet returns the set of every Definitions term name declared in doc.
 func defNameSet(doc *ast.Document) map[string]bool {

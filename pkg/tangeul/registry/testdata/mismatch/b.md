@@ -1,6 +1,6 @@
-## tangl:Subject
+## tango:Subject
 - this document is `b` of `other`
 
-## tangl:Cases
+## tango:Cases
 - in case of `y`
   1. `r` is a general rule

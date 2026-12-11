@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestDefFieldsKo — non-struck field children parse in order; a bad field is an error
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestDefFieldsKo(t *testing.T) {

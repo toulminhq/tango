@@ -3,7 +3,7 @@ package calls
 
 import "example.com/funcsmod/toulmin"
 
-// Funcs lists the functions TANGL may call from this package.
+// Funcs lists the functions TANGO may call from this package.
 var Funcs = toulmin.Registry{
 	"Respond": {Fn: Respond, Usage: `
 in:

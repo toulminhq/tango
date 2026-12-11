@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseHostRuleKo — parse a 규칙 host declaration ('`n` 은 ... `별칭`.`함수` 쓰는 규칙이다')
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // parseHostRuleKo parses a host-function rule declaration ending in 규칙이다. The

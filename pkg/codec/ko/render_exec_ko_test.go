@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRenderExecKo — renderExecKo covers do 한다/쓴다 with 한 번만·확신·arguments·output, undo 로/으로, and run edges
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestRenderExecKo checks the do statement (plain, 한 번만, 한 번만+확신, with

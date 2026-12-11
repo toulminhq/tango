@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
-//ff:what TestCompilePackageDocs — an English and a Korean document of one TANGL package pass the package check, generate as one Go package sharing one helper file, and build and run calling each other's cases
+//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:what TestCompilePackageDocs — an English and a Korean document of one TANGO package pass the package check, generate as one Go package sharing one helper file, and build and run calling each other's cases
 package gen
 
 import (
@@ -8,16 +8,16 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/internal/demomod"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/ko"
-	"github.com/park-jun-woo/tangl/pkg/parser"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/registry"
+	"github.com/toulminhq/tango/internal/demomod"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/ko"
+	"github.com/toulminhq/tango/pkg/parser"
+	"github.com/toulminhq/tango/pkg/tangeul/registry"
 )
 
 // TestCompilePackageDocs writes two documents of package shop into one
 // directory — order.md in English, payment.md in Korean — each with a host
-// rule calling tanglstd's expression package, a host rule
+// rule calling tangostd's expression package, a host rule
 // with `{…}` arguments holding nested ctx references, an endpoint and an
 // `on start` handler (the same event in both). The English case checks the
 // Korean case (a node `checking`) and the Korean endpoint and handler are
@@ -30,45 +30,45 @@ import (
 // and the every runner exist under distinct names.
 func TestCompilePackageDocs(t *testing.T) {
 	order := "# order\n\n" +
-		"## tangl:Subject\n- this document is `order` of `shop`\n\n" +
-		"## tangl:See\n- see `expression` from `github.com/park-jun-woo/tanglstd/expression`\n\n" +
-		"## tangl:Rules\n" +
+		"## tango:Subject\n- this document is `order` of `shop`\n\n" +
+		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/expression`\n\n" +
+		"## tango:Rules\n" +
 		"- `stock ok` uses `hasStock` with {sku: ctx[\"req\"][\"sku\"], opts: {min: 1, who: ctx[\"user\"]}}\n" +
 		"- `big order` uses `expression`.`IsGreaterThan` with {value: ctx[\"qty\"], target: 10}\n\n" +
-		"## tangl:Cases\n" +
+		"## tango:Cases\n" +
 		"- in case of `can order`\n" +
 		"  1. `stock ok` is a general rule\n" +
 		"  2. `big order` is a counter rule\n" +
 		"  3. `paid` is a general rule checking `결제 가능`\n" +
 		"  4. don't `stock ok` when `big order`\n\n" +
-		"## tangl:Provides\n" +
+		"## tango:Provides\n" +
 		"- provides `place order`\n" +
 		"  1. do `reserve` with {item: {sku: ctx[\"req\"][\"sku\"]}, tags: [ctx[\"user\"], \"web\"]} when `can order`\n" +
 		"  2. do `notify` unless `결제 가능`\n\n" +
-		"## tangl:Internal\n" +
+		"## tango:Internal\n" +
 		"- on start\n" +
 		"  1. do `notify` once when `can order`\n" +
 		"- every 1s until `결제 가능`\n" +
 		"  1. do `notify` once when `can order`\n"
 	payment := "# 결제\n\n" +
-		"## tangl:주제\n- 이 문서는 `shop` 의 `payment` 이다\n\n" +
-		"## tangl:참조\n- `expression` 은 `github.com/park-jun-woo/tanglstd/expression` 에서 참조한다\n\n" +
-		"## tangl:규칙\n" +
+		"## tango:주제\n- 이 문서는 `shop` 의 `payment` 이다\n\n" +
+		"## tango:참조\n- `expression` 은 `github.com/toulminhq/tangostd/expression` 에서 참조한다\n\n" +
+		"## tango:규칙\n" +
 		"- `카드 유효` 는 {card: 맥락[\"req\"][\"card\"], meta: {who: 맥락[\"user\"]}, list: [맥락[\"user\"]]} 을 기준으로 하는 `cardValid` 쓰는 규칙이다\n" +
 		"- `소액` 은 {value: 맥락[\"amount\"], target: 100} 을 기준으로 하는 `expression`.`IsLessThan` 쓰는 규칙이다\n\n" +
-		"## tangl:사안\n" +
+		"## tango:사안\n" +
 		"- `결제 가능` 의 경우에\n" +
 		"  1. `카드 유효` 는 일반 규칙이다\n" +
 		"  2. `소액` 은 일반 규칙이다\n\n" +
-		"## tangl:업무\n" +
+		"## tango:업무\n" +
 		"- `결제` 를 한다면\n" +
 		"  1. `can order` 면 {amount: 맥락[\"req\"][\"amount\"], meta: {who: 맥락[\"user\"]}} 로 `charge` 한다\n" +
 		"  2. `결제 가능` 이면 `notify` 한다\n\n" +
-		"## tangl:내부\n" +
+		"## tango:내부\n" +
 		"- `start` 발생 시\n" +
 		"  1. `can order` 면 한 번만 `notify` 한다\n"
 	pkgRoot := t.TempDir()
-	writeFuncsStubs(t, pkgRoot, map[string][]string{"github.com/park-jun-woo/tanglstd/expression": {"IsGreaterThan", "IsLessThan"}})
+	writeFuncsStubs(t, pkgRoot, map[string][]string{"github.com/toulminhq/tangostd/expression": {"IsGreaterThan", "IsLessThan"}})
 	pkgDir := filepath.Join(pkgRoot, "shop")
 	if err := os.MkdirAll(pkgDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -105,13 +105,13 @@ func TestCompilePackageDocs(t *testing.T) {
 	out := map[string]string{
 		"order.go":         files[0],
 		"payment.go":       files[1],
-		"tangl_helpers.go": helpers,
+		"tango_helpers.go": helpers,
 		"host.go": `package shop
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
 )
 
 var calls []string
@@ -160,7 +160,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
 )
 
 func TestShop(t *testing.T) {

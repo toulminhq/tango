@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what checkCaseChains — check every supersede chain head of one case against its expansion
 package stream
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkCaseChains checks, for each supersede edge carrying Chain (a chain
 // head), that the case's Supersedes from that index on hold the chain's

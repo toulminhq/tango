@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestBuildExecEdge — buildExecEdge covers its case guard, gate, do/undo FuncRef and run fixup paths
 package stream
 
@@ -8,8 +8,8 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestBuildExecEdge exercises every branch of buildExecEdge: the outside-case

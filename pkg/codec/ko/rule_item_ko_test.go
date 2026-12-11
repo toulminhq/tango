@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRuleItemKo — 규칙 entries: host declarations parse; the removed condition rule is TGP-020; anything else is TGP-013/TGP-014
 package ko
 
@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestRuleItemKo(t *testing.T) {

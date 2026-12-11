@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what doInSpecExpr — the toulmin.InSpec literal of one argument: its value (ctx references as toulmin.CtxRef at any depth)
 package gen
 
 import (
 	"strconv"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // doInSpecExpr renders one do or rule argument as a toulmin.InSpec literal

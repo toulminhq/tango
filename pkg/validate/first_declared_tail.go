@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what firstDeclaredTail — the " (first declared at line N)" suffix of a duplicate diagnostic, or "" when N is unknown
 package validate
 

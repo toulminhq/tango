@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what fakeLoader — test helper returning a loadAST closure over a fixed path->Document map
 package registry
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // fakeLoader returns a loadAST closure over a fixed path->Document map,

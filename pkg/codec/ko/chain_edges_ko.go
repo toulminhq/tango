@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=parser control=iteration dimension=2
+//ff:func feature=tango type=parser control=iteration dimension=2
 //ff:what chainEdgesKo — desugar a supersede chain into all earlier→later edges (first edge keeps Chain)
 package ko
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // chainEdgesKo desugars a supersede chain (left = higher priority; names are

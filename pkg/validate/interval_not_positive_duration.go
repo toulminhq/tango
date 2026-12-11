@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what intervalNotPositiveDuration — rule: an every interval that is not a positive duration is a violation
 package validate
 
-import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+import "github.com/toulminhq/toulmingo/pkg/toulmin"
 
 // intervalNotPositiveDuration is the general rule of intervalGraph: an
 // `every` interval must be a duration gen accepts (normalizeInterval) and

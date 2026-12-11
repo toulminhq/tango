@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseRefKo — parse a FUNC_REF (`alias`.`name` or local `name`)
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // parseRefKo parses a FUNC_REF: either a qualified `alias`.`name` reference or a

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestDefItemKo — 정의 entries by pattern: file, struct, list, constant, tails, and coded errors
 package ko
 
@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestDefItemKo(t *testing.T) {

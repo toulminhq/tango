@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestEmitTermDecl — const vs struct term declarations, an `as` spec ref, and an undeclared alias error
 package stream
 
@@ -7,8 +7,8 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestEmitTermDecl covers d.Kind != ast.ConstDef (struct terms return after the

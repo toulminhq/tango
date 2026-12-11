@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestRoundtripForceKo — KO attack-force fixture: .geul mode-1 byte identity, F_FORCE preserved, EN golden and KO mode-2 re-encode
 package ko
 
@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/en"
-	"github.com/park-jun-woo/tangl/pkg/tangeul"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/codec/en"
+	"github.com/toulminhq/tango/pkg/tangeul"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestRoundtripForceKo pins the attack-force grammar end to end for a KO-authored

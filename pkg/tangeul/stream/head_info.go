@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what headInfo — what the reader takes from a TANGEUL document's HEAD: the locale
 package stream
 

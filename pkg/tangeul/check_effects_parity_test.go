@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what checkEffectsParity — assert effects.Closure matches across routes for one fixture's endpoints
 package tangeul
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/effects"
+	"github.com/toulminhq/tango/pkg/effects"
 )
 
 // checkEffectsParity computes effects.Closure over both the text-parse AST and the

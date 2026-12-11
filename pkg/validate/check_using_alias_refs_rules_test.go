@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCheckUsingAliasRefsRules — host rules must use a declared See alias; bare and declared refs pass
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCheckUsingAliasRefsRules(t *testing.T) {

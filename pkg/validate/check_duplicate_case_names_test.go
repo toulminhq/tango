@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCheckDuplicateCaseNames — tests checkDuplicateCaseNames for empty, unique, and duplicate-name branches via subtests
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCheckDuplicateCaseNames(t *testing.T) {

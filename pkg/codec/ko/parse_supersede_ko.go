@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseSupersedeKo — parse '`X` 면 `Y` 배제한다' into an ast.Supersede (no order swap)
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // parseSupersedeKo parses the supersede edge "`X` 면 `Y` 배제한다". Unlike parseAttackKo

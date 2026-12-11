@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestCheckChains — every case is checked; a bad chain in a later case fails the document
 package stream
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestCheckChains accepts a document of valid cases and rejects one whose

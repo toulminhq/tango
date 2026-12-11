@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestSpanOfRaw — spanOfRaw returns NODE/LINK spans and rejects malformed and span-less records
 package stream
 

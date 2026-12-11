@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what renderInternalOn — writes an unexported do func handling an on-event trigger
 package gen
 
@@ -6,14 +6,14 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderInternalOn writes an unexported do func
 // func(ctx toulmin.Context, specs toulmin.Specs) error for an "on <event>"
 // trigger: one execution of its do statements in written order (writeDoBody),
 // once keys owned by the handler's function name. Wiring the handler to its
-// actual event source is left as a TODO — tangl only declares the event name,
+// actual event source is left as a TODO — tango only declares the event name,
 // not a transport.
 func renderInternalOn(w *strings.Builder, subject string, in ast.Internal, idx int) {
 	fnName := internalFuncName("on", subject, in.Event, idx)

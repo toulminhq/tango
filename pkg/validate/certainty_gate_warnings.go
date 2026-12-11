@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what certaintyGateWarnings — warns about do statements whose certainty gate never passes or always passes
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // certaintyGateWarnings warns about every do statement — a case edge or a

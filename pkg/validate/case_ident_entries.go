@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what caseIdentEntries — the package-level identifiers gen emits per case (builder, graph var, Checking wrapper)
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // caseIdentEntries lists, for every case with a usable name, the three

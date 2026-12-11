@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestArgValueErrs — empty ctx key, stray second-level key, scalars, allowed and too-deep containers of one value
 package validate
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestArgValueErrs checks argValueErrs on single values: scalars pass, a ctx

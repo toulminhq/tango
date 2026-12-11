@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=iteration dimension=1
+//ff:func feature=tango type=analyzer control=iteration dimension=1
 //ff:what TestSignatureKind — rule, do and invalid signatures, qualified and unqualified
 package gen
 

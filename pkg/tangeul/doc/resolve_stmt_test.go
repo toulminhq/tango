@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestResolveStmt — ResolveStmt resolves all seven sections and rejects out-of-range paths
 package doc
 
@@ -8,7 +8,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestResolveStmt verifies ResolveStmt against the README §2 path table for all

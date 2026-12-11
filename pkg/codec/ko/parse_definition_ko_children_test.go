@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseDefinitionKoFileChildren — a file definition with child fields is rejected
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 func TestParseDefinitionKoFileChildren(t *testing.T) {

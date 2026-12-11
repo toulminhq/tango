@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what TestDocResolverPredicate — tests sibling-rule-first predicate resolution vs the host
 package eval
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
 )
 
 func TestDocResolverPredicate(t *testing.T) {

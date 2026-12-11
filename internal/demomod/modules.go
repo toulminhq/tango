@@ -1,9 +1,9 @@
-//ff:type feature=tangl type=util
+//ff:type feature=tango type=util
 //ff:what module paths a throwaway module built from generated code depends on
 package demomod
 
 const (
-	tanglModule    = "github.com/park-jun-woo/tangl"
-	toulminModule  = "github.com/park-jun-woo/toulmin/go"
-	tanglstdModule = "github.com/park-jun-woo/tanglstd"
+	tangoModule    = "github.com/toulminhq/tango"
+	toulminModule  = "github.com/toulminhq/toulmingo"
+	tangostdModule = "github.com/toulminhq/tangostd"
 )

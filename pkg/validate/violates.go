@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what violates — evaluate a validation rule graph on one fact: true when its "violation" rule prevails
 package validate
 
-import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+import "github.com/toulminhq/toulmingo/pkg/toulmin"
 
 // violates evaluates g — a validation rule graph whose single general rule
 // claims a violation and whose Except rules carve out the exceptions — with

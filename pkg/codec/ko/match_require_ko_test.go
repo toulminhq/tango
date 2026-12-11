@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestMatchRequireKo — a require statement with no type, a type word, or a backtick type; anything else is an error
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestMatchRequireKo(t *testing.T) {

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what defError — format a definition error prefixed with document path, line, and definition name
 package materialize
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // defError builds "<path>:<line>: definition "<name>": <message>".

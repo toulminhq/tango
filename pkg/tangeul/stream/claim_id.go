@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what claimID — register a record's Edge Id, rejecting 0 and duplicates
 package stream
 

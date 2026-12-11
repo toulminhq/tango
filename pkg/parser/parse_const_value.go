@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseConstValue — split a ConstDef's literal value from its "as Ref" clause
 package parser
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // parseConstValue splits "<literal> [as <Ref>]" into its literal value and an

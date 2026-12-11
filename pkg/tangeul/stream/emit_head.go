@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what emitHead — the HEAD Meta records of a TANGEUL document plus the BODY marker
 package stream
 

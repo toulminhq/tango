@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestDecodeBody — empty body, an appendDecoded error, and a multi-packet success set the shared span once
 package stream
 

@@ -1,13 +1,13 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseRunCheckKo — parse an endpoint/internal body '`C` 진행한다' or '`C` 판정한다'
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // parseRunCheckKo classifies a Provides/Internal body item: 진행한다 (run, slotKind

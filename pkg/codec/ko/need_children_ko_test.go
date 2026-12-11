@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestNeedChildrenKo — error at the statement line unless a live child exists
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 func TestNeedChildrenKo(t *testing.T) {

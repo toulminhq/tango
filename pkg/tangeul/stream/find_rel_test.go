@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestFindRel — an empty slice, a matching predicate, and no match after a full scan
 package stream
 

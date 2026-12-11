@@ -1,16 +1,16 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what packageReservedEntries — identifiers a generated file's package scope already uses (keywords, predeclared, imports, helpers)
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
-// packageReservedEntries lists every identifier a tangl name must not turn
+// packageReservedEntries lists every identifier a tango name must not turn
 // into at the generated file's package scope: Go keywords, the predeclared
 // identifiers generated code itself relies on (shadowing them breaks its
 // signatures and helpers), the fixed import names gen binds for doc, gen's
-// shared tangl* helper functions, and then every See alias's import name
+// shared tango* helper functions, and then every See alias's import name
 // (seeImportEntries — not reserved, so its own collisions are reported too).
 func packageReservedEntries(doc *ast.Document) []goIdentEntry {
 	predeclared := []string{"any", "append", "bool", "error", "false", "float64", "int", "len", "nil", "panic", "string", "true"}

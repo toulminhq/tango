@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestCollectCheckingTargets — tests collectCheckingTargets for empty, with-checking, and without-checking branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCollectCheckingTargets(t *testing.T) {

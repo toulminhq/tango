@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseRuleArgs — a case node's using-with and a Rules host entry's uses-with carry {…} rule arguments into Node.Args / InlineRule.Args
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestParseRuleArgs checks that the with clause's {…} block lands in

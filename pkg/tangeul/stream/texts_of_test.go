@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestTextsOf — TEXT ids resolve to their strings in order; an empty list is nil; an unknown id errors
 package stream
 

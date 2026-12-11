@@ -1,14 +1,14 @@
 # Locale pairing test document
 
-## tangl:Subject
+## tango:Subject
 - this document is `대응` of `testdata`
 
-## tangl:See
+## tango:See
 - see `정책` from `app/policy`
-- see `expression` from `github.com/park-jun-woo/tanglstd/expression`
+- see `expression` from `github.com/toulminhq/tangostd/expression`
 - see `관리자` from `admin`
 
-## tangl:Definitions
+## tango:Definitions
 - `신용 기준` means 650 as `정책`.`Threshold`
 - `차단 목록` means ["203.0.113.7", "198.51.100.9"]
 - `파일 목록` reads `JSON list` from "./blocked.json"
@@ -16,7 +16,7 @@
   - has `연소득` as Currency
   - has `신용점수` as Integer
 
-## tangl:Rules
+## tango:Rules
 - `신용 충분` uses `expression`.`IsAtLeast` with {value: ctx["신용점수"], target: 650}
 - `IP 차단` uses `정책`.`IsIPBlocked` with `차단 목록` and {ip: ctx["request"]["ip"]}
 - `소스에 없음` uses `정책`.`Lacks` with `차단 목록` grounded on `source-body`
@@ -25,7 +25,7 @@
 - `우선 2` uses `정책`.`P2`
 - `우선 3` uses `정책`.`P3`
 
-## tangl:Cases
+## tango:Cases
 - in case of `접근 가능`
   1. `사용자` is required as Text
   2. `신용 충분` is a general rule
@@ -45,7 +45,7 @@
   3. `우선 3` is a general rule
   4. supersede in order: `우선 1` > `우선 2` > `우선 3`
 
-## tangl:Provides
+## tango:Provides
 - provides `접근`
   1. `사용자` is required
   2. do `정책`.`Load` into {user: ctx["user"], hash: ctx["hash"]}
@@ -55,7 +55,7 @@
   6. do `정책`.`Elevate` when `관리자`.`관리 가능`
   7. do `정책`.`Drop` unless `관리자`.`관리 가능`
 
-## tangl:Internal
+## tango:Internal
 - on start
   1. do `정책`.`Boot` once
 - on `정책`.`buttonPress`

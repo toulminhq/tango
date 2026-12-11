@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what buildCaseRuns — append an endpoint `run` or internal `run` case target to its owner
 package stream
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // buildCaseRuns routes a runs edge (endpoint owner, PropRuns) or a triggers

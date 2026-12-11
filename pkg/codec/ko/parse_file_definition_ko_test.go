@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestParseFileDefinitionKo — '`타입` 을 "경로" 파일에서 읽는다' parses; other bodies are unmatched; bad type/path fail
 package ko
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestParseFileDefinitionKo(t *testing.T) {

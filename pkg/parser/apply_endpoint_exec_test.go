@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestApplyEndpointExec — conditional and unconditional do statements are appended; a do syntax error, a run/check, an undo, and a non-exec statement are errors
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestApplyEndpointExec(t *testing.T) {

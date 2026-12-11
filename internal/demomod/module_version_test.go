@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestModuleVersion — require lines (single and block form) yield the version; other modules and short lines yield an error
 package demomod
 

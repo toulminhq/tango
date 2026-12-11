@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what renderAttack — render a defeat edge (omitted force: don't `target` when `attacker`; explicit: `attacker` attacks `target` with force F)
 package en
 
 import (
 	"strconv"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderAttack renders a defeat edge back to its canonical form: "don't

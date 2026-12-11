@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestLevelToAST — every code maps to its surface value; an unknown code fails
 package codebook
 
@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestLevelToAST(t *testing.T) {

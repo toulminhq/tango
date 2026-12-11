@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestBuildInternals — tests buildInternals for EveryTick and OnEvent branches, legacy run/check, do-specs and unsupported interval errors, plus empty list
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestBuildInternals(t *testing.T) {

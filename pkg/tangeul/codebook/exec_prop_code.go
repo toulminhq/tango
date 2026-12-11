@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what ExecPropCode — map an ast.ExecKind (do/undo/run) to its Edge PropCode
 package codebook
 
@@ -7,7 +7,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // ExecPropCode maps an ast.ExecKind to the PropCode of its execution Edge

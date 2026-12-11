@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=codegen control=selection
+//ff:func feature=tango type=codegen control=selection
 //ff:what InternalFuncName — the package-level function name gen emits for the idx-th Internal entry of document subject
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // InternalFuncName returns the unexported function name gen emits for the
-// idx-th tangl:Internal entry of the document named subject (its
-// tangl:Subject document name): the "every" ticker runner (tickFuncName) or
+// idx-th tango:Internal entry of the document named subject (its
+// tango:Subject document name): the "every" ticker runner (tickFuncName) or
 // the "on" event handler (internalFuncName). Exported for validate's
 // identifier-collision checks.
 func InternalFuncName(subject string, in ast.Internal, idx int) string {

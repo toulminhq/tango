@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestUnreadLineErrKo — dropped well-formed items report indents; other lines report the reason
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 func TestUnreadLineErrKo(t *testing.T) {
@@ -15,7 +15,7 @@ func TestUnreadLineErrKo(t *testing.T) {
 		want    string
 	}{
 		{" - `a` 이다", 2, `t.md:5: list item indented 1, but its first sibling is indented 2: "- ` + "`a`" + ` 이다"`},
-		{"메모", 0, `t.md:5: unreadable line in tangl section: not a list item (text inside a tangl section must be "- " or "N. " items): "메모"`},
+		{"메모", 0, `t.md:5: unreadable line in tango section: not a list item (text inside a tango section must be "- " or "N. " items): "메모"`},
 	}
 	for _, c := range cases {
 		err := unreadLineErrKo(scan.Line{No: 5, Text: c.text}, c.sibling, "t.md")

@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseFieldKo — parse a StructDef field ('`f` 를 가진다, 타입 T')
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // parseFieldKo parses "`field` 를 가진다, 타입 <Type>". 가진다 is followed by a comma

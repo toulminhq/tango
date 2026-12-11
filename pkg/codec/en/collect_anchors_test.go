@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
-//ff:what TestCollectAnchors — Subject is assigned by position and a ref-less tangl item is a drift error
+//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:what TestCollectAnchors — Subject is assigned by position and a ref-less tango item is a drift error
 package en
 
 import (
@@ -7,17 +7,17 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestCollectAnchors covers the two special paths: a Subject item is anchored to
 // {Subject,nil} by section position even with an empty ref index, while a non-struck
 // item in any other section with no ref is a scanner/parser drift reported as error.
-// It also covers an unknown `## tangl:` section name, which is rejected before
+// It also covers an unknown `## tango:` section name, which is rejected before
 // sectionAnchors is ever consulted.
 func TestCollectAnchors(t *testing.T) {
-	subj := []byte("## tangl:Subject\n- this document is `x` of `p`\n")
+	subj := []byte("## tango:Subject\n- this document is `x` of `p`\n")
 	_, secs := scan.ScanSections(scan.ScanLines(subj))
 	anchors, err := collectAnchors(secs, map[int]doc.StmtRef{})
 	if err != nil {
@@ -36,15 +36,15 @@ func TestCollectAnchors(t *testing.T) {
 		t.Errorf("Subject ref = %+v, want {Subject, nil}", stmt.Ref)
 	}
 
-	cases := []byte("## tangl:Cases\n- in case of `c`\n")
+	cases := []byte("## tango:Cases\n- in case of `c`\n")
 	_, secs = scan.ScanSections(scan.ScanLines(cases))
 	if _, err := collectAnchors(secs, map[int]doc.StmtRef{}); err == nil {
 		t.Fatal("collectAnchors accepted a non-struck Cases item with no AST ref")
 	}
 
-	unknown := []byte("## tangl:Bogus\n- this document is `x` of `p`\n")
+	unknown := []byte("## tango:Bogus\n- this document is `x` of `p`\n")
 	_, secs = scan.ScanSections(scan.ScanLines(unknown))
 	if _, err := collectAnchors(secs, map[int]doc.StmtRef{}); err == nil {
-		t.Fatal("collectAnchors accepted an unknown tangl section name")
+		t.Fatal("collectAnchors accepted an unknown tango section name")
 	}
 }

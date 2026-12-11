@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what attachRuleAttrs — put a rule's host function, `with` specs and `grounded on` facts into its NODE
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/core"
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // attachRuleAttrs fills p's judgment attributes shared by Rules-section rules and

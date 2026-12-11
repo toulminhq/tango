@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what checkItemNames — reject an item whose backtick-quoted names are ill-formed
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/diag"
+import "github.com/toulminhq/tango/pkg/diag"
 
 // checkItemNames reports the first ill-formed backtick-quoted name in a
 // non-struck item (struck items are comments and are not checked). An empty

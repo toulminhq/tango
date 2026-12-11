@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what collectStatement — gather one statement: its leading payload records, then same-span NODE/LINK records
 package stream
 

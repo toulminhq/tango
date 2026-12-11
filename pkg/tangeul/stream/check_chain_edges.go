@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what checkChainEdges — require a statement's edges to be exactly the pair expansion of the chain nodes
 package stream
 

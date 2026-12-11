@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestTidKey — tidKey renders the section code plus zero, one and multiple path indices into a colon-joined key
 package stream
 
@@ -7,7 +7,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestTidKey exercises the for-range over ref.Path directly: a nil path (zero

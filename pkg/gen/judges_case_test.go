@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestJudgesCase — requires and unconditional dos judge nothing; a conditional do judges its case
 
 //go:build ignore
@@ -8,7 +8,7 @@ package gen
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestJudgesCase(t *testing.T) {

@@ -6,23 +6,23 @@ An executable language written by AI and read by humans. A markdown file is the 
 
 Core principle: **repetition is only safe on top of idempotency, and failure is never silent — a failing step stops the endpoint and returns its error.** In this language's domain of use (autonomous RPA handling money, e.g. tax/banking), re-firing every tick becomes a double transfer, and a half-executed process is the most dangerous state. TANGEUL blocks the first at the language level (`once`); how a half-executed endpoint is compensated is **decision pending** (§undo).
 
-**Cases only judge; endpoints execute in order.** A case (`tangl:Cases`) holds judgment only. Execution — `do` statements — lives in the body of a `tangl:Provides` endpoint or a `tangl:Internal` trigger, which runs top to bottom; a `do` is conditioned on a case of the same package — or `` `alias`.`case` `` of a See-declared TANGL package — being established (`when`) or not (`unless`), or has no condition and always fires.
+**Cases only judge; endpoints execute in order.** A case (`tango:Cases`) holds judgment only. Execution — `do` statements — lives in the body of a `tango:Provides` endpoint or a `tango:Internal` trigger, which runs top to bottom; a `do` is conditioned on a case of the same package — or `` `alias`.`case` `` of a See-declared TANGO package — being established (`when`) or not (`unless`), or has no condition and always fires.
 
 **This is the English translation.** The canonical edition of TANGEUL — semantics and surface alike — is the Korean edition (`TANGEUL.ko.md`); this document follows it and defines the English surface (keywords and word order) of the same language. Grammar work changes the Korean edition first, and this edition is brought in line with it; where the two differ, the Korean edition wins. Every English sentence corresponds one-to-one to a Korean one and parses to the same AST, with the same Go generation.
 
 ## File format
 
-Markdown (`.md`). List items inside `## tangl:` sections are executable code; text outside those sections is documentation.
+Markdown (`.md`). List items inside `## tango:` sections are executable code; text outside those sections is documentation.
 
-- `## tangl:SectionName` — start of an executable code section. The header is exactly `## tangl:` plus a section name: `##tangl:`, `### tangl:`, `# tangl:`, `## Tangl:`, `##  tangl:` (two spaces) and an empty name are a "malformed tangl section header" error, and an unknown name is an "unknown tangl section" error. A section ends at the next ATX heading (`#` to `######` followed by a space or the end of the line). A leading UTF-8 BOM is ignored.
-- **One locale per document.** The first `## tangl:` header fixes the document's locale (`Subject`/`Cases`/… for English, `주제`/`사안`/… for Korean) and the whole document is read with that codec; a header of the other locale afterwards is an "unknown tangl section" error. A `.geul` stream is locale-free, so `tangl decode --locale en|ko` renders it in either locale.
+- `## tango:SectionName` — start of an executable code section. The header is exactly `## tango:` plus a section name: `##tango:`, `### tango:`, `# tango:`, `## Tango:`, `##  tango:` (two spaces) and an empty name are a "malformed tango section header" error, and an unknown name is an "unknown tango section" error. A section ends at the next ATX heading (`#` to `######` followed by a space or the end of the line). A leading UTF-8 BOM is ignored.
+- **One locale per document.** The first `## tango:` header fixes the document's locale (`Subject`/`Cases`/… for English, `주제`/`사안`/… for Korean) and the whole document is read with that codec; a header of the other locale afterwards is an "unknown tango section" error. A `.geul` stream is locale-free, so `tango decode --locale en|ko` renders it in either locale.
 - `- statement` — unordered executable code: top-level items of every section (including the `in case of`, `provides` and `on`/`every` heads themselves) and the nested items of a struct Definition
 - `1. statement` — ordered executable code. Numbers start at 1 and run without gaps; a non-contiguous number is a parser error
-- **Ordered bodies use numbered items only.** The bodies of `tangl:Cases`, `tangl:Provides` and `tangl:Internal` — the nested items under an `in case of` head, a `provides` head, and an `on`/`every` head — are ordered top to bottom, so `1. `, `2. `, … is their only form; a `- ` item in such a body is an error. An endpoint or Internal body executes in that order (§Provides, §Internal, §Execution order determinism)
+- **Ordered bodies use numbered items only.** The bodies of `tango:Cases`, `tango:Provides` and `tango:Internal` — the nested items under an `in case of` head, a `provides` head, and an `on`/`every` head — are ordered top to bottom, so `1. `, `2. `, … is their only form; a `- ` item in such a body is an error. An endpoint or Internal body executes in that order (§Provides, §Internal, §Execution order determinism)
 - `  - ` / `  1. ` — nested list. Only statements that open a block take nested items (`in case of`, `provides`, `on`/`every`, a struct `means`). A nested item under any other statement — the Subject, a See, a constant Definition, a node, a `do` statement, a Rules entry — is an error
 - `- ~~statement~~` — strikethrough is a comment. Ignored by the parser. An edge referencing a struck-through node without strikethrough is an error
-- **Inside a `## tangl:` section only blank lines and `- ` / `N. ` list items are allowed.** Any other non-blank line is a `file.md:N: unreadable line in tangl section` error: another list marker (`* `, `+ `, `1) `), a `-` not followed by a space (`-x`, `-<TAB>`), a line with no list marker (prose), a `#…` line that is not a heading, or a fenced code block (```` ``` ````/`~~~`). An item indented less than its first sibling is also an error. Prose belongs outside the sections
-- `## General Heading` / other text outside `## tangl:` sections — documentation (ignored by the parser). Headers and list items inside a fenced code block there are not parsed
+- **Inside a `## tango:` section only blank lines and `- ` / `N. ` list items are allowed.** Any other non-blank line is a `file.md:N: unreadable line in tango section` error: another list marker (`* `, `+ `, `1) `), a `-` not followed by a space (`-x`, `-<TAB>`), a line with no list marker (prose), a `#…` line that is not a heading, or a fenced code block (```` ``` ````/`~~~`). An item indented less than its first sibling is also an error. Prose belongs outside the sections
+- `## General Heading` / other text outside `## tango:` sections — documentation (ignored by the parser). Headers and list items inside a fenced code block there are not parsed
 
 ## Naming rules
 
@@ -39,25 +39,25 @@ do `error`.`Response` with {code: 403, message: "exam_close"} unless `can take e
 
 Backticks visually separate variables from keywords. Backticked = user-defined name; un-backticked = keyword or literal.
 
-A backtick name must be non-empty, with no leading or trailing whitespace, no run of consecutive spaces, and no control characters or invalid UTF-8 (a parser error). A name must also survive Go code generation: `tangl check` (`validate.Validate`) rejects a name whose generated Go identifier collides with another name's in the same scope (`order received` and `orderReceived`, or two Korean names that transliterate alike — a Hangul name becomes its Revised Romanization spelled per syllable, without sound changes: `출금 가능` → `ChulgeumGaneung`; runtime string keys such as `once:…` keep the original Hangul), with a Go keyword, with a name the generated code reserves (`g`, `tangl`, `toulmin`, …) or with an import name, and a name that leaves no identifier at all (only Han characters or emoji). The message shows both original names and the identifier. A See alias itself may be a Go keyword or a Go predeclared identifier (`error`, `string`, `len`, …): `tangl gen` imports such a package under the name `<alias>pkg` (`error` → `errorpkg`), and the collision check uses that import name.
+A backtick name must be non-empty, with no leading or trailing whitespace, no run of consecutive spaces, and no control characters or invalid UTF-8 (a parser error). A name must also survive Go code generation: `tango check` (`validate.Validate`) rejects a name whose generated Go identifier collides with another name's in the same scope (`order received` and `orderReceived`, or two Korean names that transliterate alike — a Hangul name becomes its Revised Romanization spelled per syllable, without sound changes: `출금 가능` → `ChulgeumGaneung`; runtime string keys such as `once:…` keep the original Hangul), with a Go keyword, with a name the generated code reserves (`g`, `tango`, `toulmin`, …) or with an import name, and a name that leaves no identifier at all (only Han characters or emoji). The message shows both original names and the identifier. A See alias itself may be a Go keyword or a Go predeclared identifier (`error`, `string`, `len`, …): `tango gen` imports such a package under the name `<alias>pkg` (`error` → `errorpkg`), and the collision check uses that import name.
 
 ## The seven sections
 
 | Section | Role | Required | Allowed syntax |
 |---|---|---|---|
-| `tangl:Subject` | Subject declaration (package and document name) | required | `this document is … of` |
-| `tangl:See` | Reference declaration | optional | `see ... from` |
-| `tangl:Definitions` | Term and Spec definitions | optional | `means ... as`, JSON string arrays, `reads ... from`, `has ... as` |
-| `tangl:Rules` | Predicate declarations | optional | `` `name` uses ``, `with`, `grounded on` |
-| `tangl:Cases` | Judgment | optional | `in case of`, `is required`, `is a .../counter/except rule`, `checking`, `qualified`, `don't ... when`, `attacks ... with force`, `supersedes`, `supersede in order:` |
-| `tangl:Provides` | Endpoints — executed in order | optional | `provides`, `is required`, `do`, `do ... once`, `do ... when`, **`do ... once when`**, **`do ... unless`**, `do ... when … if … % certain`, `with {…}`, `into {name: ctx["k"], …}` |
-| `tangl:Internal` | Internal work (ticks/events) — executed in order | optional | `on`, `every`, `until`, `do` (same forms as Provides) |
+| `tango:Subject` | Subject declaration (package and document name) | required | `this document is … of` |
+| `tango:See` | Reference declaration | optional | `see ... from` |
+| `tango:Definitions` | Term and Spec definitions | optional | `means ... as`, JSON string arrays, `reads ... from`, `has ... as` |
+| `tango:Rules` | Predicate declarations | optional | `` `name` uses ``, `with`, `grounded on` |
+| `tango:Cases` | Judgment | optional | `in case of`, `is required`, `is a .../counter/except rule`, `checking`, `qualified`, `don't ... when`, `attacks ... with force`, `supersedes`, `supersede in order:` |
+| `tango:Provides` | Endpoints — executed in order | optional | `provides`, `is required`, `do`, `do ... once`, `do ... when`, **`do ... once when`**, **`do ... unless`**, `do ... when … if … % certain`, `with {…}`, `into {name: ctx["k"], …}` |
+| `tango:Internal` | Internal work (ticks/events) — executed in order | optional | `on`, `every`, `until`, `do` (same forms as Provides) |
 
 Order: Subject → See → Definitions → Rules → Cases → Provides → Internal. Each statement type belongs only to its designated section — in particular, an execution statement (`do`, `do … once`, a certainty-gated `do`, `run C when X`, `undo`) inside a case is an error, and `run`/`check` (removed) inside an endpoint or Internal body is an error (TGP-020).
 
-Only `tangl:Subject` is required. `tangl:Cases`, `tangl:Provides` and `tangl:Internal` are each optional, but **a document needs at least one of the three** — a document with none of them is an error (TGP-005). A `tangl:Cases` section, when present, needs at least one case (`` in case of `X` ``, TGP-005). A document without cases — an operation document with only Provides and/or Internal — names in its `do` conditions the cases of other documents of the same package (§Subject). A case of another TANGL package is a `do` condition as `` `alias`.`case` `` (§Provides). `gen` emits no `Checking<Case>` wrapper and no graph for a document without cases.
+Only `tango:Subject` is required. `tango:Cases`, `tango:Provides` and `tango:Internal` are each optional, but **a document needs at least one of the three** — a document with none of them is an error (TGP-005). A `tango:Cases` section, when present, needs at least one case (`` in case of `X` ``, TGP-005). A document without cases — an operation document with only Provides and/or Internal — names in its `do` conditions the cases of other documents of the same package (§Subject). A case of another TANGO package is a `do` condition as `` `alias`.`case` `` (§Provides). `gen` emits no `Checking<Case>` wrapper and no graph for a document without cases.
 
-Each section appears at most once; a repeated section is an error that names the line of the first declaration. `tangl:Subject` holds exactly one item. A `provides` endpoint and an `on`/`every` trigger need at least one nested item, and a struct `means` at least one `has` field (the `+` in §Parsing grammar).
+Each section appears at most once; a repeated section is an error that names the line of the first declaration. `tango:Subject` holds exactly one item. A `provides` endpoint and an `on`/`every` trigger need at least one nested item, and a struct `means` at least one `has` field (the `+` in §Parsing grammar).
 
 ## Separation of judgment and execution — cases judge, endpoints execute in order
 
@@ -65,9 +65,9 @@ Judgment and execution live in **different sections**:
 
 | Section | Holds | Side effects |
 |---|---|---|
-| **`tangl:Cases`** | Pure judgment: required inputs, node registration, defeat and supersede edges. Produces only a verdict | ❌ never — an execution statement in a case is an error |
-| **`tangl:Provides`** (endpoint body) | Numbered steps executed top to bottom: required inputs and `do` statements, each conditioned on a case or unconditional. Cases are never called explicitly — naming a case in a `do` condition is the judgment | ✅ only the endpoint's own `do` statements |
-| **`tangl:Internal`** (trigger body) | Numbered `do` statements executed top to bottom on each tick/event | ✅ only the trigger's own `do` statements |
+| **`tango:Cases`** | Pure judgment: required inputs, node registration, defeat and supersede edges. Produces only a verdict | ❌ never — an execution statement in a case is an error |
+| **`tango:Provides`** (endpoint body) | Numbered steps executed top to bottom: required inputs and `do` statements, each conditioned on a case or unconditional. Cases are never called explicitly — naming a case in a `do` condition is the judgment | ✅ only the endpoint's own `do` statements |
+| **`tango:Internal`** (trigger body) | Numbered `do` statements executed top to bottom on each tick/event | ✅ only the trigger's own `do` statements |
 
 - A case is pure wherever it is used: **referenced as a rule** (`checking`), used as a `do` condition, or used as an `until` condition — judging it has **zero side effects**. Judgment is purely reused and tested.
 - Everything done after a judgment, and everything done to obtain information a judgment needs (e.g. a model lookup), is a `do` statement in an endpoint or Internal body (an unconditional `do` when it must run before any judgment). A step that writes its output to ctx is followed by a later numbered step whose condition case judges with that ctx.
@@ -77,7 +77,7 @@ Judgment and execution live in **different sections**:
 
 > **Code structure**: one case = one rule func `func(toulmin.Context, toulmin.Specs) (float64, any)`, one endpoint = one do func `func(toulmin.Context, toulmin.Specs) error` (§Go code generation).
 
-## Subject (tangl:Subject)
+## Subject (tango:Subject)
 
 ```
 - this document is `<document>` of `<package>`
@@ -88,33 +88,33 @@ The subject declares the **package name** and the **document name** — as in Go
 - **Every document in one directory declares the same package name** — a mismatch is an error (TGV-029). A package name that differs from the directory name is a warning (TGL-005).
 - **Case, Definition, Rule and Endpoint names are unique within a package** — two documents of one package declaring the same name of the same kind is an error (TGV-030). Package-level names from different documents that become the same Go identifier, or collide with another document's import name, are an error too (TGV-025, reported at the later document).
 - **Document names are unique within a package** (TGV-031). The document name labels traces and `once` keys.
-- **The generated Go file is named after the document file** — its extension (`.md`, `.geul`) replaced by `.go` (`order.md` → `order.go`, a Hangul file name is not transliterated). A reserved name is an error (TGV-038): the helper file `tangl_helpers.go` generated into every package, a name starting with `_` or `.` (ignored by the go tool), a name ending in `_test` (a test file), or one ending in `_<GOOS>`, `_<GOARCH>` or `_<GOOS>_<GOARCH>` (a build constraint — the part before the first `_` does not count, so `linux.md` is fine). `x.md` and `x.geul` in one directory are one document (only the `.md` is read), so two documents never generate the same Go file name.
+- **The generated Go file is named after the document file** — its extension (`.md`, `.geul`) replaced by `.go` (`order.md` → `order.go`, a Hangul file name is not transliterated). A reserved name is an error (TGV-038): the helper file `tango_helpers.go` generated into every package, a name starting with `_` or `.` (ignored by the go tool), a name ending in `_test` (a test file), or one ending in `_<GOOS>`, `_<GOARCH>` or `_<GOOS>_<GOARCH>` (a build constraint — the part before the first `_` does not count, so `linux.md` is fine). `x.md` and `x.geul` in one directory are one document (only the `.md` is read), so two documents never generate the same Go file name.
 - **Documents of the same package use each other's cases by name, without a See declaration** (like identifiers of one Go package): the `X` of `` checking `X` `` or of a `do` condition `` when `X` `` is looked up in the other documents of the package when this document has no such case.
 - Package rules cannot be checked from one document, so the **package check** (`pkg/tangeul/registry` reading a directory's documents together) owns them. Checking a single document (`validate.Validate`) treats it as a one-document package; a document that uses a case from another document of its package is checked through the package check.
 
 External case references in **another** package go through a See-declared **local alias**, `` `alias`.`caseName` `` (analogous to Go's `import x "path"`). See §Cases (`checking`) and §References.
 
-## References (tangl:See)
+## References (tango:See)
 
 ```
 - see `<alias>` from `<path>`
 ```
 
 **The kind of a reference is decided by what its path names**, not by where the alias is used (`using` or `checking`):
-- **TANGL package**: when, relative to the declaring document's directory, `<path>` is a directory holding TANGL documents (a `.md` with a `## tangl:` header outside a code block, or a `.geul`), the documents of that directory are the referenced package (a path never names a single file). The plain form is the default — `` see `admin` from `admin` ``; `./admin` is accepted with the same meaning, and so is a path going up (`../admin`). Its cases are judged as `` checking `admin`.`case` ``.
+- **TANGO package**: when, relative to the declaring document's directory, `<path>` is a directory holding TANGO documents (a `.md` with a `## tango:` header outside a code block, or a `.geul`), the documents of that directory are the referenced package (a path never names a single file). The plain form is the default — `` see `admin` from `admin` ``; `./admin` is accepted with the same meaning, and so is a path going up (`../admin`). Its cases are judged as `` checking `admin`.`case` ``.
 - **Go package**: otherwise `<path>` is a Go import path (toulmin and the like), and the package's rule functions and Spec factories are called as `` `alias`.`Name` ``.
-- **When both could apply, the local TANGL package wins**: with a `log` directory of TANGL documents next to the document, `` see `l` from `log` `` names that directory, not Go's standard `log`.
-- Path resolution (relative path → directory → documents, and the generated Go import path) happens only in `pkg/tangeul/registry`. The generated Go import path of a TANGL package is the module path of the nearest `go.mod` above its directory joined with the directory's path relative to that module root — `registry.TanglImports` computes it and hands it to `gen` as `GenerateOptions.Imports` (as `tangl gen` does). An `x.md` and an `x.geul` side by side are one document; only the `.md` is read.
-- A mismatch between kind and use is an error (TGV-028): calling a function through a TANGL-package alias (`` uses `admin`.`F` ``, `` do `admin`.`F` ``) or judging a case through a Go-package alias (`` checking `log`.`X` ``, the `do` condition `` when `log`.`X` ``). A case missing from the referenced TANGL package is TGV-009, and a path whose directory cannot be read is TGV-032. The kind needs the filesystem, so the package check owns these three.
+- **When both could apply, the local TANGO package wins**: with a `log` directory of TANGO documents next to the document, `` see `l` from `log` `` names that directory, not Go's standard `log`.
+- Path resolution (relative path → directory → documents, and the generated Go import path) happens only in `pkg/tangeul/registry`. The generated Go import path of a TANGO package is the module path of the nearest `go.mod` above its directory joined with the directory's path relative to that module root — `registry.TangoImports` computes it and hands it to `gen` as `GenerateOptions.Imports` (as `tango gen` does). An `x.md` and an `x.geul` side by side are one document; only the `.md` is read.
+- A mismatch between kind and use is an error (TGV-028): calling a function through a TANGO-package alias (`` uses `admin`.`F` ``, `` do `admin`.`F` ``) or judging a case through a Go-package alias (`` checking `log`.`X` ``, the `do` condition `` when `log`.`X` ``). A case missing from the referenced TANGO package is TGV-009, and a path whose directory cannot be read is TGV-032. The kind needs the filesystem, so the package check owns these three.
 - Cross-document composition is a Go **cross-package call fixed at `gen` time** (not a runtime dynamic loader): `gen` emits `` `alias`.`Checking<Case>` ``. See §Cases (`checking` · CASE_REF).
 
-`gen` uses the alias itself as the Go import name, so an alias must be a **Go identifier** — a letter (Hangul included) or `_` followed by letters, digits and `_`. An alias with a space or punctuation such as `-` or `.` (`` `account funcs` ``), or the lone `_`, is a `tangl check` error (TGV-011). A Go keyword or predeclared identifier (`error`, …) is accepted (imported as `<alias>pkg`, §Provides).
+`gen` uses the alias itself as the Go import name, so an alias must be a **Go identifier** — a letter (Hangul included) or `_` followed by letters, digits and `_`. An alias with a space or punctuation such as `-` or `.` (`` `account funcs` ``), or the lone `_`, is a `tango check` error (TGV-011). A Go keyword or predeclared identifier (`error`, …) is accepted (imported as `<alias>pkg`, §Provides).
 
-A Go package path that begins with `tangl/` names a package inside this module: `gen` imports `tangl/<pkg>` as `github.com/park-jun-woo/tangl/pkg/<pkg>` (the module ships `tangl/types`). Any other Go path is the import path as written, so an application's own Go packages (`app/log`, `bank/core`) are written in full.
+A Go package path that begins with `tango/` names a package inside this module: `gen` imports `tango/<pkg>` as `github.com/toulminhq/tango/pkg/<pkg>` (the module ships `tango/types`). Any other Go path is the import path as written, so an application's own Go packages (`app/log`, `bank/core`) are written in full.
 
-## Term definitions (tangl:Definitions)
+## Term definitions (tango:Definitions)
 
-Constants (`means`), constructor-backed Specs (`means ... as`), structs (`means` + `has`), syntax-directed JSON string-list Specs, and registry-loaded file Specs. Predicate criteria are owned by Rules through their `with` clause. Basic types (`Text`, `Integer`, `Number`, `Boolean`, `Email`, `Date`, `Time`, `URL`, `Currency`, `Quantity`) are provided by `tangl/types`.
+Constants (`means`), constructor-backed Specs (`means ... as`), structs (`means` + `has`), syntax-directed JSON string-list Specs, and registry-loaded file Specs. Predicate criteria are owned by Rules through their `with` clause. Basic types (`Text`, `Integer`, `Number`, `Boolean`, `Email`, `Date`, `Time`, `URL`, `Currency`, `Quantity`) are provided by `tango/types`.
 
 ```
 - `credit threshold` means 650 as `credit`.`Threshold`
@@ -129,11 +129,11 @@ An inline list must be exactly one valid JSON `[]string`; `[]` is valid and sour
 
 The literal rule of a constant value is the same in both editions: a double-quoted literal is a string value, and one left unclosed or followed by more text after its closing quote is an error (TGP-017). An unquoted literal cannot hold a backtick or a control character (TGP-017). Only the KO edition also rejects a spaced Hangul word in an unquoted literal (TGP-017, language-specific — it reads like a particle there). A JSON error in a value starting with `[` (an unclosed one included) is TGP-018.
 
-In a file Definition the loader type is a backtick **name** and the path is one double-quoted **string value** (none, unquoted, two, or unclosed is TGP-018; other text after the path is TGP-015). A consumer `DefinitionLoaderRegistry` resolves the type; the `tangl gen` CLI registers one loader, `JSON list` (the file holds one JSON array of strings). Every file Definition is loaded exactly once before evaluation or generation; relative paths resolve against the directory of `Document.Path`. A missing registry/type/file or a loader parse failure aborts materialization. The loader returns a portable string-list snapshot: eval fixes it for the compiled session and gen embeds the same values into generated Go. The judgment engine and generated program perform no file IO during a verdict.
+In a file Definition the loader type is a backtick **name** and the path is one double-quoted **string value** (none, unquoted, two, or unclosed is TGP-018; other text after the path is TGP-015). A consumer `DefinitionLoaderRegistry` resolves the type; the `tango gen` CLI registers one loader, `JSON list` (the file holds one JSON array of strings). Every file Definition is loaded exactly once before evaluation or generation; relative paths resolve against the directory of `Document.Path`. A missing registry/type/file or a loader parse failure aborts materialization. The loader returns a portable string-list snapshot: eval fixes it for the compiled session and gen embeds the same values into generated Go. The judgment engine and generated program perform no file IO during a verdict.
 
-## Rules (tangl:Rules)
+## Rules (tango:Rules)
 
-**Judgment has three layers.** An atomic judgment is made by a rule function (a Go host function); combining judgments (warrants, rebuttals, exceptions, `don't`, `supersedes`, `checking` another case) is the job of a case; the conclusion comes from evaluate. A Rules entry names one atomic judgment and declares its function, its criteria and its grounds — there is no condition-expression grammar (comparisons, logic, paths, quantifiers). Common atomic judgments such as comparisons use the rule functions of tanglstd's `expression` package (`github.com/park-jun-woo/tanglstd/expression`).
+**Judgment has three layers.** An atomic judgment is made by a rule function (a Go host function); combining judgments (warrants, rebuttals, exceptions, `don't`, `supersedes`, `checking` another case) is the job of a case; the conclusion comes from evaluate. A Rules entry names one atomic judgment and declares its function, its criteria and its grounds — there is no condition-expression grammar (comparisons, logic, paths, quantifiers). Common atomic judgments such as comparisons use the rule functions of tangostd's `expression` package (`github.com/toulminhq/tangostd/expression`).
 
 Rule declarations own the predicate implementation and its predicate inputs. A
 rule may be bound into multiple Cases with different roles, levels, and
@@ -149,7 +149,7 @@ qualifiers.
 - `account rows exist` uses `expression`.`IsNotEmpty` with {value: ctx["users"]}
 ```
 
-(The See section declares `` see `expression` from `github.com/park-jun-woo/tanglstd/expression` ``.) Every input of an `expression` function is `any`: `IsEmpty`/`IsNotEmpty` and `IsTrue`/`IsNotTrue` take `value`; `Equals`/`NotEquals`, `IsGreaterThan`/`IsNotGreaterThan`, `IsLessThan`/`IsNotLessThan`, `IsAtLeast`/`IsNotAtLeast` and `IsAtMost`/`IsNotAtMost` take `value` and `target`; `IsIn`/`IsNotIn` take `value` and `list`. How a Definitions list (`` `x` means ["a", "b"] ``) is passed as the `list` of `IsIn` is not decided yet — for now `list` is an array literal.
+(The See section declares `` see `expression` from `github.com/toulminhq/tangostd/expression` ``.) Every input of an `expression` function is `any`: `IsEmpty`/`IsNotEmpty` and `IsTrue`/`IsNotTrue` take `value`; `Equals`/`NotEquals`, `IsGreaterThan`/`IsNotGreaterThan`, `IsLessThan`/`IsNotLessThan`, `IsAtLeast`/`IsNotAtLeast` and `IsAtMost`/`IsNotAtMost` take `value` and `target`; `IsIn`/`IsNotIn` take `value` and `list`. How a Definitions list (`` `x` means ["a", "b"] ``) is passed as the `list` of `IsIn` is not decided yet — for now `list` is an array literal.
 
 **Combination belongs to cases.** Joining atomic judgments with "and / or / not" is written with a case's general, counter and except rules, its `don't` and `supersedes` edges, and `checking` another case (§Cases). Quantifiers ("any", "all") are also expressed as case combination (the toulmin graph). The form of a case that judges each element of a list is decision pending.
 
@@ -169,7 +169,7 @@ be removed in the next cleanup.
 `with` and `grounded on` are predicate properties and therefore belong to the
 Rules declaration. A Case that cites the rule does not repeat these properties.
 
-- **Execution binding** — predicate execution is **not built into the engine** (`github.com/park-jun-woo/toulmin/go/pkg/toulmin`). The implementation provides a **reference evaluator** (`eval`): a consumer loads a document, injects a host-function `Resolver`, and binds each `tangl:Rules` entry to a `func(toulmin.Context, toulmin.Specs) (float64, any)` that receives the rule's `with` Specs. A bare (alias-less) function name resolves to a document rule of that name first, then to the `Resolver`. The code generator (`gen`) is the other path: it registers the host function directly in each case graph.
+- **Execution binding** — predicate execution is **not built into the engine** (`github.com/toulminhq/toulmingo/pkg/toulmin`). The implementation provides a **reference evaluator** (`eval`): a consumer loads a document, injects a host-function `Resolver`, and binds each `tango:Rules` entry to a `func(toulmin.Context, toulmin.Specs) (float64, any)` that receives the rule's `with` Specs. A bare (alias-less) function name resolves to a document rule of that name first, then to the `Resolver`. The code generator (`gen`) is the other path: it registers the host function directly in each case graph.
 
 ### Rule arguments — `{…}` in the `with` clause
 
@@ -182,13 +182,13 @@ A host rule (`uses`) takes named arguments — values read from ctx when the rul
 
 - **The block follows the rules of `do` arguments** (§do arguments and output): the name rule, a repeated name is an error, the top-level `{}` is rejected, and a value is a `ctx[…]` reference (one or two levels), a JSON literal (string, number, `true`/`false`, `null`), or a nested object/array within the same depth limits. A `ctx[…]` reference may stand anywhere in the block — as a top-level value or inside a nested object or array (`{claims: {id: ctx["u"]["id"]}, items: [{a: ctx["x"]}, ctx["y"]["z"]]}`); the depth limits still apply.
 - **Together with definition terms** it is joined with `and`, as terms are today (`` with `blocklist` and {…} ``). A `with` clause holds at most one `{…}` block.
-- **Where it is accepted**: every statement that takes a `with` clause — a `tangl:Rules` entry `` `n` uses <func> with … ``, and a Case node's `using … with …`, which is accepted only as legacy migration input (§Node registration). A `checking` node takes no `{…}` (TGV-022).
+- **Where it is accepted**: every statement that takes a `with` clause — a `tango:Rules` entry `` `n` uses <func> with … ``, and a Case node's `using … with …`, which is accepted only as legacy migration input (§Node registration). A `checking` node takes no `{…}` (TGV-022).
 - **Generation**: each entry of the block becomes one `toulmin.InSpec`, passed to `.With(…)` along with the definition-term Specs, with the same value encoding as `do` arguments (every ctx reference, top-level or nested, is carried in `Value` as `toulmin.CtxRef{Path: …}` and resolved against the evaluating Context when the rule function reads it — `nil` if missing; JSON literals and nested values as `Value`). The rule function reads them with `toulmin.Arg`/`OptArg`.
 - **`Funcs` check**: a block name that is not an `in:` name of the function's Usage is an error (TGV-036, §Go code generation, Callable functions).
 
-## Cases (tangl:Cases) — judgment
+## Cases (tango:Cases) — judgment
 
-**Cases only judge.** A case body holds only required inputs, node registration, and defeat/supersede edges. Execution statements — `do` (with or without arguments/output), `do … once`, a certainty-gated `do`, `run C when X`, and `undo` (compensation) — are an error inside a case (TGP-020). Whatever is done after a judgment, and whatever is done to obtain information a judgment needs, is written as a `do` statement in a `tangl:Provides` endpoint body or a `tangl:Internal` body (§Provides, §Internal).
+**Cases only judge.** A case body holds only required inputs, node registration, and defeat/supersede edges. Execution statements — `do` (with or without arguments/output), `do … once`, a certainty-gated `do`, `run C when X`, and `undo` (compensation) — are an error inside a case (TGP-020). Whatever is done after a judgment, and whatever is done to obtain information a judgment needs, is written as a `do` statement in a `tango:Provides` endpoint body or a `tango:Internal` body (§Provides, §Internal).
 
 A case body (the items under `in case of`) is written with numbered items (`1. `, `2. `, …) only; a `- ` item there is an error.
 
@@ -199,7 +199,7 @@ A case body (the items under `in case of`) is written with numbered items (`1. `
   1. `<field>` is required
   2. `<field>` is required as <Type>
 ```
-Case names conventionally follow the `can ...` question form. `is required` declares a required context field (`as <Type>` adds its type); in an endpoint body it is checked at its position at run time — a missing field stops the execution with `tangl.ErrRequired` (§Provides).
+Case names conventionally follow the `can ...` question form. `is required` declares a required context field (`as <Type>` adds its type); in an endpoint body it is checked at its position at run time — a missing field stops the execution with `tango.ErrRequired` (§Provides).
 
 ### Node registration
 
@@ -219,7 +219,7 @@ Each line below is one item of a case body:
 
 The `using`/`with`/`grounded on` node forms (the last two lines) are legacy input
 accepted for migration. New canonical documents declare those predicate
-properties in `tangl:Rules` and cite the same name here with only role,
+properties in `tango:Rules` and cite the same name here with only role,
 qualifier, and level. If a Rules declaration exists, repeating its predicate
 properties in a Case is a load error. `checking` remains a Case-owned
 composition form. The legacy `with` clause takes a rule-argument `{…}` block the
@@ -237,7 +237,7 @@ the shortest decimal (`0.8`).
 > accept `` checking `alias`.`case` `` and `gen` compiles it, but the `.geul`
 > stream cannot carry it yet — the GEUL TOULMIN NODE `F_CHECK` field is a REF to
 > a case record of the same document, with no slot for another document's case.
-> `tangl encode` therefore fails on such a node with an explicit error. Until the
+> `tango encode` therefore fails on such a node with an explicit error. Until the
 > GEUL grammar grows a cross-document case reference, cross-document composition
 > is reachable only from an in-memory AST (`parser.ParseSource` for English,
 > the `Doc.AST` of `ko.KoCodec{}.Encode` for Korean → `gen`).
@@ -268,7 +268,7 @@ evaluation time.
 | `with <Spec>` | judgment-criteria spec | fixed at declaration time |
 | `grounded on <ground>` | external fact resolved at evaluation time | evaluation time — a different axis |
 
-`checking <case>` is **judgment composition** — using another case's verdict as a rule. It **compiles to Evaluate** and fires no side effects. Circular references are forbidden. The target is a `CASE_REF` (the same grammar as `FUNC_REF`): a bare local `` `case` `` names a case in the same document or, failing that, in another document of the same package, and an alias-qualified `` `alias`.`case` `` names a case of another TANGL package reached through a See-declared local alias. A cross-document reference **compiles to a Go cross-package call fixed at `gen` time**: `gen` emits `` `alias`.`Checking<Case>` `` — a call into the exported wrapper the referenced document's own `gen` output publishes for that case — and adds an import of the referenced document's generated package (its import path derived by the registry from the referenced package directory; see §References). Every case is externally addressable, so a document exports a `Checking<Case>` wrapper for **each** of its cases, whether or not it checks them itself. Cross-document cycles (A's case checks B's case checks A's case) are rejected by the package check (`registry.DiagnosePackage`, TGV-027) before `gen` runs. (The `.geul` stream cannot yet carry a cross-document reference — see the note under §Node registration.)
+`checking <case>` is **judgment composition** — using another case's verdict as a rule. It **compiles to Evaluate** and fires no side effects. Circular references are forbidden. The target is a `CASE_REF` (the same grammar as `FUNC_REF`): a bare local `` `case` `` names a case in the same document or, failing that, in another document of the same package, and an alias-qualified `` `alias`.`case` `` names a case of another TANGO package reached through a See-declared local alias. A cross-document reference **compiles to a Go cross-package call fixed at `gen` time**: `gen` emits `` `alias`.`Checking<Case>` `` — a call into the exported wrapper the referenced document's own `gen` output publishes for that case — and adds an import of the referenced document's generated package (its import path derived by the registry from the referenced package directory; see §References). Every case is externally addressable, so a document exports a `Checking<Case>` wrapper for **each** of its cases, whether or not it checks them itself. Cross-document cycles (A's case checks B's case checks A's case) are rejected by the package check (`registry.DiagnosePackage`, TGV-027) before `gen` runs. (The `.geul` stream cannot yet carry a cross-document reference — see the note under §Node registration.)
 
 > **Implementation note (case composition rule)**: a case may have multiple warrants (`general rule`). The "case's judgment" that `checking` references is composed by the following rule — among a case's Evaluate results, **if one or more warrants prevail (verdict > 0), the case is established**. `until` (§Internal) and the condition of a `do` statement (§Provides) use the same rule — equivalently, the case's verdict (the maximum verdict among its general rules, `−1` if none) is `> 0`. A `checking` node is a bool rule: established → `+1`, otherwise `−1`. If evaluating the checked case fails (a rule panics or returns an out-of-range verdict), the generated wrapper does not fold the failure into `−1`; it re-raises it, and the calling graph's `Evaluate`/`Run` returns that error.
 
@@ -309,7 +309,7 @@ While the attacker applies, it attacks the target. `do not` is equivalent to `do
 - **Force** `F` scales one attack: the attacker's contribution `(v+1)/2` is multiplied by `F` before it enters the denominator (rebuttal) or the gate (exception) — §Judgment terms. It is a property of the edge; do not confuse it with a node's Strength (defeasible/strict) or its qualifier.
 - `F` is a number in `[0, 1]` with at most four decimal places. A value outside the range or a finer one is a load error (the parser rejects the literal; `Validate` rejects such a value in any AST).
 - The explicit form always records its force — `with force 1` and `with force 1.0` set `F_FORCE` and stay the explicit statement on every round trip; only `don't` leaves it off.
-- **Spelling and round trips.** The `.geul` stream stores the force as a SIGNED-DECIMAL with trailing zeros trimmed, so `0.50` and `0.5` are the same value there. The authored bytes are not lost: the whole source is kept in the stream's SOURCE record, and mode-1 decoding (`tangl decode`) replays it byte-for-byte, `0.50` included. Mode-2 decoding (`tangl decode --locale en|ko`) regenerates each statement from the AST and prints the shortest decimal (`0.5`, `1`). This is the same rule `qualified` follows.
+- **Spelling and round trips.** The `.geul` stream stores the force as a SIGNED-DECIMAL with trailing zeros trimmed, so `0.50` and `0.5` are the same value there. The authored bytes are not lost: the whole source is kept in the stream's SOURCE record, and mode-1 decoding (`tango decode`) replays it byte-for-byte, `0.50` included. Mode-2 decoding (`tango decode --locale en|ko`) regenerates each statement from the AST and prints the shortest decimal (`0.5`, `1`). This is the same rule `qualified` follows.
 
 ### Supersede edges (supersedes)
 
@@ -339,9 +339,9 @@ expanded pairs.
 Like defeat edges, supersede edges must reference nodes registered in the same
 case and must not form a cycle (validated independently of the Attacks graph).
 
-> **Acyclicity constraint**: Cases must always be an **acyclic DAG** (enforced by the engine's `detectCycle`). `checking` composition must not form a cycle, and **repetition does not belong in Cases** — it is expressed via Internal's tick loop. `tangl check` reports every independent cycle, in document declaration order, with its path; a `don't` or `supersedes` cycle is prefixed with its case (`case "c": supersedes cycle detected at "z": "z" -> "w" -> "z"`).
+> **Acyclicity constraint**: Cases must always be an **acyclic DAG** (enforced by the engine's `detectCycle`). `checking` composition must not form a cycle, and **repetition does not belong in Cases** — it is expressed via Internal's tick loop. `tango check` reports every independent cycle, in document declaration order, with its path; a `don't` or `supersedes` cycle is prefixed with its case (`case "c": supersedes cycle detected at "z": "z" -> "w" -> "z"`).
 
-## Provides (tangl:Provides) — endpoints, executed in order
+## Provides (tango:Provides) — endpoints, executed in order
 
 The **entry points** this Subject exposes externally. Judgment lives in Cases; execution lives in the endpoint body (and in Internal bodies, §Internal). **An endpoint body runs top to bottom, in order**, so it is written with numbered items (`1. `, `2. `, …) only — a `- ` item there is an error. Execution statements (`do`) are written only in an endpoint or Internal body. **An endpoint body holds only `is required` and `do` statements** — `` run `C` `` / `` check `C` ``, which called a case explicitly, are removed: they are an error in an endpoint body and in an Internal body (TGP-020). Naming a case in a `do` statement's condition is the judgment. The document's location determines the mode of provision:
 
@@ -369,7 +369,7 @@ The **entry points** this Subject exposes externally. Judgment lives in Cases; e
 | Syntax | Meaning |
 |---|---|
 | `` provides `<name>` `` | Endpoint declaration. Called externally as `` subject.`name` ``. Opens the block "if this endpoint is performed, [carry out its body in order]" — the same family as a case's `in case of` |
-| `` `<field>` is required `` | Required input, checked at its written position. Rejected if absent (`tangl.ErrRequired`) |
+| `` `<field>` is required `` | Required input, checked at its written position. Rejected if absent (`tango.ErrRequired`) |
 | `` do `<func>` `` | Unconditional: always executes the **leaf action** (func) |
 | `` do `<func>` when `<case>` `` | If the case is established (verdict > 0), executes the func |
 | `` do `<func>` once when `<case>` `` | Same as above, but **at most once per ctx lifetime** (§once) |
@@ -377,17 +377,17 @@ The **entry points** this Subject exposes externally. Judgment lives in Cases; e
 | `` do `<func>` unless `<case>` `` | If the case is **not** established (verdict ≤ 0), executes the func — the rejection form |
 | `` do `math`.`Sum` once with {list: ctx["list"], key: "money"} into {total: ctx["total"]} when `<case>` `` | `do` with named arguments and an output block (function output `total` written to ctx key `total`) — §do arguments and output |
 
-- **The condition is a case.** The condition `` `C` `` of a `do` statement is the name of a case in the same document or, failing that, in another document of the same package — not the name of a node inside a case (an unknown case is a `tangl check` error). An alias-qualified `` `alias`.`case` `` (`` do `F` when `admin`.`can manage` ``) names a case of the TANGL package the See alias refers to; it is checked like `` checking `alias`.`Y` `` in a case body: the alias must be declared in See (TGV-010), it must be a TANGL-package alias (TGV-028), and the package must have that case (TGV-009 — the last two in the package check). `gen` calls that package's `` `alias`.`Checking<Case>` ``. `` when `C` `` fires the `do` if case `C`'s verdict is `> 0` (the case is established, §Judgment terms).
+- **The condition is a case.** The condition `` `C` `` of a `do` statement is the name of a case in the same document or, failing that, in another document of the same package — not the name of a node inside a case (an unknown case is a `tango check` error). An alias-qualified `` `alias`.`case` `` (`` do `F` when `admin`.`can manage` ``) names a case of the TANGO package the See alias refers to; it is checked like `` checking `alias`.`Y` `` in a case body: the alias must be declared in See (TGV-010), it must be a TANGO-package alias (TGV-028), and the package must have that case (TGV-009 — the last two in the package check). `gen` calls that package's `` `alias`.`Checking<Case>` ``. `` when `C` `` fires the `do` if case `C`'s verdict is `> 0` (the case is established, §Judgment terms).
 - **Unconditional `do`.** Without `when`/`unless` a `do` always fires: `` do `F` ``, `` do `F` once ``, `` do `Session`.`FindByID` with {id: ctx["me"]["sid"]} into {sess: ctx["sess"]} ``. A lookup that obtains information a later judgment needs is written this way. A certainty clause or `unless` needs a condition case, so either one on an unconditional `do` is an error.
 - **A case is judged once per endpoint execution.** A case is judged when it first appears in a condition — after the earlier steps (e.g. information-gathering `do`s) have finished — and its result (verdict and evidence) is reused until that endpoint execution ends. A later `do` that changes ctx does not cause re-judgment. Several steps conditioned on the same case (positive or negated) share the first judgment.
 - **Reusing rule results is the engine's job.** Generated code registers named host rule functions directly (`g.Rule(alias.F)`, so traces keep the original function name), and the toulmin engine remembers the result of the same function evaluated with Specs of equal value (ctx references compared by their resolved values) — several cases using the same rule with the same inputs (for example an expensive bcrypt password check) compute it once. The memory is cleared on every ctx write (`MapContext.Set`, a `do`'s outputs, …), so a case first judged after a `do` changed ctx re-evaluates its rules against the new ctx. What happens once per execution is the **case verdict** (above).
 - **Negated condition.** `` unless `C` `` fires the `do` if case `C`'s verdict is `≤ 0` (the case is not established). There is no separate rejection statement — **rejection = negated condition + `do`**. A negated `do` may carry `once`, arguments and an output, but **not** a certainty clause (error).
-- **`is required` is checked where it is written.** The `is required` items and the `do` statements of a body form one sequence in line order: `` `f` is required `` checks ctx for `f` when execution reaches that step and, if it is absent, stops the endpoint with `tangl.ErrRequired`. A later `is required` can therefore check a value an earlier `do` wrote to ctx.
-- **Stopping.** If a `do` returns an error, the endpoint stops right there and returns that error — later items are not executed. A `do` that itself fails behaves the same. Rejection example: `` do `error`.`Response` with {code: 403, message: "exam_close"} unless `can take exam` `` — `error`.`Response` is a host function; it returns an error and so stops the endpoint. Rejection functions such as `error`/`Response` are provided by the application (host); tangl does not create them.
+- **`is required` is checked where it is written.** The `is required` items and the `do` statements of a body form one sequence in line order: `` `f` is required `` checks ctx for `f` when execution reaches that step and, if it is absent, stops the endpoint with `tango.ErrRequired`. A later `is required` can therefore check a value an earlier `do` wrote to ctx.
+- **Stopping.** If a `do` returns an error, the endpoint stops right there and returns that error — later items are not executed. A `do` that itself fails behaves the same. Rejection example: `` do `error`.`Response` with {code: 403, message: "exam_close"} unless `can take exam` `` — `error`.`Response` is a host function; it returns an error and so stops the endpoint. Rejection functions such as `error`/`Response` are provided by the application (host); tango does not create them.
 - **`undo` (compensation)** is not accepted in a case, and since its form and meaning in an endpoint are not decided, it is not accepted in an endpoint or an Internal body either (error, **decision pending**) — §undo.
 
 ```
-## tangl:Provides
+## tango:Provides
 - provides `take exam`
   1. `examinee` is required
   2. do `Session`.`FindByID` with {id: ctx["me"]["sid"]} into {sess: ctx["sess"]}
@@ -395,7 +395,7 @@ The **entry points** this Subject exposes externally. Judgment lives in Cases; e
   4. do `exam`.`Start` once with {exam: ctx["exam"]} into {session: ctx["session"]} when `can take exam`
 ```
 
-`error` is declared in See as `` see `error` from `github.com/park-jun-woo/tanglstd/errors` ``. An alias may equal a Go keyword or a Go predeclared identifier (`error`, `string`, `len`, `nil`, …): `tangl gen` imports such a package under the name `<alias>pkg` (e.g. `errorpkg`). Function names are Go function names as written (`Response`).
+`error` is declared in See as `` see `error` from `github.com/toulminhq/tangostd/errors` ``. An alias may equal a Go keyword or a Go predeclared identifier (`error`, `string`, `len`, `nil`, …): `tango gen` imports such a package under the name `<alias>pkg` (e.g. `errorpkg`). Function names are Go function names as written (`Response`).
 
 Read by an auditor: "To take an exam — the examinee is required. Look up my session by its id and write it to ctx. If the exam cannot be taken, reject with exam_close and stop. If it can be taken, start the exam **once** and write the session to ctx."
 
@@ -416,7 +416,7 @@ A `do` statement has one form: `` do <func> [once] [with {<name>: <value>, …}]
 10. do `auth`.`NewOpaqueToken` into {token: ctx["mt"], hash: ctx["mt-hash"]}
 ```
 
-- **Arguments** are named arguments `{name: value, …}` written in JSON plus two extensions (unquoted keys, and ctx references `ctx["a"]["b"]`) — every other literal rule (string escapes, number sign/fraction/exponent, …) is standard JSON (RFC 8259). The name is unquoted (letters, digits, `_`, `-`; starting with a letter or `_`, not ending with `-`). Input and output names are lowercase kebab-case by convention (`token-hash`) — they must match the `in:`/`out:` names of the referenced package's `Funcs` Usage. They are named, so order carries no meaning (rendering alone follows source order). A repeated name is a `tangl check` error; the top-level `{}` is not accepted. **This is the only argument form** — there is no single-literal positional argument.
+- **Arguments** are named arguments `{name: value, …}` written in JSON plus two extensions (unquoted keys, and ctx references `ctx["a"]["b"]`) — every other literal rule (string escapes, number sign/fraction/exponent, …) is standard JSON (RFC 8259). The name is unquoted (letters, digits, `_`, `-`; starting with a letter or `_`, not ending with `-`). Input and output names are lowercase kebab-case by convention (`token-hash`) — they must match the `in:`/`out:` names of the referenced package's `Funcs` Usage. They are named, so order carries no meaning (rendering alone follows source order). A repeated name is a `tango check` error; the top-level `{}` is not accepted. **This is the only argument form** — there is no single-literal positional argument.
 - A **value** is a scalar or a nested object/array. A scalar is a ctx reference or a JSON literal. A ctx reference is `ctx["key"]` or `ctx["key"]["key"]` (read at run time; one or two levels — a third level such as `ctx["a"]["b"]["c"]` and an empty key `ctx[""]` at either level are errors). A JSON literal is a string `"money"` (JSON escapes `\"`, `\n`, `\u00e9`, …), a number (`403`, `-1`, `0.5`, `-1.5e3` — a leading zero, a `+` sign or `.5` are errors, as in JSON), `true`/`false`, or `null`. An integer (a number without `.`, `e` or `E`) is passed as `int64`, any other number as `float64`, `true`/`false` as `bool`, and `null` as `nil`. An integer outside `int64` and a number with no finite `float64` value (`1e400`) are generation errors.
 - **Nested values and depth.** The argument block `{…}` itself is level 1.
   - Level 2 (a value of the argument block) is a scalar, an object `{name: value, …}` or an array `[value, …]`.
@@ -438,11 +438,11 @@ A `do` statement has one form: `` do <func> [once] [with {<name>: <value>, …}]
 
 > **Implementation note (function signature)**: functions referenced by `do` follow the Go signature `func(ctx toulmin.Context, specs toulmin.Specs) error`. Arguments and outputs reach the function as `toulmin.Specs` of `toulmin.InSpec`/`toulmin.OutSpec` (§Go code generation); the function reads inputs with `toulmin.Arg`/`OptArg` and writes its outputs with `specs.Set`.
 
-> **Not yet available**: the `.geul` stream has no slot for an endpoint or Internal `do` statement, so `tangl encode` rejects it with an explicit error.
+> **Not yet available**: the `.geul` stream has no slot for an endpoint or Internal `do` statement, so `tango encode` rejects it with an explicit error.
 
 ### Certainty clause
 
-`if at least/above/less than/at most <N>% certain` gates a `when` condition on the certainty of the condition case's verdict (§verdict → percent conversion). `N` is an integer from 0 to 100; a larger value is a parser error. The gate compares the condition case's verdict — the `float64` of the case's rule func, the maximum verdict among its general rules (§Go code generation). Because a `do` fires only when its case is established (above 50%, verdict > 0), the meaningful range is `(50%, 100%]`: `at most N%` / `less than N%` with `N ≤ 50` never pass, and `at least N%` / `above N%` with `N ≤ 50` always pass. `tangl check` (`validate.Lint`) warns about both. A certainty clause combined with `unless`, or on a `do` without a condition, is an error.
+`if at least/above/less than/at most <N>% certain` gates a `when` condition on the certainty of the condition case's verdict (§verdict → percent conversion). `N` is an integer from 0 to 100; a larger value is a parser error. The gate compares the condition case's verdict — the `float64` of the case's rule func, the maximum verdict among its general rules (§Go code generation). Because a `do` fires only when its case is established (above 50%, verdict > 0), the meaningful range is `(50%, 100%]`: `at most N%` / `less than N%` with `N ≤ 50` never pass, and `at least N%` / `above N%` with `N ≤ 50` always pass. `tango check` (`validate.Lint`) warns about both. A certainty clause combined with `unless`, or on a `do` without a condition, is an error.
 
 ### The once modifier
 
@@ -497,10 +497,10 @@ Step 2's judgment comes **after** step 1's execution. Auditors must not read thi
 - **One endpoint = one do func** `func(toulmin.Context, toulmin.Specs) error` that executes the body in order: it checks each `is required` at its position, judges each condition case once (at its first reference) and reuses the verdict (rule-function results are remembered by the toulmin engine), fires the `do`s whose condition holds, and returns the first error.
 - The `once` guard key is `once:<subject>.<endpoint>#<n>` (`<subject>` is the document name), where `<n>` is the 0-based index of the `do` among the body's `do` statements; for an Internal body the generated function name takes the place of `<endpoint>`. Internal bodies generate `on<Document><Event><n>` / `tick<Document><Seed><n>`, so the documents of one package never collide.
 - A `do`'s arguments and outputs become its `toulmin.Specs`, arguments in source order then the outputs in source order: a ctx reference `toulmin.InSpec{Name: "name", Value: toulmin.CtxRef{Path: []string{"key"}}}` (two steps: `[]string{"key", "sub"}`), a string `toulmin.InSpec{Name: "name", Value: "text"}`, an integer `toulmin.InSpec{Name: "name", Value: int64(403)}` (gen rejects one that does not fit `int64`), any other number `Value: float64(-1500)` (gen rejects one with no finite `float64`), `Value: true` / `Value: false`, `Value: nil` (`null`), a nested object or array `toulmin.InSpec{Name: "name", Value: map[string]any{…}}` / `Value: []any{…}` — with strings as `string`, numbers as `int64(n)` / `float64(f)`, `true`/`false` as `bool`, `null` as `nil`, and each ctx reference inside (one or two steps) as `toulmin.CtxRef{Path: …}`. Every ctx reference, top-level or nested, is resolved against the current ctx when the host function reads it with `toulmin.Arg`/`OptArg`/`Specs.Get` — `nil` if missing (not an error). Each entry of the output block becomes one `toulmin.OutSpec{Name: "out-name", Path: []string{"key"}}` (two steps: `[]string{"key", "sub"}`). A `do` with neither passes `nil`.
-- **Callable functions — `Funcs` (R2).** TANGL may call through an alias only functions the referenced package lists in its exported `var Funcs = toulmin.Registry{…}`. When the See path's Go package can be located (via `go list` in the module of the document's directory), `tangl gen` and `tangl check` read its source and report: a package without `Funcs` (TGV-033); a called name not in `Funcs` (TGV-034); a kind mismatch (TGV-035; a `do` statement needs a do function; a case node that `uses` an aliased function and a `tangl:Rules` entry `` `n` uses `alias`.`F` `` need a rule function); a `do` argument name or a rule `with {…}` name that is not an `in:` name of the Usage (TGV-036), or an output-block name that is not an `out:` name (TGV-037; a missing input is not reported — it may be read with `OptArg`). Only the top-level names of a block are checked — nested object keys are not. When the Usage's `in:` is the lone wildcard `"*": T` (a function taking any input names, e.g. tanglstd `response`.`JSON`, whose whole argument object is the response body), argument names are not matched (the kind and output-name checks still apply). Types are not checked. A See path whose Go package cannot be located (a typo, no module, no require, …), whose Go files do not parse, or whose `Funcs` is not a statically readable map literal is an error (TGV-040, once per alias, at its See line). An entry whose Usage cannot be read only skips that entry's name checks. A document without a path, or whose directory does not exist on disk (a program-built AST), has no module to locate packages from, so the Funcs check does not run. These errors print like every other diagnostic (`path:line:col: TGV-03N error: …`).
+- **Callable functions — `Funcs` (R2).** TANGO may call through an alias only functions the referenced package lists in its exported `var Funcs = toulmin.Registry{…}`. When the See path's Go package can be located (via `go list` in the module of the document's directory), `tango gen` and `tango check` read its source and report: a package without `Funcs` (TGV-033); a called name not in `Funcs` (TGV-034); a kind mismatch (TGV-035; a `do` statement needs a do function; a case node that `uses` an aliased function and a `tango:Rules` entry `` `n` uses `alias`.`F` `` need a rule function); a `do` argument name or a rule `with {…}` name that is not an `in:` name of the Usage (TGV-036), or an output-block name that is not an `out:` name (TGV-037; a missing input is not reported — it may be read with `OptArg`). Only the top-level names of a block are checked — nested object keys are not. When the Usage's `in:` is the lone wildcard `"*": T` (a function taking any input names, e.g. tangostd `response`.`JSON`, whose whole argument object is the response body), argument names are not matched (the kind and output-name checks still apply). Types are not checked. A See path whose Go package cannot be located (a typo, no module, no require, …), whose Go files do not parse, or whose `Funcs` is not a statically readable map literal is an error (TGV-040, once per alias, at its See line). An entry whose Usage cannot be read only skips that entry's name checks. A document without a path, or whose directory does not exist on disk (a program-built AST), has no module to locate packages from, so the Funcs check does not run. These errors print like every other diagnostic (`path:line:col: TGV-03N error: …`).
 - `services/` endpoints are wrapped as HTTP handlers and `commands/` endpoints as Cobra subcommands, as before.
 
-## Internal work (tangl:Internal) — ticks / events (loop layer)
+## Internal work (tango:Internal) — ticks / events (loop layer)
 
 Work that self-triggers without an external request. **Repetition and infinity live here** (since Cases must be acyclic). Translated into Go unexported funcs. **An Internal body holds only `do` statements**, in the same forms as an endpoint body (§Provides), and runs them top to bottom in order. It is written with numbered items (`1. `, `2. `, …) only; a `- ` item there is an error. `run`/`check` are removed and are an error here too (TGP-020) — a case is judged by naming it in a `do` condition.
 
@@ -529,7 +529,7 @@ Work that self-triggers without an external request. **Repetition and infinity l
 
 Event sources: referenced packages (`` `sensor`.`buttonPress` ``), completion of other work (`` `access`.complete ``), the system (`start`).
 
-> **Implementation note (`every`'s time-of-day notation)**: a clock-of-day schedule such as `7:00` is valid at the language level, but the current reference implementation (codegen) supports **only positive duration intervals** — `time.ParseDuration` syntax (`30s`, `1h30m`) extended with `hour`/`minute`/`second` units (`1hour`, `5minutes`). A time-of-day schedule parses, `tangl check` warns about it (Lint), and `tangl gen` rejects it with an error (it is not silently turned into a 24h interval) — a cron-style scheduler requires a separate implementation extension. An interval that does not have the shape of one — a clock time `H:MM`/`HH:MM`, or one ASCII token starting with a digit (`30s`, `1h30m`, `1hour`) — is a parser error (TGP-014, as KO `매 …마다`: `every 3 days` is an error, write `every 72h`); a token of that shape that is not a duration, or a duration of zero or less, is a `tangl check` error (TGV-012).
+> **Implementation note (`every`'s time-of-day notation)**: a clock-of-day schedule such as `7:00` is valid at the language level, but the current reference implementation (codegen) supports **only positive duration intervals** — `time.ParseDuration` syntax (`30s`, `1h30m`) extended with `hour`/`minute`/`second` units (`1hour`, `5minutes`). A time-of-day schedule parses, `tango check` warns about it (Lint), and `tango gen` rejects it with an error (it is not silently turned into a 24h interval) — a cron-style scheduler requires a separate implementation extension. An interval that does not have the shape of one — a clock time `H:MM`/`HH:MM`, or one ASCII token starting with a digit (`30s`, `1h30m`, `1hour`) — is a parser error (TGP-014, as KO `매 …마다`: `every 3 days` is an error, write `every 72h`); a token of that shape that is not a duration, or a duration of zero or less, is a `tango check` error (TGV-012).
 
 **Infinite state machine**: every tick is one pass over a finite, acyclic case (bounded latency, auditable via Trace). Infinity lives in the `every`/`on`/`until` loop, state lives in ctx, and judgment lives in a finite DAG — this separation simultaneously preserves real-time behavior, safety certifiability, and auditability.
 
@@ -543,7 +543,7 @@ Event sources: referenced packages (`` `sensor`.`buttonPress` ``), completion of
 
 Rationale: a tick loop re-runs its body wholesale every tick. A `do` whose condition case is still established (or that has no condition) fires again every tick. In a coffee robot, (c) naturally holds — the condition for `pourWater` is `can pour water`, and pouring water causes the next step's sensor to update the world. But in domains where **the world does not reflect completion of execution**, such as transfers, filings, or dispatches, neither (a) nor (c) applies — you must use (b) `once` or design a completion counter.
 
-> **Lint**: `tangl check` (`validate.Lint`) warns about every `do` in an Internal body that has no `once` guard (`internal line N: do F has no once guard and runs on every tangl:Internal trigger`). The language has no marker for (a) idempotent or (c) completion-guarded actions, so such a warning on a deliberately idempotent `do` (e.g. a log write) is expected and is resolved by review, not by syntax.
+> **Lint**: `tango check` (`validate.Lint`) warns about every `do` in an Internal body that has no `once` guard (`internal line N: do F has no once guard and runs on every tango:Internal trigger`). The language has no marker for (a) idempotent or (c) completion-guarded actions, so such a warning on a deliberately idempotent `do` (e.g. a log write) is expected and is resolved by review, not by syntax.
 
 ### verdict → percent conversion
 
@@ -557,18 +557,18 @@ Rationale: a tick loop re-runs its body wholesale every tick. A `do` whose condi
 When a customer orders, place a cup, pour water, extract, and serve. The cases only
 judge whether each step is possible; the endpoint moves the arm step by step on those judgments.
 
-## tangl:Subject
+## tango:Subject
 - this document is `americano` of `coffee`
 
-## tangl:See
+## tango:See
 - see `arm` from `robot/arm`
 - see `sensor` from `robot/sensor`
 - see `log` from `app/log`
 
-## tangl:Definitions
+## tango:Definitions
 - `serve temperature` means 65°C as `sensor`.`Temperature`
 
-## tangl:Rules
+## tango:Rules
 - `order received` uses `sensor`.`isOrdered`
 - `no cup` uses `sensor`.`noCupAvailable`
 - `cup placed` uses `sensor`.`cupIsPlaced`
@@ -576,7 +576,7 @@ judge whether each step is possible; the endpoint moves the arm step by step on 
 - `brewing complete` uses `sensor`.`isComplete`
 - `low temperature` uses `sensor`.`temperatureLow` with `serve temperature`
 
-## tangl:Cases
+## tango:Cases
 - in case of `can place cup`
   1. `order received` is a general rule
   2. `no cup` is a counter rule
@@ -593,7 +593,7 @@ judge whether each step is possible; the endpoint moves the arm step by step on 
   2. `low temperature` is an except rule
   3. don't `brewing complete` when `low temperature`
 
-## tangl:Provides
+## tango:Provides
 - provides `make coffee`
   1. do `arm`.`placeCup` once when `can place cup`
   2. do `arm`.`pourWater` once when `can pour water`
@@ -601,7 +601,7 @@ judge whether each step is possible; the endpoint moves the arm step by step on 
   4. do `arm`.`serve` once when `can serve coffee`
   5. do `log`.`CoffeeStatus` when `can serve coffee`
 
-## tangl:Internal
+## tango:Internal
 - every 1s until `can serve coffee`
   1. do `arm`.`placeCup` once when `can place cup`
 ```
@@ -613,21 +613,21 @@ Each step's judgment sees the world changed by the steps before it — step 2's 
 ## Example: access control
 
 ```markdown
-## tangl:Subject
+## tango:Subject
 - this document is `access control` of `security`
 
-## tangl:See
+## tango:See
 - see `policy` from `bank/policy`
 - see `log` from `app/log`
 
-## tangl:Definitions
+## tango:Definitions
 - `blocklist` means ["203.0.113.7", "198.51.100.9"]
 
-## tangl:Rules
+## tango:Rules
 - `block ip` uses `policy`.`IsIPBlocked` with `blocklist`
 - `exempt internal ip` uses `policy`.`IsInternalIP`
 
-## tangl:Cases
+## tango:Cases
 - in case of `can access`
   1. `user` is required
   2. `authenticate` is a general rule
@@ -636,7 +636,7 @@ Each step's judgment sees the world changed by the steps before it — step 2's 
   5. don't `authenticate` when `block ip`
   6. don't `block ip` when `exempt internal ip`
 
-## tangl:Provides
+## tango:Provides
 - provides `access`
   1. `user` is required
   2. do `policy`.`Allow` when `can access`
@@ -665,20 +665,20 @@ The exception does not attack `authenticate`; it removes `block ip` (a gate on t
 
 Withdraw, then deposit. If a withdrawal or deposit is not possible, reject.
 
-## tangl:Subject
+## tango:Subject
 - this document is `transfer` of `bank`
 
-## tangl:See
+## tango:See
 - see `bank` from `bank/core`
 - see `log` from `app/log`
-- see `error` from `github.com/park-jun-woo/tanglstd/errors`
+- see `error` from `github.com/toulminhq/tangostd/errors`
 
-## tangl:Rules
+## tango:Rules
 - `balance sufficient` uses `bank`.`hasBalance`
 - `account frozen` uses `bank`.`isFrozen`
 - `recipient valid` uses `bank`.`isValidAccount`
 
-## tangl:Cases
+## tango:Cases
 - in case of `can withdraw`
   1. `from account` is required
   2. `amount` is required
@@ -690,7 +690,7 @@ Withdraw, then deposit. If a withdrawal or deposit is not possible, reject.
   1. `to account` is required
   2. `recipient valid` is a general rule
 
-## tangl:Provides
+## tango:Provides
 - provides `transfer`
   1. `from account` is required
   2. `to account` is required
@@ -710,14 +710,14 @@ If step 7's `deposit` returns an error, the endpoint stops there and returns tha
 
 "What can this endpoint execute" is answered by the endpoint body alone: since Cases only judge, an endpoint's execution surface is exactly **its own `do` statements, in order**. A `do` cannot be added to a case (it is an error), so referencing a case via `checking` or a `do` condition can never silently widen an endpoint's execution surface. The same holds for an Internal trigger: its execution surface is its own `do` statements.
 
-**Implementer requirement (MUST)**: `tangl effects <subject>.<endpoint>` — prints the effect summary of the endpoint: its own `do` statements, in source order. `tangl effects` also lists the `do` statements of Internal bodies.
+**Implementer requirement (MUST)**: `tango effects <subject>.<endpoint>` — prints the effect summary of the endpoint: its own `do` statements, in source order. `tango effects` also lists the `do` statements of Internal bodies.
 
 - Each entry shows the function, `once`, and the condition (`when` or `unless` and the case name; nothing for an unconditional `do`).
 - **Cases contribute nothing** — a case named in a condition, and `checking`, only judge and are pure.
 - The effect summary of an endpoint without `do` statements (one that only declares `is required` inputs) is always the **empty set** — otherwise it is an implementation bug.
 
 ```
-$ tangl effects transfer.`transfer`
+$ tango effects transfer.`transfer`
 do   error.Response          (unless can withdraw)
 do   error.Response          (unless can deposit)
 do   bank.withdraw     once  (when can withdraw)
@@ -761,7 +761,7 @@ provides_decl = "provides" NAME NEWLINE INDENT provides_body+   # body items are
 provides_body = required_decl | do_stmt                    # run/check here is an error; required_decl checked at its position
 required_decl = NAME "is" "required" ["as" TYPE_REF]
 do_stmt    = "do" FUNC_REF ["once"] ["with" do_args] ["into" do_outs]
-             ["when" CASE_REF [certainty_clause] | "unless" CASE_REF]   # a case of the same package, or `alias`.`case` of a See-declared TANGL package; no condition = always fires
+             ["when" CASE_REF [certainty_clause] | "unless" CASE_REF]   # a case of the same package, or `alias`.`case` of a See-declared TANGO package; no condition = always fires
 do_args    = "{" do_arg ("," do_arg)* "}"                  # level 1; top-level "{}" is an error
 do_arg     = ARG_NAME ":" (scalar | obj2 | arr2)
 scalar     = CTX_REF | JSON_STRING | JSON_NUMBER | "true" | "false" | "null"   # JSON literals per RFC 8259
@@ -796,7 +796,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 | TANGEUL | Go |
 |---|---|
 | `` this document is `d` of `p` `` | `package p` (the generated file of document `d`) |
-| `` see `p` from `path` `` | `import p "path"` (`tangl/<pkg>` → `import p "github.com/park-jun-woo/tangl/pkg/<pkg>"`) |
+| `` see `p` from `path` `` | `import p "path"` (`tango/<pkg>` → `import p "github.com/toulminhq/tango/pkg/<pkg>"`) |
 | `` `x` means ["a", "b"] `` | `toulmin.NewStringListSpec("x", []string{"a", "b"})` |
 | `` `x` reads `loader` from "./x.json" `` | loader snapshot at compile/generate time, then the same `NewStringListSpec` |
 | `` in case of `x` `` | `x := toulmin.NewGraph("subject.x")` |
@@ -823,7 +823,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 | `` undo `fn` when `n` `` | not accepted — error in a case, an endpoint and an Internal body (**decision pending**) |
 | `` run `c` when `n` `` (in a case) | not accepted — error (Cases only judge) |
 | `` provides `x` `` / `` on … `` + `` run `c` `` / `` check `c` `` | not accepted — error (a body judges a case only by naming it in a `do` condition) |
-| `` `f` is required `` | `ctx.Get("f")` + nil check at its position, `tangl.ErrRequired` on failure |
+| `` `f` is required `` | `ctx.Get("f")` + nil check at its position, `tango.ErrRequired` on failure |
 | `on event` | event handler registration |
 | `every 30s` | `time.NewTicker` + goroutine, runs the body's `do` statements every tick — ctx shared across ticks |
 | `` every 30s until `c` `` | ticker + Evaluate `c` every tick, terminates on pass |

@@ -1,21 +1,21 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what Closure — static effect summary of one endpoint: its body's do statements in source order
 package effects
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // Closure computes the static effect summary of endpoint: the do statements
-// of its tangl:Provides body, in source order (execEntries). Cases only
+// of its tango:Provides body, in source order (execEntries). Cases only
 // judge, so nothing else is reached; an endpoint without do statements yields
 // an empty, non-nil slice. An endpoint name unknown in doc is an error.
 func Closure(doc *ast.Document, endpoint string) ([]Entry, error) {
 	ep := findEndpoint(doc, endpoint)
 	if ep == nil {
-		return nil, fmt.Errorf("tangl: unknown endpoint %q", endpoint)
+		return nil, fmt.Errorf("tango: unknown endpoint %q", endpoint)
 	}
 	return execEntries(fmt.Sprintf("provides %q", ep.Name), ep.Execs), nil
 }

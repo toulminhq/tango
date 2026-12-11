@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what stubCodec — a test-only Codec that returns canned statement text for Render tests
 package doc
 

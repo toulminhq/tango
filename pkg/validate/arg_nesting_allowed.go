@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what argNestingAllowed — whether an object/array value may stand at its depth (nestingGraph does not find a violation)
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // argNestingAllowed reports whether an object or array value of kind may stand
 // at depth (the argument block is depth 1, so an argument's own value is depth

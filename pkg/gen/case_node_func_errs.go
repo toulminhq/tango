@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2 pattern=error-collection
+//ff:func feature=tango type=validator control=iteration dimension=2 pattern=error-collection
 //ff:what caseNodeFuncErrs — checks each case node's aliased using function: listed in Funcs, a rule, `{…}` names in its Usage
 package gen
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // caseNodeFuncErrs checks every case node whose using function is

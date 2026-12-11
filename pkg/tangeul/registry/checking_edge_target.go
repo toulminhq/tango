@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what checkingEdgeTarget — resolves a node's checking target into a cross-document graph key
 package registry
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkingEdgeTarget returns the "<path>#<case>" graph key a node's checking
 // clause points at, or "" when the node has no checking clause (or an alias

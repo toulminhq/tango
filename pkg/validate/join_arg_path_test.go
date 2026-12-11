@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestJoinArgPath — a top-level name stays bare; a nested name joins with a dot
 package validate
 

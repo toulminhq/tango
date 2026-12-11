@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestIndexCaseRefs — case slots index by line; a supersede keeps an occupied line unless it heads a chain
 package en
 
@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 func TestIndexCaseRefs(t *testing.T) {

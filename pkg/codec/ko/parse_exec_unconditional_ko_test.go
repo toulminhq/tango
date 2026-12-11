@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestParseExecUnconditionalKo — a do statement without a condition clause (한다/쓴다, 한 번만, qualified ref) is an unconditional do
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // TestParseExecUnconditionalKo dispatches the unconditional do forms through

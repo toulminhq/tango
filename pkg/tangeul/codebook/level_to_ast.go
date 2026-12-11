@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what LevelToAST — map a LevelCode back to its ast.Level, erroring on unknown
 package codebook
 
@@ -7,7 +7,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // LevelToAST maps a codebook LevelCode back to its ast.Level (§5.5), the inverse

@@ -1,17 +1,17 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what subjectAnchorsKo — parse the single 주제 statement and anchor it as {Subject}
 package ko
 
 import (
 	"errors"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // subjectAnchorsKo parses each non-struck 주제 item into a.Package and a.Subject and anchors it as
@@ -27,7 +27,7 @@ func subjectAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.Bl
 			continue
 		}
 		if seen {
-			errs = append(errs, errAtKo(path, it.No, diag.CodeRequiredSection, "tangl:주제 takes exactly one item ('이 문서는 `패키지` 의 `이름` 이다'), found another: %q", it.Text))
+			errs = append(errs, errAtKo(path, it.No, diag.CodeRequiredSection, "tango:주제 takes exactly one item ('이 문서는 `패키지` 의 `이름` 이다'), found another: %q", it.Text))
 			continue
 		}
 		seen = true

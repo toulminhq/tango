@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCheckDuplicateNodeNames — tests checkDuplicateNodeNames for empty, unique, and duplicate-name branches across cases via subtests
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCheckDuplicateNodeNames(t *testing.T) {

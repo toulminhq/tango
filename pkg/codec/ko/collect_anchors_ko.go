@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what collectAnchorsKo — walk the KO sections, parsing the AST and building header/statement anchors
 package ko
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
-// collectAnchorsKo walks the scanned `## tangl:` sections in document order
+// collectAnchorsKo walks the scanned `## tango:` sections in document order
 // (already checked by checkSectionsKo), mapping each Korean heading to its
 // codebook code. It emits a SectionBlock per heading, reports structural item
 // problems (sectionDiagsKo), and delegates item parsing/anchoring to

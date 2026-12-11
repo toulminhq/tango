@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what StmtRef — an AST element coordinate (section code + variable-length index path)
 package doc
 

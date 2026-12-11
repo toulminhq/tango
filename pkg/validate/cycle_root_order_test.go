@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCycleRootOrder — declared names first in order, then undeclared edge sources sorted
 package validate
 

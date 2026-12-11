@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what checkDoArgs — syntax-level checks of do arguments/output (duplicate names, misplaced arguments)
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // checkDoArgs runs the syntax-level checks of every execution statement's (case

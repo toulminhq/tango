@@ -1,16 +1,16 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what checkPackageDocs — GeneratePackage's input check: documents given, one options per document, one declared package
 package gen
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // checkPackageDocs returns an error when GeneratePackage cannot generate docs
 // as one Go package: no documents, a number of options other than one per
-// document, or a document whose declared package (tangl:Subject) differs from
+// document, or a document whose declared package (tango:Subject) differs from
 // the first document's.
 func checkPackageDocs(docs []*ast.Document, opts []GenerateOptions) error {
 	if len(docs) == 0 {

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what renderCertainty — render a Certainty gate as `if <op> <N>% certain` (the inverse of parseCertaintyClause)
 package en
 
 import (
 	"strconv"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderCertainty renders a confidence gate back to "if <op> <N>% certain".

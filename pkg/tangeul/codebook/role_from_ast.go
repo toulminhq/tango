@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what RoleFromAST — map an ast.Role to its 2-bit RoleCode, erroring on unknown
 package codebook
 
@@ -7,7 +7,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // RoleFromAST maps an ast.Role to its codebook RoleCode (§2.2). An unrecognized

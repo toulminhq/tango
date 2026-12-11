@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
-//ff:what parseInternalSection — parse the tangl:Internal section's triggers
+//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:what parseInternalSection — parse the tango:Internal section's triggers
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // parseInternalSection parses each `on <event>` / `every <interval>` trigger. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestFixtureParity — the KO example docs encode, tile, and match their EN counterparts' AST
 package ko
 
@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/parser"
-	"github.com/park-jun-woo/tangl/pkg/tangeul"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/parser"
+	"github.com/toulminhq/tango/pkg/tangeul"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestFixtureParity encodes each shared example document (아메리카노/접근 제어/계좌 이체

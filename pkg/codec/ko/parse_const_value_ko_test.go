@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseConstValueKo — bare value, unit value, 타입 spec ref, missing 타입, trailing text
 package ko
 

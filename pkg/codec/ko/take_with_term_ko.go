@@ -1,13 +1,13 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what takeWithTermKo — consume one term of a 기준 clause: a backtick Definitions term or the '{…}' rule argument block
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // takeWithTermKo consumes one term of a 기준 adnominal clause at the start of s

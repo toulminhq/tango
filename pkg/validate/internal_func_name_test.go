@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestInternalFuncName — tick names from the document name plus the first do statement's condition case or "tick", on names from the document name plus the event or the index alone
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestInternalFuncName(t *testing.T) {

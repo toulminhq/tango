@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what buildCheckEdge — route an evaluates edge to an endpoint check or an internal check
 package stream
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // buildCheckEdge routes an evaluates edge (PropEvaluates) by its src node type: an

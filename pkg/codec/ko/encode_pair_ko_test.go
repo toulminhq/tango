@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what encodePairKo — encode a fixture's KO and EN sources into their two Docs
 package ko
 
@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/en"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/codec/en"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // encodePairKo reads the KO and EN sources for fixture name and encodes each with

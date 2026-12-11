@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what errorLineKo — the source line of a KO diagnostic (0 when it carries none)
 package ko
 

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestRoleMethod — tests roleMethod for counter, except, and default (general) role branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestRoleMethod(t *testing.T) {

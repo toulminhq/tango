@@ -1,12 +1,12 @@
-module github.com/park-jun-woo/tangl
+module github.com/toulminhq/tango
 
 go 1.27.4
 
 require (
 	github.com/geul-org/gogeul v0.0.0-20261030172829-fa01bc88711c
-	github.com/park-jun-woo/tanglstd v0.0.0-20261205162015-74f05b258e39
-	github.com/park-jun-woo/toulmin/go v0.10.1-0.20261205161816-1366fa9093e7
 	github.com/spf13/cobra v1.10.2
+	github.com/toulminhq/tangostd v0.0.0-20261211053041-adcb9b7b243b
+	github.com/toulminhq/toulmingo v0.0.0-20261211053020-82015c59dda2
 )
 
 require (

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what buildFromEdge — append the AST element an edge-only statement declares and return its StmtRef
 package stream
 
@@ -8,7 +8,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // buildFromEdge handles a statement whose only relation is a single edge (attack,

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestTermSpecRef — no sameAs edge yields nil, a resolvable one yields the Ref, an unregistered Func TID errors
 package stream
 

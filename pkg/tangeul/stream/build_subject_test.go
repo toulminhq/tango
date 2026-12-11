@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestBuildSubject — the two Subject labels become Subject and Package; any other count is an error
 package stream
 

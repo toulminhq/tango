@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what Write — lays out a throwaway module's go.mod and go.sum that build generated code against this checkout
 package demomod
 
@@ -8,9 +8,9 @@ import (
 )
 
 // Write makes dir a Go module named module whose generated sources can import
-// the toulmin runtime, the tanglstd standard functions and the tangl runtime.
-// The tangl module is replaced by the local checkout at repoRoot, toulmin and
-// tanglstd are required at the versions the checkout pins, and the checkout's
+// the toulmin runtime, the tangostd standard functions and the tango runtime.
+// The tango module is replaced by the local checkout at repoRoot, toulmin and
+// tangostd are required at the versions the checkout pins, and the checkout's
 // go.sum is copied so the build can run with GOPROXY=off from a warm module
 // cache.
 func Write(dir, module, repoRoot string) error {

@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what compileRule — bind a host rule declaration to its resolved predicate function
 package eval
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
-// compileRule binds a tangl:Rules host declaration to the predicate res
+// compileRule binds a tango:Rules host declaration to the predicate res
 // resolves for its function. A rule without a host function, a missing
 // resolver and an unresolved function are compile errors.
 func compileRule(rule ast.InlineRule, res Resolver) (evalFunc, error) {

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestExecKindFromProp — do/undo/run map to exec kinds; any other relation fails
 package codebook
 
@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestExecKindFromProp(t *testing.T) {

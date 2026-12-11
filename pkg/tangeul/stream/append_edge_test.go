@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestAppendEdge — a valid Edge appends its words to body; an unencodable Edge records an error and leaves body untouched
 package stream
 

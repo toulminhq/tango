@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what TestNewScope — tests fresh-scope seeding of ctx and specs
 package eval
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
 )
 
 func TestNewScope(t *testing.T) {

@@ -27,13 +27,13 @@
 | `validate.Validate(doc)` | `error` = `Diagnose`의 오류만 담은 `diag.List`, 없으면 `nil` |
 | `validate.ValidateReferences(doc)` | `error` = 참조 규칙(TGV-008·009·010) 진단을 줄 순서로 담은 `diag.List`, 없으면 `nil` |
 | `registry.DiagnosePackage(dir)` | `diag.List` — 디렉터리의 문서들(`.md`·`.geul`)을 한 패키지로 읽어 문서마다(파일 이름 순) `validate.DiagnoseInPackage`의 TGV·TGL을 내고, 이어서 패키지 규칙(도달 R — 문서 사이의 TGV-025 포함)을 낸다 |
-| `validate.DiagnoseInPackage(doc, pkgCases, tanglCases)` | `diag.List` — `Diagnose`와 같되 같은 패키지의 사안 이름(`pkgCases`)과 TANGL 패키지 별칭마다 그 패키지의 사안 이름(`tanglCases`)을 알고 돌린다(TGV-009·028). 둘 다 nil이면 `Diagnose`와 같다 |
+| `validate.DiagnoseInPackage(doc, pkgCases, tangoCases)` | `diag.List` — `Diagnose`와 같되 같은 패키지의 사안 이름(`pkgCases`)과 TANGO 패키지 별칭마다 그 패키지의 사안 이름(`tangoCases`)을 알고 돌린다(TGV-009·028). 둘 다 nil이면 `Diagnose`와 같다 |
 | `registry.ReadDocument(path)` | `(*ast.Document, diag.List)` — 문서 파일 하나(`.md`는 머리 언어로 파싱, `.geul`은 `tangeul.Load`). 읽지 못하면 AST 없이 TGP 진단 또는 TGV-032 하나 |
-| `registry.PackageDirs(root)` | `[]string` — root 아래(root 포함, 재귀) TANGL 문서가 든 디렉터리. `tangl check <디렉터리>`가 그 하나하나에 `registry.CheckPackage`를 돌린다 |
-| `registry.TanglImports(doc)` | 별칭 → 생성 Go import 경로(TANGL 패키지 별칭만) — `gen`의 `GenerateOptions.Imports`로 넘긴다 |
+| `registry.PackageDirs(root)` | `[]string` — root 아래(root 포함, 재귀) TANGO 문서가 든 디렉터리. `tango check <디렉터리>`가 그 하나하나에 `registry.CheckPackage`를 돌린다 |
+| `registry.TangoImports(doc)` | 별칭 → 생성 Go import 경로(TANGO 패키지 별칭만) — `gen`의 `GenerateOptions.Imports`로 넘긴다 |
 | `validate.Lint(doc)` | `[]string` — `Diagnose`의 경고를 글로 바꾼 것(예전 꼴) |
 
-`tangl check`는 진단을 한 줄에 하나씩 `path:line:col: CODE severity: message`(예: `orders/b.md:7:3: TGV-030 error: …`)로 낸다 — `Diagnostic.Error()`에 열·코드·심각도를 더한 꼴이다. 열은 진단이 가진 것을 쓰고(AST 위치), 줄만 있으면 원문에서 `List.Locate`로 문장 위치를 채우며, 줄·열을 모르면 0이다. 경로·줄·열 순으로 정렬해 오류·경고 모두 stderr에 쓰고, 오류가 하나라도 있으면 종료 1이다(MANUAL.md §Commands).
+`tango check`는 진단을 한 줄에 하나씩 `path:line:col: CODE severity: message`(예: `orders/b.md:7:3: TGV-030 error: …`)로 낸다 — `Diagnostic.Error()`에 열·코드·심각도를 더한 꼴이다. 열은 진단이 가진 것을 쓰고(AST 위치), 줄만 있으면 원문에서 `List.Locate`로 문장 위치를 채우며, 줄·열을 모르면 0이다. 경로·줄·열 순으로 정렬해 오류·경고 모두 stderr에 쓰고, 오류가 하나라도 있으면 종료 1이다(MANUAL.md §Commands).
 
 인코더 자신의 불변식 실패(`doc.VerifyTiling`, 스캐너·파서 어긋남)는 문서의 잘못이 아니라 내부 오류라 진단이 아니다 — 코드 없는 보통 `error`다.
 
@@ -53,7 +53,7 @@
 
 ## 구현 방식 기준
 
-검증 규칙 하나의 판단이 if-else 중첩 2단계 이하로 적히면 if-else(또는 표 구동)로 구현한다. 그보다 깊거나 일반 규칙–예외–예외의 예외가 얽히면 toulmin 그래프(`github.com/park-jun-woo/toulmin/go/pkg/toulmin`)로 구현한다 — 판단 조건을 규칙 함수로 선언하고 예외를 `Except`·`Attacks` 간선으로 둔다. 그래프의 일반 규칙은 "위반이다"를 주장하고, 판정값이 `> 0`이면 진단을 낸다. 아래 표의 "구현" 칸이 규칙마다 어느 쪽인지 적는다.
+검증 규칙 하나의 판단이 if-else 중첩 2단계 이하로 적히면 if-else(또는 표 구동)로 구현한다. 그보다 깊거나 일반 규칙–예외–예외의 예외가 얽히면 toulmin 그래프(`github.com/toulminhq/toulmingo/pkg/toulmin`)로 구현한다 — 판단 조건을 규칙 함수로 선언하고 예외를 `Except`·`Attacks` 간선으로 둔다. 그래프의 일반 규칙은 "위반이다"를 주장하고, 판정값이 `> 0`이면 진단을 낸다. 아래 표의 "구현" 칸이 규칙마다 어느 쪽인지 적는다.
 
 파서는 문법 규칙에 따른 결정적 분기라 if-else와 표 구동(문미 키워드 → 처리 함수)으로 구현한다.
 
@@ -61,15 +61,15 @@
 
 파서는 섹션 구조 오류(TGP-001~004)를 만나면 그 자리에서 멈추고, 문장 오류는 문서 전체에서 모아 줄 순서로 한꺼번에 돌려준다. 필수 섹션(TGP-005)은 마지막에 본다.
 
-한국어판과 영어판은 언어만 다르다: 같은 잘못은 어느 판으로 쓰든 같은 코드이고, 조사처럼 한 언어에만 있는 표면의 잘못도 같은 종류면 같은 코드다(제자리가 아닌 조사는 제자리가 아닌 키워드와 같이 TGP-014). 한쪽 판으로만 쓸 수 있는 하위 경우는 그 행에 "언어 고유"로 적는다 — 코드 자체가 한 판에만 있는 것은 없다. `internal/tanglcli`의 TestLocalePairs가 살아 있는 코드마다 하위 경우별 한국어·영어 짝 문서와 기대 코드·위치를 표로 고정하고, TestLocalePairsComplete가 이 표의 살아 있는 코드가 모두 그 표에 짝으로 있는지 본다. 도달이 G·H뿐인 TGV 코드는 같은 잘못을 `.md`로 쓴 짝이 두 판에서 같은 파서 코드를 내는지로 확인한다(TGV-003 → TGP-010, TGV-005·019 → TGP-014, TGV-016 → TGP-016, TGV-017·018 → TGP-020).
+한국어판과 영어판은 언어만 다르다: 같은 잘못은 어느 판으로 쓰든 같은 코드이고, 조사처럼 한 언어에만 있는 표면의 잘못도 같은 종류면 같은 코드다(제자리가 아닌 조사는 제자리가 아닌 키워드와 같이 TGP-014). 한쪽 판으로만 쓸 수 있는 하위 경우는 그 행에 "언어 고유"로 적는다 — 코드 자체가 한 판에만 있는 것은 없다. `internal/tangocli`의 TestLocalePairs가 살아 있는 코드마다 하위 경우별 한국어·영어 짝 문서와 기대 코드·위치를 표로 고정하고, TestLocalePairsComplete가 이 표의 살아 있는 코드가 모두 그 표에 짝으로 있는지 본다. 도달이 G·H뿐인 TGV 코드는 같은 잘못을 `.md`로 쓴 짝이 두 판에서 같은 파서 코드를 내는지로 확인한다(TGV-003 → TGP-010, TGV-005·019 → TGP-014, TGV-016 → TGP-016, TGV-017·018 → TGP-020).
 
 | 코드 | 이름 | 조건 | 근거 |
 |---|---|---|---|
-| TGP-001 | 섹션 머리 형식 | `## tangl:`로 시작하려 했으나 정확히 `## tangl:<이름>`이 아닌 머리 줄 | ko §위치 선언(헤더는 정확히 `## tangl:<섹션>`) / en §File format |
-| TGP-002 | 모르는 섹션 | 일곱 섹션 이름이 아닌 `## tangl:` 섹션. 한 문서는 한 로캘이고 첫 `## tangl:` 헤더가 그 로캘을 정하므로, 그 뒤 다른 로캘의 섹션 이름도 여기 든다 | ko §일곱 섹션, §혼용 문서 / en §The seven sections |
+| TGP-001 | 섹션 머리 형식 | `## tango:`로 시작하려 했으나 정확히 `## tango:<이름>`이 아닌 머리 줄 | ko §위치 선언(헤더는 정확히 `## tango:<섹션>`) / en §File format |
+| TGP-002 | 모르는 섹션 | 일곱 섹션 이름이 아닌 `## tango:` 섹션. 한 문서는 한 로캘이고 첫 `## tango:` 헤더가 그 로캘을 정하므로, 그 뒤 다른 로캘의 섹션 이름도 여기 든다 | ko §일곱 섹션, §혼용 문서 / en §The seven sections |
 | TGP-003 | 섹션 중복 | 같은 섹션을 두 번 씀(첫 선언 줄을 적는다) | ko §일곱 섹션 / en §The seven sections |
 | TGP-004 | 섹션 순서 | 주제 → 참조 → 정의 → 규칙 → 사안 → 업무 → 내부 순서를 어김 | 같음 |
-| TGP-005 | 필수 섹션·항목 | `tangl:주제`가 없음, `tangl:사안`·`tangl:업무`·`tangl:내부`가 모두 없음(사안은 선택이지만 셋 중 하나는 있어야 한다), 주제 항목이 `` 이 문서는 `p` 의 `d` 이다 `` 하나가 아님, 사안 절이 있는데 사안이 없음 | 같음 |
+| TGP-005 | 필수 섹션·항목 | `tango:주제`가 없음, `tango:사안`·`tango:업무`·`tango:내부`가 모두 없음(사안은 선택이지만 셋 중 하나는 있어야 한다), 주제 항목이 `` 이 문서는 `p` 의 `d` 이다 `` 하나가 아님, 사안 절이 있는데 사안이 없음 | 같음 |
 | TGP-006 | 읽을 수 없는 줄 | 섹션 안에서 빈 줄도 `- `/`N. ` 항목도 아닌 줄 | ko §위치 선언 / en §File format |
 | TGP-007 | 목록 들여쓰기 | 형제 항목의 들여쓰기가 첫 형제와 다름 | ko §파일 형식 / en §File format |
 | TGP-008 | 번호 이어짐 | 번호 목록이 1부터 빈틈 없이 이어지지 않음 | ko §위치 선언 / en §File format |
@@ -93,7 +93,7 @@
 
 ## 검증 규칙서 — TGV
 
-검증기는 모든 규칙을 돌려 위반을 모두 모은다(`pattern=error-collection`). 파서가 같은 불변식을 이미 막는 규칙은 `.geul` 스트림이나 프로그램이 만든 AST로 들어온 문서를 위해 둔다 — "도달" 칸의 P는 파싱한 `.md`에서도 나오는 것, G는 `.geul`에서 읽은 AST, H는 프로그램이 만든 AST에서만 나오는 것이다. F는 오류 없는 문서에 이어 도는 **Funcs 검사**(`gen.CheckFuncs` — `tangl check`, `gen`, tango가 부른다. 참조한 Go 패키지 소스를 읽는다)에서만 나오는 것이다. D는 디렉터리를 검사할 때(`tangl check <dir>`·`tangl gen <dir>`, 그 dir의 `.tgignore`를 적용한 탐색) CLI만 내는 것이다. R은 한 문서만으로는 볼 수 없어 **패키지 검사**(`pkg/tangeul/registry`가 디렉터리의 문서들과 참조한 TANGL 패키지를 함께 읽어 하는 검사, `registry.DiagnosePackage`)만 내는 것이다. 패키지 검사는 패키지의 문서마다 단일 문서 규칙도 돌리되 같은 패키지 다른 문서의 사안을 아는 채로 돌린다.
+검증기는 모든 규칙을 돌려 위반을 모두 모은다(`pattern=error-collection`). 파서가 같은 불변식을 이미 막는 규칙은 `.geul` 스트림이나 프로그램이 만든 AST로 들어온 문서를 위해 둔다 — "도달" 칸의 P는 파싱한 `.md`에서도 나오는 것, G는 `.geul`에서 읽은 AST, H는 프로그램이 만든 AST에서만 나오는 것이다. F는 오류 없는 문서에 이어 도는 **Funcs 검사**(`gen.CheckFuncs` — `tango check`, `gen`, tango가 부른다. 참조한 Go 패키지 소스를 읽는다)에서만 나오는 것이다. D는 디렉터리를 검사할 때(`tango check <dir>`·`tango gen <dir>`, 그 dir의 `.tgignore`를 적용한 탐색) CLI만 내는 것이다. R은 한 문서만으로는 볼 수 없어 **패키지 검사**(`pkg/tangeul/registry`가 디렉터리의 문서들과 참조한 TANGO 패키지를 함께 읽어 하는 검사, `registry.DiagnosePackage`)만 내는 것이다. 패키지 검사는 패키지의 문서마다 단일 문서 규칙도 돌리되 같은 패키지 다른 문서의 사안을 아는 채로 돌린다.
 
 | 코드 | 이름 | 조건(위반) | 예외 / 예외의 예외 | 근거 | 도달 | 구현 |
 |---|---|---|---|---|---|---|
@@ -105,11 +105,11 @@
 | TGV-006 | 판정 노드와 규칙 선언 | 사안 노드가 `판정`(checking)으로 다른 사안을 쓰는데 같은 이름의 규칙 선언이 있음 | 없음 | ko §사안(판정은 사안 소유) | P | if-else |
 | TGV-007 | 노드가 규칙 속성을 되풀이 | 사안 노드가 판정 속성(`쓰는` 함수, `기준으로 하는`, 규칙 인자 `{…}`, `근거로 하는`)을 가짐 | 예외: 같은 이름의 규칙 선언이 없으면 옛 문서 이전용 입력으로 받는다. 예외의 예외: 같은 이름 규칙 선언이 있으면 그 예외는 성립하지 않는다(역할·가중치·레벨은 판정 속성이 아니므로 처음부터 대상이 아니다) | ko §사안(표 아래 문단), §판정 용어(소유권) / en §Node registration | P | toulmin(`bindingGraph`) |
 | TGV-008 | 간선 노드 미등록 | 무효다·공격한다 간선의 공격자·대상, 배제한다 간선의 배제자·대상이 같은 사안의 노드가 아님 | 사슬은 파서가 쌍으로 펼친 뒤 본다. 취소선으로 지운 노드를 가리키는 간선도 여기 걸린다 | ko §사안 / en §Supersede edges(같은 사안 노드) | P | if-else |
-| TGV-009 | 없는 사안 참조 | `판정` 대상 사안, 업무·내부 do 조건 사안, 내부 `까지` 사안이 없음 — 별칭 없는 이름은 이 문서에도 같은 패키지의 다른 문서에도 없음, `` `별칭`.`사안` ``은 참조한 TANGL 패키지에 없음 | 예외: 단일 문서 검사는 별칭 붙은 판정·do 조건을 보지 않는다(패키지 검사가 본다). 조건 없는 do는 대상이 아니다. 예외의 예외: 단일 문서 검사(`validate.Validate`)는 문서를 문서 하나짜리 패키지로 보므로 같은 패키지 다른 문서의 사안도 없는 것으로 적는다 — 패키지 검사는 그 사안을 알고 돌린다 | ko §주제, §업무(조건은 사안이다), §사안(판정) / en §Subject, §Provides, §Node registration | P·R | if-else |
-| TGV-010 | 선언 안 된 별칭 | 함수 참조·판정 참조·do 조건 사안 참조·정의의 Spec 참조(`, 타입 …`·`as …`)의 별칭이 `tangl:참조`에 없음 | 별칭 없는 이름은 대상이 아니다(2단계 이름 찾기 몫) | ko §참조 / en §References | P | if-else |
+| TGV-009 | 없는 사안 참조 | `판정` 대상 사안, 업무·내부 do 조건 사안, 내부 `까지` 사안이 없음 — 별칭 없는 이름은 이 문서에도 같은 패키지의 다른 문서에도 없음, `` `별칭`.`사안` ``은 참조한 TANGO 패키지에 없음 | 예외: 단일 문서 검사는 별칭 붙은 판정·do 조건을 보지 않는다(패키지 검사가 본다). 조건 없는 do는 대상이 아니다. 예외의 예외: 단일 문서 검사(`validate.Validate`)는 문서를 문서 하나짜리 패키지로 보므로 같은 패키지 다른 문서의 사안도 없는 것으로 적는다 — 패키지 검사는 그 사안을 알고 돌린다 | ko §주제, §업무(조건은 사안이다), §사안(판정) / en §Subject, §Provides, §Node registration | P·R | if-else |
+| TGV-010 | 선언 안 된 별칭 | 함수 참조·판정 참조·do 조건 사안 참조·정의의 Spec 참조(`, 타입 …`·`as …`)의 별칭이 `tango:참조`에 없음 | 별칭 없는 이름은 대상이 아니다(2단계 이름 찾기 몫) | ko §참조 / en §References | P | if-else |
 | TGV-011 | 별칭이 Go 이름이 아님 | 참조 별칭이 Go import 이름이 될 수 없음 — Go 식별자(글자나 `_`로 시작하고 글자·숫자·`_`만, 글자는 유니코드 글자 — 한글 가능)가 아니거나 `_` 하나 | 예외: Go 키워드·미리 선언된 식별자(`error`, `string`, …)는 `<별칭>pkg`로 가져오므로 받는다 | ko §참조(별칭은 Go 식별자) / en §References | P | if-else |
 | TGV-012 | 매 간격 | `매 …마다`/`every` 간격이 양의 기간이 아님(기간으로 읽을 수 없거나 0 이하) | 예외: 시각(`7:00`)은 언어상 유효하므로 받는다. 예외의 예외: 그 시각은 gen이 지원하지 않아 TGL-004 경고를 낸다 | ko §내부 / en §Internal(Implementation note) | P | toulmin(`intervalGraph`) |
-| TGV-013 | 없는 기준 용어 | 규칙이 적은 `기준으로 하는`/`with` 용어, 사안 노드의 기준 용어가 `tangl:정의`에 없음 | 없음 | ko §규칙 / en §Rules | P | toulmin(`undefinedTermGraph`) |
+| TGV-013 | 없는 기준 용어 | 규칙이 적은 `기준으로 하는`/`with` 용어, 사안 노드의 기준 용어가 `tango:정의`에 없음 | 없음 | ko §규칙 / en §Rules | P | toulmin(`undefinedTermGraph`) |
 | TGV-014 | Spec이 될 수 없는 기준 | 규칙의 기준 용어가 정의에 있으나 Spec을 만들 수 없음 — 일반: 정의는 값일 뿐 Spec이 아니다 | 예외: 문자열 목록·파일 정의는 언제나 Spec이다. 예외: 값 정의가 `타입`(`as`) Spec 생성자를 적으면 Spec이다(적지 않은 값 정의·구조체 정의에는 예외가 성립하지 않는다). 사안 노드의 기준 용어는 이 규칙의 대상이 아니다 | ko §정의, §규칙 / en §Term definitions | P | toulmin(`termSpecGraph`) |
 | ~~TGV-015~~ | 은퇴 | 한정사 바인더 — 조건식 규칙과 함께 없어졌다 | — | — | — | — |
 | TGV-016 | 가중치·세기 범위 | 노드 가중치·공격 세기가 NaN, `[0, 1]` 밖, 소수 넷째 자리보다 잘음 | 세기를 생략한 `무효다`는 대상이 아니다 | ko §사안(공격 세기) | G·H | if-else |
@@ -122,20 +122,20 @@
 | TGV-023 | 패키지 이름 | 주제의 패키지 이름이 Go 식별자가 아니거나 Go 키워드·`main`·`_`임 | 없음 | ko §주제 / en §Subject | P | if-else |
 | TGV-024 | Go 식별자 없음 | 사안·노드·규칙·정의·필드·업무 이름이 Go 식별자로 남는 글자가 없음(한자·이모지만) | 빈 이름은 TGV-001 몫 | ko §한글 이름 → Go 식별자 매핑 / en §Naming rules | P | if-else |
 | TGV-025 | Go 식별자 충돌 | 같은 범위(패키지·사안 빌더·구조체)에서 서로 다른 이름이 같은 Go 식별자가 되거나 Go 키워드·생성 코드 예약 이름·import 이름과 겹침. 또는 같은 패키지의 서로 다른 문서에서 온 패키지 수준 이름이 같은 Go 식별자가 되거나 다른 문서의 import 이름과 겹침(뒤 문서에 적는다, 패키지 검사) | 같은 이름끼리는 TGV-002 몫, 문서 사이의 같은 종류·같은 이름은 TGV-030 몫. 두 문서가 같은 이름을 import하는 것은 파일 범위라 위반이 아니다. 참조 별칭이 Go 키워드·미리 선언된 식별자면 `<별칭>pkg`로 바꾼 이름으로 견준다 — 바꾼 이름이 다른 식별자와 겹치면 위반이다 | ko §한글 이름 → Go 식별자 매핑, §주제 / en §Naming rules, §Subject | P·R | 표 구동(식별자 목록 → 첫 등장 대조) |
-| TGV-026 | 노드 변수 가림 | 사안 빌더의 노드 변수가 그 뒤 문장이 쓰는 식별자(규칙 함수 뿌리, 기준 용어, `toulmin` 등)를 가림 | 노드 자신의 같은 이름 규칙 함수는 가림이 아니다. `g`·`toulmin`·`tangl`·`_`는 TGV-025가 적는다 | ko §이름 규칙, §한글 이름 → Go 식별자 매핑 / en §Naming rules(Go 생성) | P | if-else |
+| TGV-026 | 노드 변수 가림 | 사안 빌더의 노드 변수가 그 뒤 문장이 쓰는 식별자(규칙 함수 뿌리, 기준 용어, `toulmin` 등)를 가림 | 노드 자신의 같은 이름 규칙 함수는 가림이 아니다. `g`·`toulmin`·`tango`·`_`는 TGV-025가 적는다 | ko §이름 규칙, §한글 이름 → Go 식별자 매핑 / en §Naming rules(Go 생성) | P | if-else |
 | TGV-027 | 순환 | 문서 안 `판정` 사안 그래프, 한 사안의 무효다·공격한다 그래프, 배제한다 그래프에 순환 | 별칭 붙은 문서 간 판정은 이 문서의 그래프에서 뺀다(패키지 검사가 문서 간·패키지 간 순환을 본다 — 둘 이상의 문서에 걸친 순환만 적는다). 같은 순환은 한 번만 적는다 | ko §사안 / en §Node registration, §Supersede edges(Acyclicity) | P·R | 그래프 탐색(DFS) |
-| TGV-028 | 참조 종류와 쓰임 | TANGL 패키지 별칭으로 함수를 부름(쓰는(노드·규칙)·do·정의의 `타입` 팩토리), Go 패키지 별칭으로 사안을 판정함(`판정`·do 조건 `` `별칭`.`사안` ``) | 종류는 경로가 가리키는 것으로 정한다: 선언한 문서 디렉터리 기준으로 TANGL 문서가 든 디렉터리면 TANGL 패키지, 아니면 Go 패키지. 예외의 예외: 둘 다 될 수 있으면 로컬 TANGL 패키지 | ko §참조 / en §References | R | if-else |
+| TGV-028 | 참조 종류와 쓰임 | TANGO 패키지 별칭으로 함수를 부름(쓰는(노드·규칙)·do·정의의 `타입` 팩토리), Go 패키지 별칭으로 사안을 판정함(`판정`·do 조건 `` `별칭`.`사안` ``) | 종류는 경로가 가리키는 것으로 정한다: 선언한 문서 디렉터리 기준으로 TANGO 문서가 든 디렉터리면 TANGO 패키지, 아니면 Go 패키지. 예외의 예외: 둘 다 될 수 있으면 로컬 TANGO 패키지 | ko §참조 / en §References | R | if-else |
 | TGV-029 | 패키지 이름 불일치 | 한 디렉터리의 문서들이 서로 다른 패키지 이름을 선언함 | 없음 | ko §주제 / en §Subject | R | if-else |
 | TGV-030 | 패키지 안 이름 중복 | 같은 패키지의 두 문서가 같은 종류(사안·정의·규칙·업무)의 같은 이름을 선언함 | 한 문서 안의 중복은 TGV-002가 적는다 | ko §주제 / en §Subject | R | if-else |
 | TGV-031 | 문서 이름 중복 | 같은 패키지의 두 문서가 같은 문서 이름을 선언함 | 없음 | ko §주제 / en §Subject | R | if-else |
-| TGV-032 | 참조 패키지 읽기 | TANGL 패키지로 판정된 디렉터리나 그 문서를 읽을 수 없음(파싱 실패 포함 — 참조 줄에 적는다), 참조를 따라가다 패키지 적재 순환 | 없음 | ko §참조 / en §References | R | if-else |
+| TGV-032 | 참조 패키지 읽기 | TANGO 패키지로 판정된 디렉터리나 그 문서를 읽을 수 없음(파싱 실패 포함 — 참조 줄에 적는다), 참조를 따라가다 패키지 적재 순환 | 없음 | ko §참조 / en §References | R | if-else |
 | TGV-033 | Funcs 없음 | 참조 별칭으로 함수를 부르는데(쓰는 규칙·노드, do) 그 Go 패키지에 `Funcs` 변수가 없음 | 예외: 패키지를 찾거나 파싱할 수 없거나 `Funcs`가 읽을 수 있는 맵 리터럴이 아니면 TGV-040이 참조 줄에 한 번 나오고 그 별칭의 호출은 더 보지 않는다. 별칭 없는(같은 패키지) 호출은 대상이 아니다. 문서에 경로가 없거나 그 디렉터리가 디스크에 없으면(프로그램이 만든 AST, 가상 경로에 둔 AST) Funcs 검사 전체를 하지 않는다 — 패키지를 찾을 모듈이 없다 | ko §업무(부를 수 있는 함수) / en §Provides(callable functions) | F | if-else |
 | TGV-034 | Funcs에 없는 함수 | 부른 함수 이름이 그 패키지 `Funcs`에 없음 | TGV-033과 같은 예외 | 같음 | F | if-else |
 | TGV-035 | 함수 종류 불일치 | `Funcs` 항목의 종류가 부른 자리와 다름 — 규칙 자리(쓰는)에 do 함수, do 자리에 규칙 함수 | 예외: 종류를 읽을 수 없는 항목은 보지 않는다 | 같음 | F | if-else |
 | TGV-036 | 인자 이름 | do 인자·규칙 인자 `{…}`의 최상위 이름이 그 함수 Usage의 `in:` 이름에 없음 | 예외: Usage를 읽을 수 없으면 보지 않는다. 예외: `in:`이 와일드카드 `"*"`면 어떤 이름이든 받는다. 중첩 객체·배열 안의 이름은 함수 몫이라 보지 않는다 | 같음 | F | if-else |
 | TGV-037 | 출력 이름 | do 출력 블록의 이름이 그 함수 Usage의 `out:` 이름에 없음 | 예외: Usage를 읽을 수 없으면 보지 않는다 | 같음 | F | if-else |
-| TGV-038 | 예약 파일 이름 | 문서 파일에서 생성할 Go 파일 이름(확장자를 `.go`로 바꾼 것)이 예약 이름임 — 보조 파일 `tangl_helpers.go`(`validate.HelperGoFile`), `_`·`.`으로 시작, `_test`로 끝남, `_<GOOS>`·`_<GOARCH>`·`_<GOOS>_<GOARCH>`로 끝남(첫 `_` 앞은 세지 않는다) | 예외: 경로가 없는 문서(프로그램이 만든 AST)는 보지 않는다. 두 문서가 같은 Go 파일 이름이 되는 일은 없다 — 같은 디렉터리의 `x.md`·`x.geul`은 한 문서로 읽는다 | ko §주제 / en §Subject | P·G | if-else(switch) |
-| TGV-039 | 제외된 패키지 참조 | `tangl check <dir>`·`tangl gen <dir>`이 검사하는 문서의 참조 경로가 그 dir의 `.tgignore`로 탐색에서 뺀 TANGL 패키지 디렉터리를 가리킴 — 생성 코드가 생성하지 않는 패키지를 import하게 된다 | 예외: 파일을 직접 지정한 검사는 `.tgignore`를 읽지 않으므로 나오지 않는다. Go 패키지를 가리키는 참조는 보지 않는다 | README §Usage(`.tgignore`) | D | if-else |
+| TGV-038 | 예약 파일 이름 | 문서 파일에서 생성할 Go 파일 이름(확장자를 `.go`로 바꾼 것)이 예약 이름임 — 보조 파일 `tango_helpers.go`(`validate.HelperGoFile`), `_`·`.`으로 시작, `_test`로 끝남, `_<GOOS>`·`_<GOARCH>`·`_<GOOS>_<GOARCH>`로 끝남(첫 `_` 앞은 세지 않는다) | 예외: 경로가 없는 문서(프로그램이 만든 AST)는 보지 않는다. 두 문서가 같은 Go 파일 이름이 되는 일은 없다 — 같은 디렉터리의 `x.md`·`x.geul`은 한 문서로 읽는다 | ko §주제 / en §Subject | P·G | if-else(switch) |
+| TGV-039 | 제외된 패키지 참조 | `tango check <dir>`·`tango gen <dir>`이 검사하는 문서의 참조 경로가 그 dir의 `.tgignore`로 탐색에서 뺀 TANGO 패키지 디렉터리를 가리킴 — 생성 코드가 생성하지 않는 패키지를 import하게 된다 | 예외: 파일을 직접 지정한 검사는 `.tgignore`를 읽지 않으므로 나오지 않는다. Go 패키지를 가리키는 참조는 보지 않는다 | README §Usage(`.tgignore`) | D | if-else |
 | TGV-040 | 참조 Go 패키지 읽기 | 참조 별칭으로 함수를 부르는데(쓰는 규칙·노드, do) 그 별칭의 Go 패키지를 읽지 못해 Funcs 검사를 할 수 없음 — 패키지를 찾을 수 없음(경로 오타, 모듈 없음, 모듈이 그 패키지를 require하지 않음, Go 파일 없음 등 `go list`의 실패), 패키지의 Go 파일이 파싱되지 않음, `Funcs`가 정적으로 읽을 수 있는 맵 리터럴(문자열 리터럴 키)이 아님(초기값 없음, 함수 호출 등). 원인은 메시지에 적고, 별칭마다 한 번 그 참조 줄(경로 자리)에 적는다 | 예외: 함수를 부르지 않는 별칭은 읽지 않는다. `Funcs`가 아예 없으면 TGV-033이다. 정적 파싱만 하므로 타입 오류·`Funcs`의 타입은 보지 않는다. 문서에 경로가 없거나 그 디렉터리가 디스크에 없으면 나오지 않는다(TGV-033 예외와 같음). 참조 절에 없는 별칭은 TGV-010 몫이다 | ko §업무(부를 수 있는 함수) / en §Provides(callable functions) | F | if-else |
 
 ## 린트 — TGL

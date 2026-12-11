@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRoundtripFixtures — L1 byte identity on the struck and CRLF fixtures, plus struck AST-absence
 package en
 
@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestRoundtripFixtures pins mode-1 byte identity (Phase 004 L1) on the two Phase

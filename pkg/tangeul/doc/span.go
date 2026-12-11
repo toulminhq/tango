@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Span — a logical-layer byte range [Off, Off+Len) into Doc.Source
 package doc
 

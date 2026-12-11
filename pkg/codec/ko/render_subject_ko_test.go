@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestRenderSubjectKo — renderSubjectKo emits `이 문서는 `p` 의 `d` 이다`
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestRenderSubjectKo checks the subject declaration form.

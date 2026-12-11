@@ -1,13 +1,13 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what fileDefItemKo — match a file definition '`x` 는 `loader` 을 "./x.json" 파일에서 읽는다' against fileDefPatKo
 package ko
 
 import (
 	"strconv"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // fileDefItemKo matches a file definition against fileDefPatKo (toks and

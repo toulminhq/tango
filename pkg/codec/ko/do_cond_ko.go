@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what doCondKo — render a do statement's condition clause ('`X` 면', '`X` 이/가 아니면', a 확신 gate, or none)
 package ko
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // doCondKo renders the condition clause that opens a do statement: nothing for

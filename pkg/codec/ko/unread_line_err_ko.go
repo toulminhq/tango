@@ -1,13 +1,13 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what unreadLineErrKo — build the diagnostic for one unread section line
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // unreadLineErrKo builds the diagnostic for a section line that did not become
@@ -20,5 +20,5 @@ func unreadLineErrKo(ln scan.Line, siblingIndent int, path string) error {
 	if items, _ := scan.ScanItems(lines); len(items) == 1 {
 		return errAtKo(path, ln.No, diag.CodeListIndent, "list item indented %d, but its first sibling is indented %d: %q", items[0].Indent, siblingIndent, trimmed)
 	}
-	return errAtKo(path, ln.No, diag.CodeUnreadableLine, "unreadable line in tangl section: %s: %q", unreadReasonKo(trimmed), trimmed)
+	return errAtKo(path, ln.No, diag.CodeUnreadableLine, "unreadable line in tango section: %s: %q", unreadReasonKo(trimmed), trimmed)
 }

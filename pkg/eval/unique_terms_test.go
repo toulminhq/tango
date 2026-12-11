@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what TestUniqueTerms — groups concatenate in order keeping first occurrences
 package eval
 

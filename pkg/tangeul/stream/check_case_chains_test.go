@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestCheckCaseChains — plain edges pass, a valid chain passes, a truncated chain fails
 package stream
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestCheckCaseChains walks a case's Supersedes, checking only chain heads.

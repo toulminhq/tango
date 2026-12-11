@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what testSpec — test Spec with a name and a MinPrice field for SpecRef walking
 package eval
 

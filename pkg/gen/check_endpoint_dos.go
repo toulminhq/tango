@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what checkEndpointDos — reject a provides body with do statements, whose generated structure is not decided yet
 package gen
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // checkEndpointDos returns an error when ep's body holds do statements. A

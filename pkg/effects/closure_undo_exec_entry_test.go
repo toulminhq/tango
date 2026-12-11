@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what TestClosureUndoExecEntry — a legacy undo/run statement in a provides body yields no entry
 package effects
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestClosureUndoExecEntry checks that an undo or run statement in a provides

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what nameFormProblem — why a name is malformed (empty, bad UTF-8, control char, stray whitespace), or ""
 package validate
 
@@ -8,7 +8,7 @@ import (
 	"unicode/utf8"
 )
 
-// nameFormProblem returns why name is not a well-formed tangl name, or "":
+// nameFormProblem returns why name is not a well-formed tango name, or "":
 // empty, not valid UTF-8, containing a control character (NUL, newline,
 // tab...), leading/trailing whitespace, or a run of consecutive whitespace.
 func nameFormProblem(name string) string {

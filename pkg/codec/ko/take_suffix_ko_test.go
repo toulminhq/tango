@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestTakeSuffixKo — trailing keyword consumption, longest-match, boundary rejection inside 같으면, backtick/start boundaries
 package ko
 

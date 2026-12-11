@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what writeNodeExecs — writes a node's do/undo edges in document order, arming each undo right after its preceding dos succeed
 package gen
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // writeNodeExecs writes this node's "do" and "undo" edges in document

@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=parser control=iteration dimension=2
+//ff:func feature=tango type=parser control=iteration dimension=2
 //ff:what parseSupersedeChainKo — parse and desugar a Korean supersede priority chain
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 func parseSupersedeChainKo(it scan.Item, path string) ([]ast.Supersede, bool, error) {

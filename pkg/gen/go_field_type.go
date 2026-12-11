@@ -1,9 +1,9 @@
-//ff:func feature=tangl type=codegen control=selection
+//ff:func feature=tango type=codegen control=selection
 //ff:what goFieldType — maps a Definitions field type name to its Go counterpart
 package gen
 
-// goFieldType maps a tangl:Definitions field type name to its Go
-// counterpart: the tangl/types basic types map to plain Go types; any
+// goFieldType maps a tango:Definitions field type name to its Go
+// counterpart: the tango/types basic types map to plain Go types; any
 // other name is assumed to be another Definitions struct and rendered as
 // its PascalCase Go type name; an empty type defaults to "any".
 func goFieldType(t string) string {

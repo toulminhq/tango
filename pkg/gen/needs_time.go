@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what needsTime — reports whether the document has any Internal "every" trigger
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // needsTime reports whether the document has any Internal "every" tick
 // trigger, which codegens a time.Ticker-driven runner.

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what checkAttackCycle — rejects a circular don't/do-not defeat graph within a case
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // checkAttackCycle rejects a cyclic `don't <target> when <attacker>` defeat

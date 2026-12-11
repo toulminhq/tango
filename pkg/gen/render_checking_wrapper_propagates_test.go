@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestRenderCheckingWrapperPropagates — a failing checked case surfaces as the caller's Evaluate error; an explicit force compiles
 package gen
 
@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/internal/demomod"
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/internal/demomod"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // TestRenderCheckingWrapperPropagates generates a document whose checked case
@@ -20,10 +20,10 @@ import (
 // `Attacks(x, 0.5)` compiles against the engine.
 func TestRenderCheckingWrapperPropagates(t *testing.T) {
 	src := "" +
-		"## tangl:Subject\n- this document is `demo` of `demo`\n\n" +
-		"## tangl:See\n- see `expression` from `github.com/park-jun-woo/tanglstd/expression`\n\n" +
-		"## tangl:Rules\n- `explode` uses `explode`\n- `ok` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
-		"## tangl:Cases\n" +
+		"## tango:Subject\n- this document is `demo` of `demo`\n\n" +
+		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/expression`\n\n" +
+		"## tango:Rules\n- `explode` uses `explode`\n- `ok` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
+		"## tango:Cases\n" +
 		"- in case of `can inner`\n" +
 		"  1. `explode` is a general rule\n" +
 		"  2. `ok` is a counter rule\n" +
@@ -41,9 +41,9 @@ func TestRenderCheckingWrapperPropagates(t *testing.T) {
 	dir := t.TempDir()
 	files := map[string]string{
 		"demo.go": out,
-		"stub.go": "package demo\n\nimport \"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"\n\n" +
+		"stub.go": "package demo\n\nimport \"github.com/toulminhq/toulmingo/pkg/toulmin\"\n\n" +
 			"func explode(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { panic(\"boom\") }\n",
-		"demo_test.go": "package demo\n\nimport (\n\t\"strings\"\n\t\"testing\"\n\n\t\"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"\n)\n\n" +
+		"demo_test.go": "package demo\n\nimport (\n\t\"strings\"\n\t\"testing\"\n\n\t\"github.com/toulminhq/toulmingo/pkg/toulmin\"\n)\n\n" +
 			"func TestPropagates(t *testing.T) {\n" +
 			"\t_, err := canReviewGraph.Evaluate(toulmin.NewContext())\n" +
 			"\tif err == nil || !strings.Contains(err.Error(), \"boom\") {\n" +

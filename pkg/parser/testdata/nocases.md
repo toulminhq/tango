@@ -1,15 +1,15 @@
-## tangl:Subject
+## tango:Subject
 - this document is `heartbeat` of `testdata`
 
-## tangl:See
+## tango:See
 - see `audit` from `example.com/audit`
 
-## tangl:Provides
+## tango:Provides
 - provides `ping`
   1. `id` is required
   2. do `audit`.`Log` with {id: ctx["id"]}
 
-## tangl:Internal
+## tango:Internal
 - on start
   1. do `audit`.`Log` once
 - every 1m

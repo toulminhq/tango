@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseSupersedeItem — parse a "`superseder` supersedes `superseded`" edge
 package parser
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // parseSupersedeItem parses edge_decl: NAME "supersedes" NAME. It returns

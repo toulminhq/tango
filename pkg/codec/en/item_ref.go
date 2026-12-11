@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what itemRef — resolve a non-Rules item's StmtRef, assigning Subject by section position
 package en
 
@@ -7,7 +7,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // itemRef returns the StmtRef for a non-struck item at source line no. Subject has
@@ -19,7 +19,7 @@ func itemRef(code toulmin.SectionCode, no int, refByLine map[int]doc.StmtRef) (d
 	}
 	ref, ok := refByLine[no]
 	if !ok {
-		return doc.StmtRef{}, fmt.Errorf("tangl/codec/en: no AST ref for item at line %d", no)
+		return doc.StmtRef{}, fmt.Errorf("tango/codec/en: no AST ref for item at line %d", no)
 	}
 	return ref, nil
 }

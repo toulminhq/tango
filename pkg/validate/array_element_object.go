@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what arrayElementObject — exception: an object that is an element of a depth-2 array may stand at depth 3
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // arrayElementObject is the exception of nestingGraph: an object that is an

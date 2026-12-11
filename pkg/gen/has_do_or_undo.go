@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what hasDoOrUndo — reports whether execs contains any do or undo edge
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // hasDoOrUndo reports whether execs contains any do or undo edge (as
 // opposed to only a run edge), which decides whether a node needs a

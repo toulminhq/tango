@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence dimension=1
+//ff:func feature=tango type=codegen control=sequence dimension=1
 //ff:what TestRenderCase — tests renderCase for successful rendering and error propagation from registerCaseExecs
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestRenderCase(t *testing.T) {

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what testEnc — test helper: a Writer state over tt at the narrow test widths
 package stream
 

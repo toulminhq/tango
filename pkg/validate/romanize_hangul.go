@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what romanizeHangul — transliterates one precomposed Hangul syllable to Revised Romanization jamo (mirror of gen's; see goIdentMirrorNote)
 package validate
 

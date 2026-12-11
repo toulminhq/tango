@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what doArgValueKo — reads the value of one do or rule argument by its first character (ctx reference, object, array or JSON scalar)
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // doArgValueKo reads the argument value at the start of s (no leading

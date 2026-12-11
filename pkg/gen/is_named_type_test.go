@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=iteration dimension=1
+//ff:func feature=tango type=analyzer control=iteration dimension=1
 //ff:what TestIsNamedType — plain and qualified names match, other names and expressions do not
 package gen
 

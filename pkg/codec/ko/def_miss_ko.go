@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what defMissKo — the error for a 정의 entry that matches no definition pattern
 package ko
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // defMissKo reports a 정의 entry that matches defPatKo nowhere: without a

@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what namedItem — one name written in a document, with what it names and where
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // namedItem is one name written in a document (a declaration or a function /
 // term reference), labelled with what it names, for name-form and

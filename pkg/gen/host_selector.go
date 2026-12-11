@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what hostSelector — the Go selector for an alias-qualified host symbol, first letter upper-cased so it is exported
 package gen
 

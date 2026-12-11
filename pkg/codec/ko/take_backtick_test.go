@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestTakeBacktick — no-prefix, unterminated, and success (including spaced Hangul names)
 package ko
 

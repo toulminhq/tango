@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCycleSearchRecord — record cuts the active path at the re-entry name and never records a cycle twice
 package validate
 

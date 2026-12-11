@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what applyEndpointChild — parse one required/do child of a provides endpoint onto it
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // applyEndpointChild parses child as a "`field` is required" declaration or,
 // failing that, a do statement (applyEndpointExec — run/check/undo rejected)

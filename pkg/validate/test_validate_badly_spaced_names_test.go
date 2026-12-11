@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestValidateBadlySpacedNames — Validate rejects whitespace-malformed names in an AST that bypassed the parser
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestValidateBadlySpacedNames pins the B5 defence line: the parsers reject

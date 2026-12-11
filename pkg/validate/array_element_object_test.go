@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestArrayElementObject — arrayElementObject holds for its matching fact and not for the other
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestArrayElementObject(t *testing.T) {

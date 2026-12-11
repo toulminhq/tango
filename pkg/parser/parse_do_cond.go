@@ -1,19 +1,19 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseDoCond — parse a do statement's tail condition ('' | when CASE_REF [gate] | unless CASE_REF)
 package parser
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // parseDoCond parses what follows a do statement's function ref, once, with and
 // into clauses: nothing (an unconditional do, an empty case ref), "when `C`"
 // with an optional certainty clause, or "unless `C`" (a negated condition,
 // which takes no certainty clause). The case is a same-package `C` or
-// `alias`.`C` of another TANGL package (parseRef).
+// `alias`.`C` of another TANGO package (parseRef).
 func parseDoCond(rest string, at textAt, path string) (cond ast.Ref, unless bool, cert *ast.Certainty, err error) {
 	if strings.TrimSpace(rest) == "" {
 		return ast.Ref{}, false, nil, nil

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what renderBlock — render one Block for mode 2 (prose verbatim, section header, or codec statement)
 package doc
 

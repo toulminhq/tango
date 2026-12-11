@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=engine control=iteration dimension=1
+//ff:func feature=tango type=engine control=iteration dimension=1
 //ff:what compileRules — compiles rules in document order into the compiled map
 package eval
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // compileRules compiles each rule in document order with the document
 // resolver, writing the resulting closure into compiled. A sibling rule named

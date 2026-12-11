@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestChainTIDs — node Edge Ids recovered from the first n-1 edges of an expansion
 package stream
 

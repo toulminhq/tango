@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what asFact — asserts an evidence value is a toulmin.Fact and returns it
 package eval
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
 )
 
 // asFact asserts that ev is a toulmin.Fact and returns it, failing the test

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestGateWarning — no gate and in-range gates give no warning; never- and always-passing gates warn with the owner prefix
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestGateWarning(t *testing.T) {

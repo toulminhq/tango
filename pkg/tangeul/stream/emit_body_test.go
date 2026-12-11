@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestEmitBody — encodes SOURCE plus every block; a bad SPAN width, a failing block and a recorded record error fail
 package stream
 
@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestEmitBody encodes the transfer document, then forces each failure: an

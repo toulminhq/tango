@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what constWithSpecRef — exception: a value definition with a `as`/`타입` Spec constructor produces a Spec
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // constWithSpecRef is an exception of termSpecGraph: a value definition that

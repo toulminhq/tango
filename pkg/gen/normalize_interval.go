@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=codegen control=sequence
-//ff:what normalizeInterval — parses a tangl interval into a positive time.Duration, or errors
+//ff:func feature=tango type=codegen control=sequence
+//ff:what normalizeInterval — parses a tango interval into a positive time.Duration, or errors
 package gen
 
 import (
@@ -8,8 +8,8 @@ import (
 	"time"
 )
 
-// normalizeInterval parses a tangl interval like "30s" or "1hour" into a
-// time.Duration, expanding the handful of word-suffixes tangl allows
+// normalizeInterval parses a tango interval like "30s" or "1hour" into a
+// time.Duration, expanding the handful of word-suffixes tango allows
 // (hour/hours/minute/minutes/second/seconds) that time.ParseDuration
 // itself doesn't accept. Anything else — a clock-of-day schedule like
 // "7:00", which isn't a duration at all, or garbage — is an "unsupported

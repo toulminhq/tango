@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestUsageNameErrs — known and unknown argument names, no outputs, known and unknown output names, in: wildcard skips argument names only
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestUsageNameErrs(t *testing.T) {

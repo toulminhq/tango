@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=util control=sequence
-//ff:what goIdentExported — converts a tangl backtick name to an exported PascalCase Go identifier (mirror of gen's; see goIdentMirrorNote)
+//ff:func feature=tango type=util control=sequence
+//ff:what goIdentExported — converts a tango backtick name to an exported PascalCase Go identifier (mirror of gen's; see goIdentMirrorNote)
 package validate
 
 import "strings"
 
-// goIdentExported converts a tangl backtick name to an exported Go
+// goIdentExported converts a tango backtick name to an exported Go
 // identifier: every word is capitalized ("make coffee" becomes
 // "MakeCoffee").
 func goIdentExported(name string) string {

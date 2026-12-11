@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence pattern=error-collection
+//ff:func feature=tango type=validator control=sequence pattern=error-collection
 //ff:what validationErrs — run every structural check on a Document and collect all violations
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // validationErrs runs every TGV rule of DIAGNOSTICS.ko.md on doc and collects
 // every violation, in check order (pattern=error-collection).

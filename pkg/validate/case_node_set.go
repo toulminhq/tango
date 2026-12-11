@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what caseNodeSet — the set of node names registered inside one case
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // caseNodeSet returns the set of every node name registered in c.
 func caseNodeSet(c ast.Case) map[string]bool {

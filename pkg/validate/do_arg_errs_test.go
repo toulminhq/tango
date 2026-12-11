@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestDoArgErrs — each argument/output violation of one execution statement, prefixed by its owner
 package validate
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestDoArgErrs checks doArgErrs directly: a clean do statement yields nothing,

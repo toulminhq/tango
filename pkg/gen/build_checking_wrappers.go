@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what buildCheckingWrappers — renders one dedup'd wrapper per checking target case
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // buildCheckingWrappers renders one exported rule func (renderCheckingWrapper) per case

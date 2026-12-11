@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestParseDoArgValueKo — the value kinds (incl. a two-level 맥락 reference, nested objects/arrays) and the string/decimal/depth/nesting errors
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestParseDoArgValueKo checks each value kind — a number, an empty string, a

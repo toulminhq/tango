@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestDefinitionFieldsInvalid — each Kind rejects foreign fields; file definitions need loader and path; unknown kinds fail
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestDefinitionFieldsInvalid(t *testing.T) {

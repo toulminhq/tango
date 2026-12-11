@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what nameLoc — a declared name paired with its source span, for duplicate checks
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // nameLoc pairs a declared name with its source span for duplicate-name
 // and cycle-message reporting.

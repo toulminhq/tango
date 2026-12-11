@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what parseRoleExpr — parse a ROLE_EXPR (general/counter/except rule)
 package parser
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // parseRoleExpr parses "general rule", "counter rule", or "except rule".

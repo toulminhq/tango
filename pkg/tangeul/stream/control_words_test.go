@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestControlWords — a CASE-BEGIN with a fresh Edge Id; a bad section code records an error and returns nothing
 package stream
 

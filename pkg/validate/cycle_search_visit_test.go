@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCycleSearchVisit — visit walks edges, finishes names and leaves the stack empty
 package validate
 

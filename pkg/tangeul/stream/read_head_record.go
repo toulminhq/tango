@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what readHeadRecord — apply one HEAD Meta record (SPEC-VERSION, PROFILE, DEFAULT-LANGUAGE)
 package stream
 

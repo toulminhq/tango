@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what tidTable — declaration-order TIDs of primary entities plus name lookups for references
 package stream
 

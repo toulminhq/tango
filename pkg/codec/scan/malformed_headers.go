@@ -1,9 +1,9 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
-//ff:what MalformedHeaders — list the unfenced lines that look like a tangl header but are malformed
+//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:what MalformedHeaders — list the unfenced lines that look like a tango header but are malformed
 package scan
 
 // MalformedHeaders returns every line outside fenced code blocks that is meant
-// as a tangl section header but is not the exact `## tangl:<Name>` form (see
+// as a tango section header but is not the exact `## tango:<Name>` form (see
 // malformedHeader). The codec reports each one at its line number instead of
 // silently treating it as documentation.
 func MalformedHeaders(lines []Line) []Line {

@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=util control=sequence
-//ff:what normalizeInterval — parses a tangl interval into a time.Duration (mirror of gen's parse; see goIdentMirrorNote)
+//ff:func feature=tango type=util control=sequence
+//ff:what normalizeInterval — parses a tango interval into a time.Duration (mirror of gen's parse; see goIdentMirrorNote)
 package validate
 
 import (
@@ -7,8 +7,8 @@ import (
 	"time"
 )
 
-// normalizeInterval parses a tangl interval like "30s" or "1hour" into a
-// time.Duration, expanding the handful of word-suffixes tangl allows
+// normalizeInterval parses a tango interval like "30s" or "1hour" into a
+// time.Duration, expanding the handful of word-suffixes tango allows
 // (hour/hours/minute/minutes/second/seconds) that time.ParseDuration
 // itself doesn't accept. A clock-of-day schedule like "7:00" isn't a
 // duration at all and is reported as ok=false; intervalProblem accepts it

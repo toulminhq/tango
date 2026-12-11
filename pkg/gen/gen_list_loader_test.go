@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what genListLoader — test DefinitionLoader returning a fixed one-item snapshot
 package gen
 

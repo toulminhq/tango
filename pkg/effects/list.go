@@ -1,16 +1,16 @@
-//ff:func feature=tangl type=analyzer control=iteration dimension=1
+//ff:func feature=tango type=analyzer control=iteration dimension=1
 //ff:what List — static effect summary of a whole document: every provides and internal body do statement
 package effects
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // List returns the static effect summary of doc: the do statements of every
-// tangl:Provides endpoint body in declaration order, then those of every
-// tangl:Internal trigger body (owner `internal line N`) in declaration order,
+// tango:Provides endpoint body in declaration order, then those of every
+// tango:Internal trigger body (owner `internal line N`) in declaration order,
 // each body in source order. A document without do statements yields an
 // empty, non-nil slice.
 func List(doc *ast.Document) []Entry {

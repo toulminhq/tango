@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what goIdentMirrorNote — why validate mirrors gen's naming functions instead of importing gen
 package validate
 

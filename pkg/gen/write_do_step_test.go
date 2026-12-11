@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestWriteDoStep — unconditional plain call, and a conditional once-guarded call returning the do's error
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestWriteDoStep(t *testing.T) {
@@ -24,9 +24,9 @@ func TestWriteDoStep(t *testing.T) {
 		e := ast.Exec{Kind: ast.DoExec, Func: &ast.Ref{Alias: "bank", Name: "charge"}, Node: "c", Once: true}
 		writeDoStep(&w, e, "cVerdict", "once:s.e#2")
 		want := "\tif cVerdict > 0 {\n" +
-			"\t\tif !tangl.OnceDone(ctx, \"once:s.e#2\") {\n" +
+			"\t\tif !tango.OnceDone(ctx, \"once:s.e#2\") {\n" +
 			"\t\t\tif err := bank.Charge(ctx, nil); err != nil {\n\t\t\t\treturn err\n\t\t\t}\n" +
-			"\t\t\ttangl.OnceMark(ctx, \"once:s.e#2\")\n\t\t}\n\t}\n"
+			"\t\t\ttango.OnceMark(ctx, \"once:s.e#2\")\n\t\t}\n\t}\n"
 		if w.String() != want {
 			t.Errorf("got %q, want %q", w.String(), want)
 		}

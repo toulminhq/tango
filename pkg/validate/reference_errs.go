@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence pattern=error-collection
+//ff:func feature=tango type=validator control=sequence pattern=error-collection
 //ff:what referenceErrs — every dangling-reference violation the .geul stream cannot encode
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // referenceErrs runs the reference checks whose violations the .geul stream
 // cannot even write (it has no slot for an undeclared node, case or alias):

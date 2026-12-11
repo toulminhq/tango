@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what bodyExecErrs — one body statement's checks: do only, unless/gate need a condition, unless takes no gate
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // bodyExecErrs reports, for one provides/internal body statement: a kind other

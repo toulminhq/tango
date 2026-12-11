@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestPercentMiss — a signed percent is TGP-016; anything else after the operator is a missing percent (TGP-014)
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestPercentMiss(t *testing.T) {

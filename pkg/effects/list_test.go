@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what TestList — every provides then internal body do statement, with owner, once, condition, unless and gate
 package effects
 
@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // TestList checks List on the newsletter fixture (one provides body and one

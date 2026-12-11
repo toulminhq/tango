@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what firstLabel — the primary (first) label string recorded for a node TID, or empty
 package stream
 

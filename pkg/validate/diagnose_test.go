@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestDiagnose — Diagnose returns the Validate errors (TGV) then the Lint warnings (TGL); Validate and Lint agree with it
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestDiagnose(t *testing.T) {

@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what recClass — the reader's grouping class of a TANGEUL record (node, link, payload, control, source)
 package stream
 

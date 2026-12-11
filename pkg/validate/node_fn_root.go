@@ -1,9 +1,9 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what nodeFnRoot — the identifier gen's registration of a node passes as its rule function
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // nodeFnRoot mirrors gen's nodeFn and returns the identifier the node's

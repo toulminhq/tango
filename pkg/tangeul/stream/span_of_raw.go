@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what spanOfRaw — the SPAN of a NODE or LINK record (decoded at the document widths)
 package stream
 

@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseDoWith — parse a do edge's optional argument clause 'with {name: value, …}'
 package parser
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // parseDoWith parses the optional argument clause of a do edge: the keyword

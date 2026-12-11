@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence pattern=error-collection
+//ff:func feature=tango type=util control=sequence pattern=error-collection
 //ff:what sortErrsByLine — orders collected violations by source line, keeping check order within a line
 package validate
 

@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model pattern=error-collection
+//ff:type feature=tango type=model pattern=error-collection
 //ff:what List — several diagnostics reported together; as an error it prints one per line
 package diag
 

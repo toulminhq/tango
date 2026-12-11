@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what zeroPosStructKo — test helper: zeroes a struct's Col/EndLine/EndCol and ast.Span fields and walks the rest
 package ko
 
 import (
 	"reflect"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // zeroPosStructKo zeroes the column and span fields of the struct v (when

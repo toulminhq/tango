@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestNeedsTime — tests needsTime for empty internals, non-tick internal, and every-tick internal branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestNeedsTime(t *testing.T) {

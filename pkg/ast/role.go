@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Role — case node role (general/counter/except rule)
 package ast
 

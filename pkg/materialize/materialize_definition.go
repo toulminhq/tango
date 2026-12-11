@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=engine control=selection
+//ff:func feature=tango type=engine control=selection
 //ff:what materializeDefinition — turn one string-list or file Definition into a list Spec (other kinds skipped)
 package materialize
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // materializeDefinition returns the StringListSpec for a StringListDef (inline

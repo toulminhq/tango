@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestMatchPattern_Glob — a directory-only rule does not match a file
 package tgignore
 

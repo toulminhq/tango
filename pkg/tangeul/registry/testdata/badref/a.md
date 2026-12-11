@@ -1,11 +1,11 @@
-## tangl:Subject
+## tango:Subject
 - this document is `a` of `badref`
 
-## tangl:See
+## tango:See
 - see `adm` from `../admin`
 - see `fm` from `fmt`
 
-## tangl:Cases
+## tango:Cases
 - in case of `x`
   1. `missing` is a general rule checking `adm`.`missing`
   2. `go case` is a general rule checking `fm`.`x`

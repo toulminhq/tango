@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestMatchSectionBodies — resolve a section's live heads to their AST endpoint and assign body slots
 package en
 
@@ -8,9 +8,9 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestMatchSectionBodies covers: a struck head is skipped before it is ever
@@ -18,7 +18,7 @@ import (
 // assigned, a live head with no matching AST line is a drift error, and an
 // assignBodySlots failure (a run name disagreeing with the AST) propagates.
 func TestMatchSectionBodies(t *testing.T) {
-	src := []byte("## tangl:Provides\n" +
+	src := []byte("## tango:Provides\n" +
 		"- ~~provides `dead`~~\n" +
 		"- provides `ep`\n" +
 		"  - run `a`\n")

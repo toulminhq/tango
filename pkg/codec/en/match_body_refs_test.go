@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestMatchBodyRefs — assign interleaved run/check slots and reject a name mismatch
 package en
 
@@ -8,9 +8,9 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestMatchBodyRefs feeds a Provides body whose run/check lines interleave and
@@ -20,11 +20,11 @@ import (
 // (a recognized but non-body section, and an unrecognized section, are both passed
 // over without being dispatched to matchSectionBodies).
 func TestMatchBodyRefs(t *testing.T) {
-	src := []byte("## tangl:Subject\n" +
+	src := []byte("## tango:Subject\n" +
 		"- this document is `x` of `p`\n" +
-		"## tangl:Bogus\n" +
+		"## tango:Bogus\n" +
 		"- unrecognized section\n" +
-		"## tangl:Provides\n" +
+		"## tango:Provides\n" +
 		"- provides `ep`\n" +
 		"  - run `a`\n" +
 		"  - check `b`\n" +

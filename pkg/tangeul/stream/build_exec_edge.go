@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what buildExecEdge — rebuild a do/undo/run exec from its edge (once, gate, func or run target)
 package stream
 
@@ -7,9 +7,9 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/codebook"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/codebook"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // buildExecEdge rebuilds an ast.Exec from its execution edge in the open case:

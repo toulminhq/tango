@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what roundTripCodec — encode src with the en/ko codec, Save→Load, and return both ASTs
 package tangeul
 
@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/en"
-	"github.com/park-jun-woo/tangl/pkg/codec/ko"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/en"
+	"github.com/toulminhq/tango/pkg/codec/ko"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // roundTripCodec encodes src with the codec for locale ("en" or "ko"), saves the

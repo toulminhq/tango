@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestSubjectAnchorsKo — struck item skipped, valid item sets Subject and anchors, parse error propagated
 package ko
 
@@ -8,8 +8,8 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 func TestSubjectAnchorsKo(t *testing.T) {
@@ -51,7 +51,7 @@ func TestSubjectAnchorsKo(t *testing.T) {
 		a := &ast.Document{}
 		items := []scan.Item{{Text: "이 문서는 x 이다", No: 1}, {Text: "이 문서는 `p` 의 `y` 이다", No: 2}}
 		_, err := subjectAnchorsKo(a, items, "t.md")
-		if err == nil || !strings.Contains(err.Error(), "t.md:2: tangl:주제 takes exactly one item") {
+		if err == nil || !strings.Contains(err.Error(), "t.md:2: tango:주제 takes exactly one item") {
 			t.Fatalf("got %v, want the second item rejected even after a failed first", err)
 		}
 		if a.Subject != "" {

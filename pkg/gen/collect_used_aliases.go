@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=2
+//ff:func feature=tango type=codegen control=iteration dimension=2
 //ff:what collectUsedAliases — scans the whole Document for every See alias actually referenced
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // collectUsedAliases scans the whole Document for every See alias
 // actually referenced — by a Definitions SpecRef, a case node's "using"
 // or alias-qualified "checking" clause, the function or the alias-qualified
 // condition case of a do statement in a provides or internal body, or a
-// tangl:Rules entry's uses function —
+// tango:Rules entry's uses function —
 // so docImports only imports aliases the generated code really calls.
 func collectUsedAliases(doc *ast.Document) map[string]bool {
 	used := make(map[string]bool)

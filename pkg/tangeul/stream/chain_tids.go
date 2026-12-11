@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what chainTIDs — recover the n node Edge Ids of a priority chain from its first n-1 expanded edges
 package stream
 

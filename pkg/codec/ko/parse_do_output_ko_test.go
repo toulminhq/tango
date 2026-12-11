@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestParseDoOutputKo — attached/spaced 해서·에, multi-entry blocks, the retired form, and the missing-part errors
 package ko
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestParseDoOutputKo checks that parseDoOutputKo reads 해서 {name: 맥락["k"], …} 에

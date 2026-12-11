@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestExpectSpecVersion — this build's version passes; another version and a malformed payload fail
 package stream
 

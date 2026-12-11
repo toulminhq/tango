@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
-//ff:what parseCasesSection — parse the tangl:Cases section's case blocks
+//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:what parseCasesSection — parse the tango:Cases section's case blocks
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // parseCasesSection parses each "in case of `name`" block. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

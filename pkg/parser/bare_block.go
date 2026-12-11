@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what bareBlock — the error for a do statement's {…} block written without the keyword that marks it
 package parser
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // bareBlock reports a {…} block at the start of rest that no 'with' or 'into'

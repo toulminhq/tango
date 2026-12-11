@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestFuncsLoadErrs — one TGV-040 per looked-up alias with a Problem, at its first See; others are skipped
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // TestFuncsLoadErrs gives Sees for an alias never looked up, one with a

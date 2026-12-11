@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=sequence pattern=recursive
+//ff:func feature=tango type=analyzer control=sequence pattern=recursive
 //ff:what usageString — evaluates a string literal or a + concatenation of string literals
 package gen
 

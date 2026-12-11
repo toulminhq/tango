@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestEmitFuncRef — local (no alias), declared alias, and undeclared alias hard error
 package stream
 
@@ -8,7 +8,7 @@ import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestEmitFuncRef covers emitFuncRef's alias branch: an empty Alias (local

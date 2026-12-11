@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestRender — mode 2 regenerates section headers, list skeleton, and multi-line Rules subtrees
 package doc
 
@@ -26,11 +26,11 @@ func TestRender(t *testing.T) {
 		},
 	}
 
-	want := "## tangl:Cases\n" +
+	want := "## tango:Cases\n" +
 		"- in case of `x`\n" +
 		"  - `a` is a general rule\n" +
 		"extra prose\n" +
-		"## tangl:Rules\n" +
+		"## tango:Rules\n" +
 		"- `r` when\n" +
 		"  `a` is 5\n" +
 		"  and `b`\n"
@@ -48,8 +48,8 @@ func TestRender(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Render(ko): unexpected error: %v", err)
 	}
-	if string(gotKo) != "## tangl:사안\n" {
-		t.Errorf("Render(ko) header = %q, want %q", gotKo, "## tangl:사안\n")
+	if string(gotKo) != "## tango:사안\n" {
+		t.Errorf("Render(ko) header = %q, want %q", gotKo, "## tango:사안\n")
 	}
 
 	if _, err := Render(nil, stubCodec{locale: "en"}); err == nil {

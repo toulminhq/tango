@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Supersede — a supersede edge ("`x` supersedes `y`")
 package ast
 

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what addText — append a TEXT record carrying s to the statement prefix and return its Edge Id
 package stream
 

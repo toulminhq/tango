@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=codegen
+//ff:type feature=tango type=codegen
 //ff:what importSpec — one resolved Go import (optional alias + path)
 package gen
 

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what renderDoArgValueKo — render an argument value as 맥락["키"]["키"], {이름: 값, …}, [값, …] or JSON scalar text
 package ko
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderDoArgValueKo renders one do or rule argument value by kind: a ctx

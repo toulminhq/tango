@@ -1,5 +1,5 @@
-//ff:type feature=tangl type=model
-//ff:what Endpoint — a tangl:Provides entry (external entry point)
+//ff:type feature=tango type=model
+//ff:what Endpoint — a tango:Provides entry (external entry point)
 package ast
 
 // Endpoint is a single "provides `name`" entry: an external entry point. Its

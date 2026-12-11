@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=model
-//ff:what Definition — a tangl:Definitions entry (constant or struct term)
+//ff:type feature=tango type=model
+//ff:what Definition — a tango:Definitions entry (constant or struct term)
 package ast
 
-// Definition is a single entry of the tangl:Definitions section.
+// Definition is a single entry of the tango:Definitions section.
 type Definition struct {
 	Name     string   `json:"name"`
 	Kind     DefKind  `json:"kind"`

@@ -1,22 +1,22 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseStructDef — a struct-form Definitions entry, not used by the spec's three examples
 package parser
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestParseStructDef exercises the "means" + nested "has `f` as Type" form.
 func TestParseStructDef(t *testing.T) {
 	src := "" +
-		"## tangl:Subject\n- this document is `t` of `p`\n\n" +
-		"## tangl:Definitions\n" +
+		"## tango:Subject\n- this document is `t` of `p`\n\n" +
+		"## tango:Definitions\n" +
 		"- `applicant` means\n" +
 		"  - has `annual income` as Currency\n" +
 		"  - has `credit score` as Integer\n\n" +
-		"## tangl:Cases\n- in case of `x`\n  1. `a` is required\n"
+		"## tango:Cases\n- in case of `x`\n  1. `a` is required\n"
 	doc, err := ParseSource(src, "struct_def.md")
 	if err != nil {
 		t.Fatalf("ParseSource: %v", err)

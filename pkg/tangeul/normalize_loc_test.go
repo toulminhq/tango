@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what normalizeLoc — replace each "path:line:" message prefix with a fixed LOC: token
 package tangeul
 

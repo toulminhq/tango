@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
 //ff:what buildItems — recursively build a nested item tree from list-item entries, reporting misindented siblings
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/diag"
+import "github.com/toulminhq/tango/pkg/diag"
 
 // buildItems consumes entries at their first item's indent level as siblings,
 // recursively parsing each item's deeper-indented follower lines as Children.

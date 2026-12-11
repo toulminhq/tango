@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=model control=selection
+//ff:func feature=tango type=model control=selection
 //ff:what String — human-readable name of a DefKind
 package ast
 

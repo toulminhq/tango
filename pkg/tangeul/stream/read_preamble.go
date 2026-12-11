@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what readPreamble — require the SOURCE record first in the BODY and read its text and SPAN width
 package stream
 

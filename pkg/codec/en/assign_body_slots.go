@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what assignBodySlots — assign run/check StmtRefs to a body's items by per-kind counters
 package en
 
@@ -7,8 +7,8 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // assignBodySlots walks an endpoint/internal body in source order, classifying each
@@ -23,7 +23,7 @@ func assignBodySlots(children []scan.Item, code toulmin.SectionCode, idx int, ru
 		}
 		slotKind, name, isBody, err := parseRunCheck(ch.Text)
 		if err != nil {
-			return fmt.Errorf("tangl/codec/en: line %d: %w", ch.No, err)
+			return fmt.Errorf("tango/codec/en: line %d: %w", ch.No, err)
 		}
 		if !isBody {
 			continue
@@ -33,7 +33,7 @@ func assignBodySlots(children []scan.Item, code toulmin.SectionCode, idx int, ru
 			slice, slotIdx = runs, runN
 		}
 		if err := verifyName(slice, slotIdx, name); err != nil {
-			return fmt.Errorf("tangl/codec/en: line %d: %w", ch.No, err)
+			return fmt.Errorf("tango/codec/en: line %d: %w", ch.No, err)
 		}
 		refByLine[ch.No] = doc.StmtRef{Sec: code, Path: []int{idx, slotKind, slotIdx}}
 		runN, checkN = bumpCounter(slotKind, runN, checkN)

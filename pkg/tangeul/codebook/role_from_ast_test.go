@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestRoleFromAST — every surface value maps to a code that maps back; an unknown value fails
 package codebook
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestRoleFromAST(t *testing.T) {

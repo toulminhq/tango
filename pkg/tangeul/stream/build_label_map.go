@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what buildLabelMap — group a statement's label edges into per-node ordered label lists
 package stream
 

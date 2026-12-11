@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseDoExec — parse "FUNC_REF [once] [with {…}] [into {name: ctx["k"], …}] [when CASE_REF [certainty_clause] | unless CASE_REF]"
 package parser
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // parseDoExec parses do_edge (the "do" keyword already consumed by the caller):

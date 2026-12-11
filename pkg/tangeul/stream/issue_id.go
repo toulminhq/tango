@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what issueID — hand out the next free Edge Id for a non-primary record
 package stream
 

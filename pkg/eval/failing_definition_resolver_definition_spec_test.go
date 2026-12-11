@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what DefinitionSpec — failingDefinitionResolver returns its error, or a nil Spec when err is nil
 package eval
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func (f failingDefinitionResolver) DefinitionSpec(ast.Definition) (toulmin.Spec, error) {

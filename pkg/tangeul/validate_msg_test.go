@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what validateMsg — normalizeLoc'd validate.Validate message ("" when the AST is clean)
 package tangeul
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/validate"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/validate"
 )
 
 // validateMsg runs validate.Validate and returns its error text with every

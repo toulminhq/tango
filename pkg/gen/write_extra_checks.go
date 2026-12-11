@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what writeExtraChecks — writes trailing Evaluate calls concatenating check results
 package gen
 

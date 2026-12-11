@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what appendNode — encode a NODE record at the document SPAN width and append it to the statement body
 package stream
 

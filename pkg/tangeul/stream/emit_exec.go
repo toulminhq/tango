@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what emitExecStmt — encode a do/undo/run execution edge (once flag, confidence gate, dst)
 package stream
 
@@ -8,9 +8,9 @@ import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/codebook"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/codebook"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // emitExecStmt encodes an ast.Exec as its execution Edge (§6): the PropCode

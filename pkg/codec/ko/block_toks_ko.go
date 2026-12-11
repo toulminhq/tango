@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what blockToksKo — tokenize a statement that takes {…} blocks, an unclosed {…} reported as a malformed block (TGP-019)
 package ko
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // blockToksKo tokenizes a statement whose form takes {…} blocks — a do

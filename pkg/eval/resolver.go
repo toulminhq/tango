@@ -1,10 +1,10 @@
-//ff:type feature=tangl type=interface
+//ff:type feature=tango type=interface
 //ff:what Resolver — host lookup of rule predicate functions by alias/name
 package eval
 
-import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+import "github.com/toulminhq/toulmingo/pkg/toulmin"
 
-// Resolver resolves the host rule function of a tangl:Rules declaration
+// Resolver resolves the host rule function of a tango:Rules declaration
 // (“ `n` uses `alias`.`F` “). The bool reports whether the reference
 // resolved; an unresolved reference is a compile error, never a runtime lookup.
 type Resolver interface {

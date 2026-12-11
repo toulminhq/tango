@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCheckingAliasKindErrs — collects the checking-target violations of every case node in order
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCheckingAliasKindErrs(t *testing.T) {
@@ -17,7 +17,7 @@ func TestCheckingAliasKindErrs(t *testing.T) {
 		}}},
 	}
 	errs := checkingAliasKindErrs(doc, map[string]map[string]bool{"t": {"x": true}})
-	if len(errs) != 1 || errs[0].Error() != `a.md:3: case "c": node "bad" checking target case "y" does not exist in TANGL package "t"` {
+	if len(errs) != 1 || errs[0].Error() != `a.md:3: case "c": node "bad" checking target case "y" does not exist in TANGO package "t"` {
 		t.Fatalf("got %v", errs)
 	}
 }

@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Require — a required context field declaration (`<field> is required`)
 package ast
 

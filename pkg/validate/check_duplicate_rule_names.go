@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
-//ff:what checkDuplicateRuleNames — reports repeated tangl:Rules entry names
+//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:what checkDuplicateRuleNames — reports repeated tango:Rules entry names
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
-// checkDuplicateRuleNames reports every tangl:Rules entry name declared more
+// checkDuplicateRuleNames reports every tango:Rules entry name declared more
 // than once. The gen path already catches these as Go duplicate-identifier
 // compile errors, but the eval consumer loads the document without codegen, so
 // validate must catch them too.

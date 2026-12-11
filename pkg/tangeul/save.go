@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what Save — serialize a Doc to a .geul file with an atomic temp+rename write
 package tangeul
 
@@ -8,8 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/stream"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/stream"
 )
 
 // Save serializes d with stream.WriteDoc and writes the bytes to path. The

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestRenderBlock — every BlockKind's success and error branch, plus the unknown-kind default
 package doc
 
@@ -45,8 +45,8 @@ func TestRenderBlock(t *testing.T) {
 	if err != nil {
 		t.Fatalf("SectionBlock known locale: unexpected error: %v", err)
 	}
-	if string(got) != "## tangl:Cases\n" {
-		t.Errorf("SectionBlock known locale = %q, want %q", got, "## tangl:Cases\n")
+	if string(got) != "## tango:Cases\n" {
+		t.Errorf("SectionBlock known locale = %q, want %q", got, "## tango:Cases\n")
 	}
 
 	// SectionBlock: unknown locale propagates sectionHeader's error.

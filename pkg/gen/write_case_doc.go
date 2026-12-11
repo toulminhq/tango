@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what writeCaseDoc — writes a doc comment naming a case's required ctx fields
 package gen
 
@@ -6,13 +6,13 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // writeCaseDoc writes a doc comment above a case's builder function
 // naming the required ctx fields declared by its "is required" clauses,
 // if any (informational only — Endpoint.Requires drives the actual
-// tangl.Required call).
+// tango.Required call).
 func writeCaseDoc(w *strings.Builder, c ast.Case) {
 	if len(c.Requires) == 0 {
 		return

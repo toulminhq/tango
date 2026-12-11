@@ -1,17 +1,17 @@
-//ff:func feature=tangl type=codegen control=sequence
-//ff:what writeCaseHelper — writes the shared tanglCaseVerdict helper
+//ff:func feature=tango type=codegen control=sequence
+//ff:what writeCaseHelper — writes the shared tangoCaseVerdict helper
 package gen
 
 import "strings"
 
-// writeCaseHelper writes the shared tanglCaseVerdict helper: it Evaluates a
+// writeCaseHelper writes the shared tangoCaseVerdict helper: it Evaluates a
 // case graph and folds its general-rule (warrant) results into one verdict —
 // the maximum Verdict, or −1 when there are no results — returning the
 // results and any Evaluate error alongside. The case rule funcs
 // (renderCheckingWrapper), the endpoint/internal do bodies (writeCaseJudgment)
 // and the Internal "every ... until" check all judge a case through it.
 func writeCaseHelper(w *strings.Builder) {
-	w.WriteString(`func tanglCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, []toulmin.EvalResult, error) {
+	w.WriteString(`func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, []toulmin.EvalResult, error) {
 	results, err := g.Evaluate(ctx)
 	if err != nil {
 		return 0, nil, err

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestModuleReplace — absolute and relative directory replaces are kept (re-rooted); version replaces, other modules and absence yield ""
 package demomod
 
@@ -17,7 +17,7 @@ func TestModuleReplace(t *testing.T) {
 		{"replace " + toulminModule + " => example.com/fork\n", ""},
 		{"replace " + toulminModule + " => /abs/toulmin/go\n", "replace " + toulminModule + " => /abs/toulmin/go\n"},
 		{"replace " + toulminModule + " => ../toulmin/go\n", "replace " + toulminModule + " => " + filepath.Join(root, "../toulmin/go") + "\n"},
-		{"replace " + tanglstdModule + " => /abs/tanglstd\n", ""},
+		{"replace " + tangostdModule + " => /abs/tangostd\n", ""},
 	}
 	for _, c := range cases {
 		if got := moduleReplace(c.gomod, toulminModule, root); got != c.want {

@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what newDec — an initialized Reader state for a document with the given field widths
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // newDec builds an initialized Reader state: an empty AST, the document's field

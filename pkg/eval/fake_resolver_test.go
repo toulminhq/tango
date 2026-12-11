@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what fakeResolver — test Resolver backed by a name-keyed predicate map
 package eval
 
-import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+import "github.com/toulminhq/toulmingo/pkg/toulmin"
 
 // fakeResolver is a test Resolver: it keys predicate functions by
 // "alias\x00name" so both bare and alias-qualified lookups are exercised.

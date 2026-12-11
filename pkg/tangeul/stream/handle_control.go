@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what handleControl — apply a framing record: arm a SECTION, place PROSE, open or close a case
 package stream
 

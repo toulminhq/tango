@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestSectionCodeKo — all seven canonical names map to their codebook SectionCode; unknown reports false
 package ko
 

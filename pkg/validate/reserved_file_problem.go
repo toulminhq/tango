@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=selection
+//ff:func feature=tango type=validator control=selection
 //ff:what reservedFileProblem — why a generated Go file name is reserved (helper file, ignored by go, test file, build constraint), or ""
 package validate
 
@@ -13,7 +13,7 @@ func reservedFileProblem(file string) string {
 	name := strings.TrimSuffix(file, ".go")
 	switch {
 	case file == HelperGoFile:
-		return "is the helper file generated into every TANGL package"
+		return "is the helper file generated into every TANGO package"
 	case strings.HasPrefix(file, "_") || strings.HasPrefix(file, "."):
 		return "starts with _ or ., so the go tool ignores it"
 	case strings.HasSuffix(name, "_test"):

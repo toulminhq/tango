@@ -1,21 +1,21 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
-//ff:what funcAliasKindErrs — rejects a function called through an alias that names a TANGL package (TGV-028)
+//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:what funcAliasKindErrs — rejects a function called through an alias that names a TANGO package (TGV-028)
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // funcAliasKindErrs reports every function call of doc (funcAliasSites)
-// whose alias names a TANGL package (a key of tanglCases): a TANGL package
+// whose alias names a TANGO package (a key of tangoCases): a TANGO package
 // offers cases to judge, not functions, so only a Go-package alias can be
 // called (TGV-028).
-func funcAliasKindErrs(doc *ast.Document, tanglCases map[string]map[string]bool) []error {
+func funcAliasKindErrs(doc *ast.Document, tangoCases map[string]map[string]bool) []error {
 	var errs []error
 	for _, s := range funcAliasSites(doc) {
-		if _, isTangl := tanglCases[s.Alias]; isTangl {
-			errs = append(errs, errAt(doc.Path, s.At, diag.CodeRefKind, "%s calls a function through %q, which names a TANGL package, not a Go package", s.Owner, s.Alias))
+		if _, isTango := tangoCases[s.Alias]; isTango {
+			errs = append(errs, errAt(doc.Path, s.At, diag.CodeRefKind, "%s calls a function through %q, which names a TANGO package, not a Go package", s.Owner, s.Alias))
 		}
 	}
 	return errs

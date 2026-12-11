@@ -1,16 +1,16 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what checkInternalCaseRefs — verifies an Internal entry's until case and do condition cases exist
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
-// checkInternalCaseRefs verifies that every case named by a tangl:Internal
+// checkInternalCaseRefs verifies that every case named by a tango:Internal
 // entry — its `until` clause and each body do statement's condition — exists
 // in the document. An unconditional do (empty condition) names no case; a
-// condition case of another TANGL package (`alias`.`case`) is checked by the
+// condition case of another TANGO package (`alias`.`case`) is checked by the
 // package check (doCondAliasErr).
 // Legacy run/check statements are rejected as a whole by checkEndpointExecs,
 // so their targets are not checked here.
@@ -19,7 +19,7 @@ func checkInternalCaseRefs(doc *ast.Document, pkgCases map[string]bool) []error 
 	var errs []error
 	for _, in := range doc.Internals {
 		if in.Until != "" && !cases[in.Until] {
-			errs = append(errs, errAt(doc.Path, internalAt(in), diag.CodeMissingCase, "tangl:Internal: until case %q does not exist", in.Until))
+			errs = append(errs, errAt(doc.Path, internalAt(in), diag.CodeMissingCase, "tango:Internal: until case %q does not exist", in.Until))
 		}
 		for _, e := range in.Execs {
 			if e.Node != "" && e.NodeAlias == "" && !cases[e.Node] {

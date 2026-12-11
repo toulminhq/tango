@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=2
+//ff:func feature=tango type=codegen control=iteration dimension=2
 //ff:what registerCaseNodes — writes one rule registration statement per case node
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // registerCaseNodes writes one g.Rule/Counter/Except(...) registration

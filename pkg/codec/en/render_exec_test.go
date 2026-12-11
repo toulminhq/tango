@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRenderExec — renderExec covers do once/with/into/certainty/unless/unconditional, undo, and run edges, and the argument/output errors
 package en
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestRenderExec checks the do (plain, once, once+certainty, with/into incl. nested

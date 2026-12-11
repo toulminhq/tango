@@ -1,9 +1,9 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what diagnostics — turn the parser's collected error into a diag.List located in the source
 package parser
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // diagnostics converts err — a *lineError or an *errorList of them, as

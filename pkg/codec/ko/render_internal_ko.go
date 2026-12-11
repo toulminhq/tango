@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what renderInternalKo — render an Internal trigger head (`` `이벤트` 발생 시 `` / `` 매 <간격>마다[, `C` 까지] ``)
 package ko
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
-// renderInternalKo renders a tangl:내부 trigger head back to "<event> 발생 시" (OnEvent — the
+// renderInternalKo renders a tango:내부 trigger head back to "<event> 발생 시" (OnEvent — the
 // verbatim event expression, e.g. `sensor`.`buttonPress`)
 // or "매 <interval>마다" with an optional ", `<case>` 까지" until clause (EveryTick). The
 // canonical interval is denormalized back to its KO 초/분/시간 form; its run/check body

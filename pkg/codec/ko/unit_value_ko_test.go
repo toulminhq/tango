@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestUnitValueKo — a number token in [0, 1] is the value; out of range or trailing text is TGP number error
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestUnitValueKo(t *testing.T) {

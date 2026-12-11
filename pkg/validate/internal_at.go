@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what internalAt — the source span of an internal trigger statement
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // internalAt returns the span of an internal trigger statement: its Line, Col, EndLine and EndCol.
 func internalAt(x ast.Internal) ast.Span {

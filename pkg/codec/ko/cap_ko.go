@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what capKo — one capture recorded while matching a KO pattern
 package ko
 

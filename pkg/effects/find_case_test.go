@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what TestFindCase — tests findCase for found, not-found, and empty-cases branches
 package effects
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestFindCase(t *testing.T) {

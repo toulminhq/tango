@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Ref — reference to a name, optionally qualified by a package alias
 package ast
 

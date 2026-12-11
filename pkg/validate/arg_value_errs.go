@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=selection pattern=recursive
+//ff:func feature=tango type=validator control=selection pattern=recursive
 //ff:what argValueErrs — the violations of one argument value (empty ctx key, stray second-level key, nesting depth)
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // argValueErrs checks the value of the entry a written at entry path p, at

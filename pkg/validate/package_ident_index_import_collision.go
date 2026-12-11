@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what packageIdentIndex.importCollision — an import binding equal to an earlier document's package-level declaration
 package validate
 

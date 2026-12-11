@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
-//ff:what parseProvidesSection — parse the tangl:Provides section's endpoints
+//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:what parseProvidesSection — parse the tango:Provides section's endpoints
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // parseProvidesSection parses each "provides `name`" endpoint entry. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

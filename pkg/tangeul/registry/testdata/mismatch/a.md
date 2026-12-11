@@ -1,6 +1,6 @@
-## tangl:Subject
+## tango:Subject
 - this document is `a` of `mismatch`
 
-## tangl:Cases
+## tango:Cases
 - in case of `x`
   1. `r` is a general rule

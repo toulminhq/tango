@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRoundtripCorpusKo — every positive EN/KO example decodes to KO (mode 2), re-encodes, validates, and keeps its AST
 package ko
 
@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/en"
-	"github.com/park-jun-woo/tangl/pkg/tangeul"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
-	"github.com/park-jun-woo/tangl/pkg/validate"
+	"github.com/toulminhq/tango/pkg/codec/en"
+	"github.com/toulminhq/tango/pkg/tangeul"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/validate"
 )
 
 // TestRoundtripCorpusKo encodes each positive example with its authoring codec
@@ -22,9 +22,9 @@ import (
 // edge cases (qualified events, definition literals that need quoting).
 func TestRoundtripCorpusKo(t *testing.T) {
 	srcs := map[string]string{
-		"inline/qualified-event.md": "## tangl:Subject\n- this document is `ev` of `p`\n\n## tangl:Rules\n- `r` uses `f`\n\n## tangl:Cases\n- in case of `work`\n  1. `r` is a general rule\n\n## tangl:Internal\n- on `sensor`.`buttonPress`\n  1. do `press` when `work`\n- on `access`.complete\n  1. do `deny` unless `work`\n- on start\n  1. do `boot`\n- every 1h30m\n  1. do `tick` once when `work` if at least 75% certain\n",
-		"inline/literals-ko.md":     "## tangl:주제\n- 이 문서는 `p` 의 `q` 이다\n\n## tangl:정의\n- `별명` 은 \"하늘 을\" 을 뜻한다\n- `마을 이름` 은 \"마을을\" 을 뜻한다\n- `구분` 은 \"다음\" 을 뜻한다\n\n## tangl:규칙\n- `r` 은 `f` 쓰는 규칙이다\n- `s` 는 `f` 쓰는 규칙이다\n- `u` 는 `f` 쓰는 규칙이다\n\n## tangl:사안\n- `c` 의 경우에\n  1. `r` 은 일반 규칙이다\n  2. `s` 는 일반 규칙이다\n  3. `u` 는 일반 규칙이다\n",
-		"inline/literals-en.md":     "## tangl:Subject\n- this document is `q` of `p`\n\n## tangl:Definitions\n- `nick` means sky blue\n- `town` means 마을을\n\n## tangl:Rules\n- `r` uses `f`\n- `s` uses `f`\n\n## tangl:Cases\n- in case of `c`\n  1. `r` is a general rule\n  2. `s` is a general rule\n",
+		"inline/qualified-event.md": "## tango:Subject\n- this document is `ev` of `p`\n\n## tango:Rules\n- `r` uses `f`\n\n## tango:Cases\n- in case of `work`\n  1. `r` is a general rule\n\n## tango:Internal\n- on `sensor`.`buttonPress`\n  1. do `press` when `work`\n- on `access`.complete\n  1. do `deny` unless `work`\n- on start\n  1. do `boot`\n- every 1h30m\n  1. do `tick` once when `work` if at least 75% certain\n",
+		"inline/literals-ko.md":     "## tango:주제\n- 이 문서는 `p` 의 `q` 이다\n\n## tango:정의\n- `별명` 은 \"하늘 을\" 을 뜻한다\n- `마을 이름` 은 \"마을을\" 을 뜻한다\n- `구분` 은 \"다음\" 을 뜻한다\n\n## tango:규칙\n- `r` 은 `f` 쓰는 규칙이다\n- `s` 는 `f` 쓰는 규칙이다\n- `u` 는 `f` 쓰는 규칙이다\n\n## tango:사안\n- `c` 의 경우에\n  1. `r` 은 일반 규칙이다\n  2. `s` 는 일반 규칙이다\n  3. `u` 는 일반 규칙이다\n",
+		"inline/literals-en.md":     "## tango:Subject\n- this document is `q` of `p`\n\n## tango:Definitions\n- `nick` means sky blue\n- `town` means 마을을\n\n## tango:Rules\n- `r` uses `f`\n- `s` uses `f`\n\n## tango:Cases\n- in case of `c`\n  1. `r` is a general rule\n  2. `s` is a general rule\n",
 	}
 	var paths []string
 	for _, g := range []string{"../../../test/*.md", "testdata/*.md"} {
@@ -39,9 +39,9 @@ func TestRoundtripCorpusKo(t *testing.T) {
 		}
 		srcs[p] = string(b)
 	}
-	for _, spec := range []struct{ path, header string }{{"../../../TANGEUL.ko.md", "## tangl:주제"}, {"../../../TANGEUL.en.md", "## tangl:Subject"}} {
+	for _, spec := range []struct{ path, header string }{{"../../../TANGEUL.ko.md", "## tango:주제"}, {"../../../TANGEUL.en.md", "## tango:Subject"}} {
 		b, _ := os.ReadFile(spec.path)
-		for i, blk := range tanglDocBlocks(string(b), spec.header) {
+		for i, blk := range tangoDocBlocks(string(b), spec.header) {
 			srcs[spec.path+"#"+string(rune('a'+i))] = blk
 		}
 	}
@@ -52,7 +52,7 @@ func TestRoundtripCorpusKo(t *testing.T) {
 			continue
 		}
 		var codec doc.Codec = en.ENCodec{}
-		if strings.Contains(src, "## tangl:주제") {
+		if strings.Contains(src, "## tango:주제") {
 			codec = KoCodec{}
 		}
 		d1, err := codec.Encode([]byte(src), name)

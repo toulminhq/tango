@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseSupersedeChainItem — parse and desugar an English supersede priority chain
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // parseSupersedeChainItem parses "supersede in order: `A` > `B` > `C`" and
 // expands every earlier-to-later pair in canonical order.

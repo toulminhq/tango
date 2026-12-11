@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=util pattern=error-collection
+//ff:type feature=tango type=util pattern=error-collection
 //ff:what multiError — aggregates every Validate violation into a single error
 package validate
 

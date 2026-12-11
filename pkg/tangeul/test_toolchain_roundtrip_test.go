@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestToolchainRoundtrip — Doc→Save→Load AST drives validate/effects/gen identically to the direct AST
 package tangeul
 
@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/effects"
-	"github.com/park-jun-woo/tangl/pkg/gen"
-	"github.com/park-jun-woo/tangl/pkg/validate"
+	"github.com/toulminhq/tango/pkg/effects"
+	"github.com/toulminhq/tango/pkg/gen"
+	"github.com/toulminhq/tango/pkg/validate"
 )
 
 // TestToolchainRoundtrip confirms the retargeting contract: an AST recovered via

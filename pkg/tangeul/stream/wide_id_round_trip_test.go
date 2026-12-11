@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestWideIDRoundTrip — Edge Ids past 0xFFFF encode as 2-word LOCAL References and read back identically
 package stream
 

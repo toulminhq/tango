@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=codegen control=sequence
-//ff:what TestMemoWrapperName — aliased and same-package using functions get a tanglRule-prefixed exported name
+//ff:func feature=tango type=codegen control=sequence
+//ff:what TestMemoWrapperName — aliased and same-package using functions get a tangoRule-prefixed exported name
 
 //go:build ignore
 
@@ -8,14 +8,14 @@ package gen
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestMemoWrapperName(t *testing.T) {
-	if got := memoWrapperName(&ast.Ref{Alias: "auth", Name: "verifyPassword"}); got != "tanglRuleAuthVerifyPassword" {
+	if got := memoWrapperName(&ast.Ref{Alias: "auth", Name: "verifyPassword"}); got != "tangoRuleAuthVerifyPassword" {
 		t.Errorf("aliased = %q", got)
 	}
-	if got := memoWrapperName(&ast.Ref{Name: "isAdult"}); got != "tanglRuleIsAdult" {
+	if got := memoWrapperName(&ast.Ref{Name: "isAdult"}); got != "tangoRuleIsAdult" {
 		t.Errorf("local = %q", got)
 	}
 }

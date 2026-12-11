@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=selection
+//ff:func feature=tango type=codegen control=selection
 //ff:what roleMethod — maps a Node's Role to its toulmin.Graph registration method
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // roleMethod maps a Node's Role to the toulmin.Graph registration method
 // it codegens to: general maps to Rule, counter maps to Counter, except

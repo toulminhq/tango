@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what FileName — the name of the ignore file read from the directory a command is given
 package tgignore
 

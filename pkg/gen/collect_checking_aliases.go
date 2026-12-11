@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=2
+//ff:func feature=tango type=codegen control=iteration dimension=2
 //ff:what collectCheckingAliases — scans the Document for every See alias used in a checking clause
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // collectCheckingAliases scans every case node's "checking" clause for an
 // alias-qualified target and returns the set of aliases used. Unlike a

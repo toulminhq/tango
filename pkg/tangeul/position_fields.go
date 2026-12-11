@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what positionFields — the names of the statement source-position fields EqualIgnoringLine skips
 package tangeul
 

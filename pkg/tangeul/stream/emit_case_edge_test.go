@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestEmitCaseEdge — undeclared case target is a hard error, a declared target encodes an edge
 package stream
 

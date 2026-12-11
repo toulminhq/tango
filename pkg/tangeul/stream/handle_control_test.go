@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestHandleControl — decode errors, the pending-heading guard, every switch case, and the unexpected-control default
 package stream
 

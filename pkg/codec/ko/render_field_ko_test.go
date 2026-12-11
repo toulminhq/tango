@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRenderFieldKo — renderFieldKo emits `` `f` 를 가진다, 타입 T `` with 받침-selected 을/를
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestRenderFieldKo checks the struct field form on a 받침 name (연소득→을) and an open

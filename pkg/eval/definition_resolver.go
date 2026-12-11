@@ -1,10 +1,10 @@
-//ff:type feature=tangl type=interface
+//ff:type feature=tango type=interface
 //ff:what DefinitionResolver — optional Resolver extension instantiating a Definition's external Spec
 package eval
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // DefinitionResolver is an optional extension implemented by loaders that can

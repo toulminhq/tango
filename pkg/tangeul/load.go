@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what Load — read a .geul file into a Doc (extension check, ReadDoc, tiling gate)
 package tangeul
 
@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/stream"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/stream"
 )
 
 // Load reads the .geul file at path and returns its Doc. The extension is

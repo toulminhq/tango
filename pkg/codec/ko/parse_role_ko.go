@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what parseRoleKo — map a KO role word (일반/반박/예외) to its ast.Role
 package ko
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // parseRoleKo maps the role word that immediately precedes 규칙이다 — 일반, 반박, or
 // 예외 — to its canonical ast.Role (general/counter/except). ok is false for any

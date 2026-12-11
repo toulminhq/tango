@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestPackageReservedEntries — keywords, predeclared names, imports and helpers are all reserved at line 0
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestPackageReservedEntries(t *testing.T) {
@@ -14,7 +14,7 @@ func TestPackageReservedEntries(t *testing.T) {
 	for _, e := range got {
 		owners[e.Owner] = e.At.Line == 0
 	}
-	for _, o := range []string{`Go keyword "type"`, `predeclared identifier "error"`, `import "toulmin"`, `generated helper "tanglCaseVerdict"`} {
+	for _, o := range []string{`Go keyword "type"`, `predeclared identifier "error"`, `import "toulmin"`, `generated helper "tangoCaseVerdict"`} {
 		if !owners[o] {
 			t.Errorf("missing reserved %s", o)
 		}

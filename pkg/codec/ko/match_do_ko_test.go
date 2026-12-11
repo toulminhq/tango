@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestMatchDoKo — a do statement reads its condition, gate, once, and blocks; a miss, a bad gate, or a bad block is an error
 package ko
 
@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestMatchDoKo(t *testing.T) {

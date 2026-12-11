@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestRenderEndpoint — renderEndpoint writes an exported do func running requires and do statements in written order
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestRenderEndpoint(t *testing.T) {
@@ -31,13 +31,13 @@ func TestRenderEndpoint(t *testing.T) {
 		}
 		renderEndpoint(&w, "shop", ep)
 		want := "func Pay(ctx toulmin.Context, specs toulmin.Specs) error {\n" +
-			"\tif err := tangl.Required(ctx, \"amount\"); err != nil {\n\t\treturn err\n\t}\n" +
-			"\tcanPayVerdict, _, err := tanglCaseVerdict(canPayGraph, ctx)\n\tif err != nil {\n\t\treturn err\n\t}\n" +
+			"\tif err := tango.Required(ctx, \"amount\"); err != nil {\n\t\treturn err\n\t}\n" +
+			"\tcanPayVerdict, _, err := tangoCaseVerdict(canPayGraph, ctx)\n\tif err != nil {\n\t\treturn err\n\t}\n" +
 			"\tif canPayVerdict > 0 {\n" +
-			"\t\tif !tangl.OnceDone(ctx, \"once:shop.pay#0\") {\n" +
+			"\t\tif !tango.OnceDone(ctx, \"once:shop.pay#0\") {\n" +
 			"\t\t\tif err := bank.Charge(ctx, nil); err != nil {\n\t\t\t\treturn err\n\t\t\t}\n" +
-			"\t\t\ttangl.OnceMark(ctx, \"once:shop.pay#0\")\n\t\t}\n\t}\n" +
-			"\tif err := tangl.Required(ctx, \"card\"); err != nil {\n\t\treturn err\n\t}\n" +
+			"\t\t\ttango.OnceMark(ctx, \"once:shop.pay#0\")\n\t\t}\n\t}\n" +
+			"\tif err := tango.Required(ctx, \"card\"); err != nil {\n\t\treturn err\n\t}\n" +
 			"\tif canPayVerdict <= 0 {\n" +
 			"\t\tif err := errorpkg.Response(ctx, nil); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n" +
 			"\treturn nil\n}\n\n"

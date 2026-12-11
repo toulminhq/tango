@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what nodeShadowErrs — rejects node variables that shadow an identifier the case builder references later
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // nodeShadowErrs walks c's nodes backwards, accumulating the identifiers

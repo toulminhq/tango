@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what emitFuncRef — materialize a function reference as a Func node, returning its TID
 package stream
 
@@ -8,7 +8,7 @@ import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // emitFuncRef materializes an ast.Ref (a `using`/`do`/`undo` function spelling)

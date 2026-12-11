@@ -1,17 +1,17 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseEndpointKo — parse an endpoint head '`X` 를 한다면' into an ast.Endpoint (name + line)
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
-// parseEndpointKo parses the tangl:업무 endpoint head "`X` 를 한다면", returning an
+// parseEndpointKo parses the tango:업무 endpoint head "`X` 를 한다면", returning an
 // ast.Endpoint with its Name and Line but no body — the caller walks the item's
 // children (필수다 requires, 진행한다 runs, 판정한다 checks) so it can assign body slot
 // coordinates. 한다면 is one keyword (its 면 is not a standalone particle).

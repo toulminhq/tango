@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestSave — atomic write produces exactly WriteDoc bytes; wrong extension is rejected
 package tangeul
 
@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/stream"
+	"github.com/toulminhq/tango/pkg/tangeul/stream"
 )
 
 // TestSave checks that Save writes the .geul file atomically with exactly the

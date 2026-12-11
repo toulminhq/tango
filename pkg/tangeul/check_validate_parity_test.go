@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what checkValidateParity — assert Validate and Lint agree (after normalizeLoc) for one fixture
 package tangeul
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/validate"
+	"github.com/toulminhq/tango/pkg/validate"
 )
 
 // checkValidateParity compares validate.Validate and validate.Lint output between

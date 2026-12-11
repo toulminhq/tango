@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestAllowedNames — empty list reads "none", names are joined with ", "
 package gen
 

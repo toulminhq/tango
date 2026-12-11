@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what caseLineIndex — maps each case name to its declared name span
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // caseLineIndex maps every case name in doc to the span of its declared name (its
 // head statement when the name has none).

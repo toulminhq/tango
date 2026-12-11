@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRenderEndpointKo — renderEndpointKo emits `` `X` 를 한다면 `` with 받침-selected 을/를
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestRenderEndpointKo checks the endpoint head on an open name (이체→를) and a 받침

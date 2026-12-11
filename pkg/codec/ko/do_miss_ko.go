@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what doMissKo — the error for a do statement that matches no do form (old output form → TGP-020, gate after 아니면 → TGP-021, else TGP-014)
 package ko
 
-import "github.com/park-jun-woo/tangl/pkg/diag"
+import "github.com/toulminhq/tango/pkg/diag"
 
 // doMissKo reports a do statement that matches no do form. The retired output
 // form '해서 맥락["k"] 에 이름 을 쓴다' is a removed form (TGP-020); a 확신 gate

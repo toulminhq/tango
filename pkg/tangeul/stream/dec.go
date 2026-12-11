@@ -1,11 +1,11 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what dec — the Reader's state: AST under construction, wire widths, Edge Id registry and resolution maps
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // dec is the state threaded through the Reader. ast and blocks are the Doc under

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what appendEdge — issue an Edge Id for a LINK record, encode it and append it to the statement body
 package stream
 

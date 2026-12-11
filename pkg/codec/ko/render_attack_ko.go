@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what renderAttackKo — render a defeat edge (`` `Y` 면 `X` 무효다 `` or `` `Y` 면 `X` 를 F의 세기로 공격한다 ``)
 package ko
 
 import (
 	"strconv"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderAttackKo renders a defeat edge back to "`<attacker>` 면 `<target>` 무효다"

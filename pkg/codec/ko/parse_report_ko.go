@@ -1,13 +1,13 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what parseReportKo — parse the '(실패를|검토를) 보고하는' adnominal level modifier
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // parseReportKo parses the optional 보고 modifier: '실패를 보고하는' → LevelFail,

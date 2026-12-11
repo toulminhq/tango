@@ -1,9 +1,9 @@
-## tangl:Subject
+## tango:Subject
 - this document is `a` of `cyc_a`
 
-## tangl:See
+## tango:See
 - see `b` from `../cyc_b`
 
-## tangl:Cases
+## tango:Cases
 - in case of `x`
   1. `to y` is a general rule checking `b`.`y`

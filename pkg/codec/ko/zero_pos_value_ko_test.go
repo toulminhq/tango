@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what zeroPosValueKo — test helper: zeroPosKo's walk over one reflect.Value
 package ko
 

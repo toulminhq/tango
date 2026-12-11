@@ -1,10 +1,10 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what enc — the Writer's state: pass-1 TID table, SPAN width, next free Edge Id and the first encoding error
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // enc is the mutable state threaded through the Writer while it serializes a

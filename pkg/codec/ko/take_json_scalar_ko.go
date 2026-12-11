@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what takeJSONScalarKo — decode one leading JSON scalar (string, number, true/false, null) with encoding/json
 package ko
 
@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // takeJSONScalarKo decodes the JSON scalar at the start of s with encoding/json

@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what containerTooDeep — rule: an object or array deeper than an argument's own value (depth > 2) is a violation
 package validate
 
-import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+import "github.com/toulminhq/toulmingo/pkg/toulmin"
 
 // containerTooDeep is the general rule of nestingGraph: an object or array
 // value is allowed only as an argument's own value (depth 2).

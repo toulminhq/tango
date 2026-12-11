@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what controlWords — issue an Edge Id and encode a SECTION / CASE-BEGIN / CASE-END / PROSE record
 package stream
 

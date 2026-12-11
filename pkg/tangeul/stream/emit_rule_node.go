@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what emitRuleNode — encode an in-case rule node (role, using, checking, with, qualifier, label); rule arguments are rejected
 package stream
 
@@ -8,9 +8,9 @@ import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/codebook"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/codebook"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // emitRuleNode encodes a case rule node: its role, its crisp reporting level, an

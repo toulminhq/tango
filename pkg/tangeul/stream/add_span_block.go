@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what addSpanBlock — record a PROSE span as a SectionBlock heading (pending SECTION) or a ProseBlock
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // addSpanBlock appends the Block a PROSE record describes: the heading of the

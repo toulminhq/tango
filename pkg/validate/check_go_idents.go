@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence pattern=error-collection
+//ff:func feature=tango type=validator control=sequence pattern=error-collection
 //ff:what checkGoIdents — rejects names gen would turn into uncompilable Go (nameless, colliding, reserved, shadowing)
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkGoIdents predicts, with gen's own name-to-identifier functions, every
 // Go identifier the generated file would contain and rejects the names that

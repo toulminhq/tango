@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what renderSubject — render the Subject declaration (`this document is `d` of `p``)
 package en
 
-import "github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+import "github.com/toulminhq/tango/pkg/tangeul/doc"
 
-// renderSubject renders the tangl:Subject element back to its canonical form,
+// renderSubject renders the tango:Subject element back to its canonical form,
 // "this document is `<document>` of `<package>`". The Subject statement is
 // Line-less, so no line is involved.
 func renderSubject(s doc.Subject) string {

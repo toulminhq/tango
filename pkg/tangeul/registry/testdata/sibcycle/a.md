@@ -1,6 +1,6 @@
-## tangl:Subject
+## tango:Subject
 - this document is `a` of `sibcycle`
 
-## tangl:Cases
+## tango:Cases
 - in case of `x`
   1. `to y` is a general rule checking `y`

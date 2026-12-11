@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what defAt — the source span of a definition statement
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // defAt returns the span of a definition statement: its Line, Col, EndLine and EndCol.
 func defAt(x ast.Definition) ast.Span {

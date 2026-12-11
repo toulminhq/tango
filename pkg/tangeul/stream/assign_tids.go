@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what assignTIDs — pass 1: issue declaration-order TIDs to every primary entity
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // assignTIDs is the Writer's first pass: it walks Blocks in stream order and, via

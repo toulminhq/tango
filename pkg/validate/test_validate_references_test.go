@@ -1,22 +1,22 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestValidateReferences — ValidateReferences collects every dangling reference with its line, and nothing else
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // TestValidateReferences pins B9's validate half: only the reference checks
 // run (a cycle is not reported), all dangling references
 // come back together, each at its source line, in line order.
 func TestValidateReferences(t *testing.T) {
-	src := "## tangl:Subject\n- this document is `x` of `p`\n\n## tangl:Cases\n" +
+	src := "## tango:Subject\n- this document is `x` of `p`\n\n## tango:Cases\n" +
 		"- in case of `c1`\n  1. `a` is a general rule checking `nope`\n  2. don't `a` when `ghost`\n" +
 		"  3. `a` supersedes `phantom`\n" +
 		"- in case of `c2`\n  1. `b` is a general rule using `z`.`isB`\n\n" +
-		"## tangl:Provides\n- provides `e`\n  1. do `q`.`back` when `c1`\n  2. do `f` when `missing`\n"
+		"## tango:Provides\n- provides `e`\n  1. do `q`.`back` when `c1`\n  2. do `f` when `missing`\n"
 	doc, err := parser.ParseSource(src, "r.md")
 	if err != nil {
 		t.Fatalf("ParseSource: %v", err)
@@ -31,8 +31,8 @@ func TestValidateReferences(t *testing.T) {
 	if got == nil || got.Error() != want {
 		t.Fatalf("ValidateReferences =\n%v\nwant\n%s", got, want)
 	}
-	clean, _ := parser.ParseSource("## tangl:Subject\n- this document is `x` of `p`\n\n## tangl:Rules\n- `r` uses `f`\n\n"+
-		"## tangl:Cases\n- in case of `c1`\n  1. `a` is a general rule checking `c1`\n", "ok.md")
+	clean, _ := parser.ParseSource("## tango:Subject\n- this document is `x` of `p`\n\n## tango:Rules\n- `r` uses `f`\n\n"+
+		"## tango:Cases\n- in case of `c1`\n  1. `a` is a general rule checking `c1`\n", "ok.md")
 	if err := ValidateReferences(clean); err != nil {
 		t.Fatalf("a checking self-cycle is not a reference error: %v", err)
 	}

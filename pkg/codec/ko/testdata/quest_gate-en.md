@@ -1,10 +1,10 @@
-## tangl:Subject
+## tango:Subject
 - this document is `퀘스트 판정` of `testdata`
 
-## tangl:See
+## tango:See
 - see `게이트` from `reins/gate`
 
-## tangl:Cases
+## tango:Cases
 - in case of `주문 접수`
   1. `유효 주문` is a general rule using `게이트`.`isValidOrder`
   2. `컵 없음` is a counter rule using `게이트`.`noCup`, level fail

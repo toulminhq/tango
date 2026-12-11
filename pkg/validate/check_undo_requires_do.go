@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what checkUndoRequiresDo — verifies an undo edge's node has a preceding do in the same case
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkUndoRequiresDo verifies that every `undo <func> when <node>` edge is
 // preceded, in document order within the same case, by at least one

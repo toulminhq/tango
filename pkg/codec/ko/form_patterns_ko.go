@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what formPatternsKo — the compiled KO sentence-form patterns, one per statement form
 package ko
 

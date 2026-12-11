@@ -1,15 +1,15 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what TestClosureUnknownEndpoint — an endpoint name absent from Provides is an error
 package effects
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // TestClosureUnknownEndpoint verifies that Closure rejects an endpoint name
-// that is not declared in the document's tangl:Provides section.
+// that is not declared in the document's tango:Provides section.
 func TestClosureUnknownEndpoint(t *testing.T) {
 	doc, err := parser.Parse("../parser/testdata/transfer.md")
 	if err != nil {

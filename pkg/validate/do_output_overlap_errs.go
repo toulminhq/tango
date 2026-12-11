@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what doOutputOverlapErrs — one do must not write both ctx["k"] and a path under it, ctx["k"]["s"] (TGV-021)
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // doOutputOverlapErrs reports every output of one do statement whose ctx path

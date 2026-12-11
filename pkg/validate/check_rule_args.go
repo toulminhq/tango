@@ -1,16 +1,16 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what checkRuleArgs — rule arguments ({…} in a with clause) of case nodes and Rules entries: value checks, and only on a host-function rule
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // checkRuleArgs checks the `{…}` rule arguments of every case node (owner
-// `case "x" node "n"`) and every tangl:Rules entry (owner `rule "n"`) with the
+// `case "x" node "n"`) and every tango:Rules entry (owner `rule "n"`) with the
 // same value checks as do arguments (argEntriesErrs), and rejects them where no
 // host function receives them: on a checking node.
 // A node bound to a Rules entry is rejected by checkRuleBindings instead.

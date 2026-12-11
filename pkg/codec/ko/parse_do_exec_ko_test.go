@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestParseDoExecKo — do statement success paths (unconditional, 한다/쓴다, 한 번만/한번만, 확신, 아니면, arguments, output, particle spacing) and malformed bodies
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestParseDoExecKo drives parseDoExecKo (verb already stripped) over the do

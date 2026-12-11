@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what endpointExecKo — parse an 업무-body do statement onto the endpoint (진행한다·판정한다·되돌린다 rejected)
 package ko
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // endpointExecKo parses it as a do statement (bodyDoKo — 진행한다·판정한다 and

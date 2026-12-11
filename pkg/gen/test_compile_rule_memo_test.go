@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestCompileRuleMemo — the engine memo shares a rule result between cases until a ctx write; a case is judged once per execution; nested CtxRefs resolve at read time
 package gen
 
@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/internal/demomod"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/internal/demomod"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestCompileRuleMemo generates, from a hand-built document, three cases whose
@@ -74,7 +74,7 @@ func TestCompileRuleMemo(t *testing.T) {
 	}
 	files := map[string]string{
 		"memo.go": out,
-		"stub.go": "package memo\n\nimport \"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"\n\n" +
+		"stub.go": "package memo\n\nimport \"github.com/toulminhq/toulmingo/pkg/toulmin\"\n\n" +
 			"var calls, flagCalls int\n\n" +
 			"func expensive(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {\n\tcalls++\n" +
 			"\tpw, err := toulmin.Arg[string](ctx, specs, \"pw\")\n\tif err != nil {\n\t\tpanic(err)\n\t}\n" +
@@ -87,7 +87,7 @@ func TestCompileRuleMemo(t *testing.T) {
 			"\tif err != nil || info[\"who\"] != req.(map[string]any)[\"pw\"] || info[\"seen\"].([]any)[0] != n {\n\t\tpanic(info)\n\t}\n" +
 			"\tctx.Set(\"marks\", n.(int)+1)\n" +
 			"\tctx.Set(\"req\", map[string]any{\"pw\": \"bad\"})\n\treturn nil\n}\n",
-		"memo_test.go": "package memo\n\nimport (\n\t\"testing\"\n\n\t\"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"\n)\n\n" +
+		"memo_test.go": "package memo\n\nimport (\n\t\"testing\"\n\n\t\"github.com/toulminhq/toulmingo/pkg/toulmin\"\n)\n\n" +
 			"func TestMemo(t *testing.T) {\n\tctx := toulmin.NewContext()\n\tctx.Set(\"marks\", 0)\n" +
 			"\tfor run := 1; run <= 2; run++ {\n\t\tctx.Set(\"req\", map[string]any{\"pw\": \"ok\"})\n" +
 			"\t\tif err := Login(ctx, nil); err != nil {\n\t\t\tt.Fatal(err)\n\t\t}\n" +

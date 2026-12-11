@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=codegen control=sequence
-//ff:what TestBuildAliasImportsChecking — checking aliases join the import set; a TANGL-package alias takes the registry's path
+//ff:func feature=tango type=codegen control=sequence
+//ff:what TestBuildAliasImportsChecking — checking aliases join the import set; a TANGO-package alias takes the registry's path
 package gen
 
 import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestBuildAliasImportsChecking(t *testing.T) {

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestRenderInternalOn — tests renderInternalOn writes a do func for an empty and a non-empty body
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestRenderInternalOn(t *testing.T) {
@@ -31,8 +31,8 @@ func TestRenderInternalOn(t *testing.T) {
 		for _, want := range []string{
 			"func onSStart1(ctx toulmin.Context, specs toulmin.Specs) error {\n",
 			"\tif err := boot(ctx, nil); err != nil {\n",
-			"\treadyVerdict, _, err := tanglCaseVerdict(readyGraph, ctx)\n",
-			`tangl.OnceDone(ctx, "once:s.onSStart1#1")`,
+			"\treadyVerdict, _, err := tangoCaseVerdict(readyGraph, ctx)\n",
+			`tango.OnceDone(ctx, "once:s.onSStart1#1")`,
 		} {
 			if !strings.Contains(out, want) {
 				t.Errorf("missing %q in:\n%s", want, out)

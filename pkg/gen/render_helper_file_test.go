@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestRenderHelperFile — the helpers and their imports in a formatted file; a package clause that is not Go is an error
 package gen
 
@@ -12,7 +12,7 @@ func TestRenderHelperFile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"package shop\n", "toulmin \"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"", "func tanglCaseVerdict("} {
+	for _, want := range []string{"package shop\n", "toulmin \"github.com/toulminhq/toulmingo/pkg/toulmin\"", "func tangoCaseVerdict("} {
 		if !strings.Contains(got, want) {
 			t.Errorf("missing %q in:\n%s", want, got)
 		}

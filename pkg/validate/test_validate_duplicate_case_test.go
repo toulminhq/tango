@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestValidateDuplicateCase — two "in case of" blocks with the same name is a violation
 package validate
 
@@ -6,14 +6,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // TestValidateDuplicateCase verifies that declaring `x` as a case name twice
 // is reported by Validate.
 func TestValidateDuplicateCase(t *testing.T) {
-	src := "## tangl:Subject\n- this document is `t` of `p`\n\n" +
-		"## tangl:Cases\n" +
+	src := "## tango:Subject\n- this document is `t` of `p`\n\n" +
+		"## tango:Cases\n" +
 		"- in case of `x`\n" +
 		"  1. `a` is a general rule\n\n" +
 		"- in case of `x`\n" +

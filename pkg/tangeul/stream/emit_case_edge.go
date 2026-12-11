@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what emitCaseEdge — encode an edge from an owner node to a case named target
 package stream
 

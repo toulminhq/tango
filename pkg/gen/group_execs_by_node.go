@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what groupExecsByNode — partitions a case's Execs by their trigger node
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // groupExecsByNode partitions a case's Execs by their trigger Node,
 // preserving each node's original relative document order — the basis for

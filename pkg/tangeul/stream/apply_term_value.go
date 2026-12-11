@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what applyTermValue — put a means-edge value into a Definition by kind (JSON list, JSON file spec, or literal)
 package stream
 
@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // applyTermValue stores value, the TEXT a term's means edge points at, into def

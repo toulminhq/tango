@@ -1,11 +1,11 @@
-## tangl:Subject
+## tango:Subject
 - this document is `계좌이체` of `testdata`
 
-## tangl:See
+## tango:See
 - see `은행` from `bank/core`
-- see `기록` from `tangl/log`
+- see `기록` from `tango/log`
 
-## tangl:Cases
+## tango:Cases
 - in case of `출금 가능`
   1. `보내는 계좌` is required
   2. `금액` is required
@@ -17,7 +17,7 @@
   1. `받는 계좌` is required
   2. `수취 계좌 유효` is a general rule using `은행`.`isValidAccount`
 
-## tangl:Provides
+## tango:Provides
 - provides `이체`
   1. `보내는 계좌` is required
   2. `받는 계좌` is required

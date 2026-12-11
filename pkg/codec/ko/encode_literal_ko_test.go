@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestEncodeLiteralKo — B7: stray words in definition literals, attached particles, 다음 을, every-until without comma, unknown interval units
 package ko
 
@@ -13,13 +13,13 @@ import (
 // with every wanted "t.md:N: …" fragment, or succeeds and its AST JSON holds
 // every wanted fragment.
 func TestEncodeLiteralKo(t *testing.T) {
-	head := "## tangl:주제\n- 이 문서는 `p` 의 `t` 이다\n\n"
-	tail := "\n## tangl:사안\n- `c` 의 경우에\n  1. `r` 은 일반 규칙이다\n"
+	head := "## tango:주제\n- 이 문서는 `p` 의 `t` 이다\n\n"
+	tail := "\n## tango:사안\n- `c` 의 경우에\n  1. `r` 은 일반 규칙이다\n"
 	def := func(stmt string) string {
-		return head + "## tangl:정의\n- " + stmt + "\n\n## tangl:규칙\n- `r` 은 `f` 쓰는 규칙이다\n" + tail
+		return head + "## tango:정의\n- " + stmt + "\n\n## tango:규칙\n- `r` 은 `f` 쓰는 규칙이다\n" + tail
 	}
 	every := func(trig string) string {
-		return head + "## tangl:규칙\n- `r` 은 `f` 쓰는 규칙이다\n" + tail + "\n## tangl:내부\n- " + trig + "\n  1. `c` 면 `f` 한다\n"
+		return head + "## tango:규칙\n- `r` 은 `f` 쓰는 규칙이다\n" + tail + "\n## tango:내부\n- " + trig + "\n  1. `c` 면 `f` 한다\n"
 	}
 	cases := []struct {
 		name    string

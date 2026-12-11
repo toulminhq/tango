@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what closeCase — emit a trailing CASE_END if a case is still open at end of stream
 package stream
 

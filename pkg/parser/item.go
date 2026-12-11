@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=parser
-//ff:what item — one parsed markdown list item within a tangl: section
+//ff:type feature=tango type=parser
+//ff:what item — one parsed markdown list item within a tango: section
 package parser
 
-// item is one markdown list entry (`- ` or `N. `) within a tangl: section,
+// item is one markdown list entry (`- ` or `N. `) within a tango: section,
 // with its nested children (by indentation) already attached.
 type item struct {
 	Text     string

@@ -1,19 +1,19 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
-//ff:what fixedImportNames — the non-See import names gen may bind for doc (toulmin, tangl, time)
+//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:what fixedImportNames — the non-See import names gen may bind for doc (toulmin, tango, time)
 package validate
 
 import (
 	"sort"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // fixedImportNames returns, sorted, a superset of the standard and toolchain
-// import names gen binds for doc: toulmin and tangl always, time when an
+// import names gen binds for doc: toulmin and tango always, time when an
 // `every` trigger exists. Over-approximating only forbids a few more names; it
 // never lets a real collision through.
 func fixedImportNames(doc *ast.Document) []string {
-	set := map[string]bool{"toulmin": true, "tangl": true}
+	set := map[string]bool{"toulmin": true, "tango": true}
 	for _, in := range doc.Internals {
 		if in.Kind == ast.EveryTick {
 			set["time"] = true

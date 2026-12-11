@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=engine control=iteration dimension=2
+//ff:func feature=tango type=engine control=iteration dimension=2
 //ff:what resolveRuleSpecs — instantiate rule-owned definition Specs through an optional loader contract
 package eval
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func resolveRuleSpecs(doc *ast.Document, res Resolver, lists map[string]toulmin.StringListSpec) (map[string]toulmin.Specs, error) {

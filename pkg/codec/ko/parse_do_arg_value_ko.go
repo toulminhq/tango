@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseDoArgValueKo — parse an argument value: 맥락["키"]["키"], {이름: 값, …}, [값, …], or a JSON scalar (encoding/json)
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // parseDoArgValueKo parses the value of one do or rule argument: a ctx

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestBuildAttack — an ATTACKS LINK rebuilds attacker/target names, F_FORCE becomes an explicit Force, no F_FORCE stays nil
 package stream
 
@@ -7,7 +7,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestBuildAttack covers the outside-a-case error, the omitted-force and

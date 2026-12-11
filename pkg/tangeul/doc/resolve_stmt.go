@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what ResolveStmt — resolve a StmtRef to its AST element per the README §2 path table
 package doc
 

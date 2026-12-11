@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what collectCheckingTargets — returns the set of every case name, each an externally-addressable checking target
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // collectCheckingTargets returns the set of every case name in the document.
 // Every case is an externally-addressable checking target (TANGEUL.en.md §Cases

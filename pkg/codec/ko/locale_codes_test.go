@@ -1,16 +1,16 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
-//ff:what localeCodes — test-only: the diagnostic codes `tangl check` reports for one source (parse TGP, else validate TGV/TGL), sorted
+//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:what localeCodes — test-only: the diagnostic codes `tango check` reports for one source (parse TGP, else validate TGV/TGL), sorted
 package ko
 
 import (
 	"sort"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
-	"github.com/park-jun-woo/tangl/pkg/validate"
+	"github.com/toulminhq/tango/pkg/diag"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/validate"
 )
 
-// localeCodes encodes src with c the way `tangl check` reads one file: a
+// localeCodes encodes src with c the way `tango check` reads one file: a
 // parse failure gives its TGP codes, otherwise the document's validate
 // diagnostics (TGV errors and TGL warnings). The codes come back sorted and
 // deduplicated, so two locales of one document compare as sets.

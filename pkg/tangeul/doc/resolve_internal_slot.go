@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what resolveInternalSlot — resolve an internal body slot (1 Run·2 Check·3 Exec; 0 unused)
 package doc
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // resolveInternalSlot returns the slotIdx-th element of the internal body slice

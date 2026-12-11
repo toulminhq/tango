@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what doCallExpr — the Go call expression of a do/undo statement: fn(<ctx>, <specs>)
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // doCallExpr renders a do or undo statement's host call in the do signature
 // func(toulmin.Context, toulmin.Specs) error: the function selector applied to

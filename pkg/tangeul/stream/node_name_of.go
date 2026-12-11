@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what nodeNameOf — the recorded name of a node Edge Id, or an error when the stream never declared it
 package stream
 

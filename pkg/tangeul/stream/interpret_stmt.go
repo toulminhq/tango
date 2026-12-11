@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what interpretStmt — decode one statement group into an AST element and its Block
 package stream
 
 import (
 	"errors"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // interpretStmt decodes one collected statement (its prefix payloads and

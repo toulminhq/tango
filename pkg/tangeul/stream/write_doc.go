@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what WriteDoc — serialize a Doc as one GEUL DOC: HEAD Meta, BODY records, END
 package stream
 
@@ -8,7 +8,7 @@ import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // WriteDoc serializes d as exactly one GEUL t002 document (GEUL t002 TOULMIN

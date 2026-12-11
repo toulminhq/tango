@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what usageParamName — reads the name of one indented `name: type` Usage line
 package gen
 

@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=codegen control=sequence
-//ff:what TestBuildImportsTanglAlias — docImports appends the alias imports, a TANGL-package alias by gc.Imports
+//ff:func feature=tango type=codegen control=sequence
+//ff:what TestBuildImportsTangoAlias — docImports appends the alias imports, a TANGO-package alias by gc.Imports
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
-func TestBuildImportsTanglAlias(t *testing.T) {
+func TestBuildImportsTangoAlias(t *testing.T) {
 	doc := &ast.Document{
 		Sees:  []ast.See{{Alias: "gate", Package: "gate"}},
 		Cases: []ast.Case{{Name: "c", Nodes: []ast.Node{{Name: "n", Checking: &ast.Ref{Alias: "gate", Name: "x"}}}}},

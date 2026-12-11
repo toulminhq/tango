@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what locatedErr — a coded error diagnostic at a part of a statement, or at the statement when the part has no position
 package gen
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // locatedErr returns an error-severity diagnostic with code located at sub,

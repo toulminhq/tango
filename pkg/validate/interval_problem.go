@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what intervalProblem — why an every interval is invalid (intervalGraph), or "" when it is valid
 package validate
 

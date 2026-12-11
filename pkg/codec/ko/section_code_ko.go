@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what sectionCodeKo — map a canonical English section name to its codebook SectionCode
 package ko
 
@@ -7,7 +7,7 @@ import (
 )
 
 // sectionCodeKo maps the canonical English section name (as returned by
-// koSectionNames from a Korean `## tangl:<이름>` heading) to its codebook
+// koSectionNames from a Korean `## tango:<이름>` heading) to its codebook
 // SectionCode. Because the codes are 1..7 in required document order, Encode also
 // uses them to enforce section ordering. ok is false for any other name.
 func sectionCodeKo(canon string) (toulmin.SectionCode, bool) {

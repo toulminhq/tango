@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what percentMiss — the error for a certainty clause without an unsigned integer percent
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/diag"
+import "github.com/toulminhq/tango/pkg/diag"
 
 // percentMiss reports a certainty clause whose operator is not followed by
 // digits: a signed number (-5%) is a percent out of 0..100 (TGP-016, as KO);

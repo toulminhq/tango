@@ -1,22 +1,22 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what checkingTarget — the checking-graph key of the case a node checks, across documents and packages
 package registry
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkingTarget returns the checking-graph key (caseKey) of the case node n
 // of document d of package p checks (if-else, one level): an unqualified case
 // is looked up across every document of p (the same package), an
-// alias-qualified one in the TANGL package the alias names. It returns ""
-// when n checks nothing, the alias names no TANGL package, or the case is not
+// alias-qualified one in the TANGO package the alias names. It returns ""
+// when n checks nothing, the alias names no TANGO package, or the case is not
 // declared — those are reported by the document rules, not as graph edges.
-func checkingTarget(p *tanglPackage, d *packageDoc, n ast.Node) string {
+func checkingTarget(p *tangoPackage, d *packageDoc, n ast.Node) string {
 	if n.Checking == nil {
 		return ""
 	}
 	target := p
 	if n.Checking.Alias != "" {
-		target = d.Tangl[n.Checking.Alias]
+		target = d.Tango[n.Checking.Alias]
 	}
 	if target == nil {
 		return ""

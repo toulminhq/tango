@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=selection
+//ff:func feature=tango type=validator control=selection
 //ff:what certaintyGateReach — classify a do edge's certainty gate as never passing or always passing once the handler fires
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // certaintyGateReach reports whether gate g can never pass (never) or always
 // passes (always) for a handler that fires. A do handler fires only when its

@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=iteration dimension=3
+//ff:func feature=tango type=validator control=iteration dimension=3
 //ff:what checkWithRefs — verifies with-clause terms name an existing Definitions entry
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // checkWithRefs verifies the with terms of every rule and (legacy) case

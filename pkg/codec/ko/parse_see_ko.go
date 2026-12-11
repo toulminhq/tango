@@ -1,17 +1,17 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseSeeKo — parse '`p` 는 `path` 에서 참조한다' into an ast.See
 package ko
 
 import (
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
-// parseSeeKo parses the tangl:참조 statement "`alias` 는 `package` 에서 참조한다".
+// parseSeeKo parses the tango:참조 statement "`alias` 는 `package` 에서 참조한다".
 // The sentence-final 참조한다 is consumed first, then the two backtick names are
 // read left to right with intervening particles (는/에서) skipped.
 func parseSeeKo(it scan.Item, path string) (ast.See, error) {

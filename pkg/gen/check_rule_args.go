@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what checkRuleArgs — gen-time check of a rule's `{…}` arguments: every number has a Go value
 package gen
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // checkRuleArgs returns an error for the first `{…}` rule argument gen cannot

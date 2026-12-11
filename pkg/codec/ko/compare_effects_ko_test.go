@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what compareEffectsKo — assert effects.Closure agrees over every endpoint of a fixture's KO and EN Docs
 package ko
 
@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/effects"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/effects"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // compareEffectsKo walks every declared endpoint and asserts effects.Closure over

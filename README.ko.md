@@ -1,46 +1,46 @@
-# tangl
+# tango
 
 [English](README.md)
 
-TANGEUL은 [toulmin](https://github.com/park-jun-woo/toulmin) 규칙 엔진 위에 컴파일되는 마크다운 정책 언어다. 이 모듈은 toulmin을 의존성으로 가져온다(`github.com/park-jun-woo/toulmin/go/pkg/toulmin`, v0.10.0). `tangl:사안` 블록은 `toulmin.Graph`로 그대로 컴파일되며 판정만 한다. 실행은 `tangl:업무`·`tangl:내부` 본문의 do 문장이 사안을 조건으로(`면`/`가 아니면`) 또는 조건 없이 순서대로 하고, 감사용 정적 effect summary를 제공한다(`undo` 보상은 결정 대기). 이 저장소는 TANGEUL 도구 체인(파서, 검증기, 평가기, Go 코드 생성기, 한·영 코덱, `.geul` 이진 스트림, `tangl` CLI)을 담는다.
+TANGEUL은 [toulmin](https://github.com/toulminhq/toulmin) 규칙 엔진 위에 컴파일되는 마크다운 정책 언어다. 이 모듈은 toulmin을 의존성으로 가져온다(`github.com/toulminhq/toulmingo/pkg/toulmin`, v0.10.0). `tango:사안` 블록은 `toulmin.Graph`로 그대로 컴파일되며 판정만 한다. 실행은 `tango:업무`·`tango:내부` 본문의 do 문장이 사안을 조건으로(`면`/`가 아니면`) 또는 조건 없이 순서대로 하고, 감사용 정적 effect summary를 제공한다(`undo` 보상은 결정 대기). 이 저장소는 TANGEUL 도구 체인(파서, 검증기, 평가기, Go 코드 생성기, 한·영 코덱, `.geul` 이진 스트림, `tango` CLI)을 담는다.
 
-판정은 세 층이다. 원자 판정은 규칙 함수(Go 호스트 함수, 또는 tanglstd `expression` 패키지의 비교 함수 `IsAtLeast`·`IsIn`·`IsNotEmpty` 등을 `tangl:규칙`의 호스트 규칙으로 선언)가 하고, 조합(근거·반박·예외·무효다·배제한다·다른 사안 `판정`)은 사안이 하고, 결론은 toulmin 평가가 낸다. 조건식 규칙 문법(`` <조건> `n` 이다 ``)은 없어졌다(TGP-020).
+판정은 세 층이다. 원자 판정은 규칙 함수(Go 호스트 함수, 또는 tangostd `expression` 패키지의 비교 함수 `IsAtLeast`·`IsIn`·`IsNotEmpty` 등을 `tango:규칙`의 호스트 규칙으로 선언)가 하고, 조합(근거·반박·예외·무효다·배제한다·다른 사안 `판정`)은 사안이 하고, 결론은 toulmin 평가가 낸다. 조건식 규칙 문법(`` <조건> `n` 이다 ``)은 없어졌다(TGP-020).
 
 ## 설치
 
 ```bash
-go install github.com/park-jun-woo/tangl/cmd/tangl@latest
+go install github.com/toulminhq/tango/cmd/tango@latest
 ```
 
 ## 사용법
 
 ```bash
-tangl encode policy.md -o policy.geul   # .md 표면을 .geul 스트림으로 흡수 (로케일 자동 판별)
-tangl check policy.md                   # 문서 하나 검사(.md·.geul): 검증 + lint + Funcs
-tangl check services/                   # 아래 모든 TANGL 패키지를 재귀로 패키지 검사
-tangl effects policy.geul pay           # 엔드포인트 "pay"의 정적 effect summary
-tangl gen services/ --target go -o out/ # 검사 후 아래 모든 패키지를 생성: out/<패키지 디렉터리>/*.go
-tangl gen policy.md -t go -o out/       # 검사 후 문서가 있는 디렉터리의 패키지를 out/에 생성
-tangl gen policy.geul -t go             # 검사 후 .geul 문서 하나를 stdout으로 생성(-o DIR이면 DIR/policy.go)
-tangl decode policy.geul                # 스트림을 다시 텍스트로 렌더링 (모드 1, 바이트 항등)
-tangl decode policy.geul --locale ko    # 같은 스트림을 한국어 감사 표면으로 렌더링 (모드 2)
+tango encode policy.md -o policy.geul   # .md 표면을 .geul 스트림으로 흡수 (로케일 자동 판별)
+tango check policy.md                   # 문서 하나 검사(.md·.geul): 검증 + lint + Funcs
+tango check services/                   # 아래 모든 TANGO 패키지를 재귀로 패키지 검사
+tango effects policy.geul pay           # 엔드포인트 "pay"의 정적 effect summary
+tango gen services/ --target go -o out/ # 검사 후 아래 모든 패키지를 생성: out/<패키지 디렉터리>/*.go
+tango gen policy.md -t go -o out/       # 검사 후 문서가 있는 디렉터리의 패키지를 out/에 생성
+tango gen policy.geul -t go             # 검사 후 .geul 문서 하나를 stdout으로 생성(-o DIR이면 DIR/policy.go)
+tango decode policy.geul                # 스트림을 다시 텍스트로 렌더링 (모드 1, 바이트 항등)
+tango decode policy.geul --locale ko    # 같은 스트림을 한국어 감사 표면으로 렌더링 (모드 2)
 ```
 
-`tangl check <경로>`는 파일이면 그 파일 하나만(문서 하나짜리 패키지 — 단일 문서 규칙) 검사한다. `.md`는 `## tangl:` 섹션 머리의 언어(한국어·영어)로 파싱하고 `.geul`은 타일링을 확인하고 읽는다. 디렉터리면 그 아래를 재귀로 돌며 TANGL 문서가 든 디렉터리마다 한 패키지로 패키지 검사(`registry.CheckPackage`: 문서별 규칙 + 패키지 규칙)를 한다. TANGL 문서가 없는 디렉터리와 TANGL이 아닌 파일은 건너뛴다. 오류가 없는 문서(패키지)는 이어서 `gen.CheckFuncs`로 Funcs를 검사한다. 진단은 오류·경고 모두 stderr에 한 줄씩 `path:line:col: CODE severity: message`(예: `orders/b.md:7:3: TGV-030 error: …`) 꼴로, 경로·줄·열 순으로 낸다. 줄·열은 1부터 세고 모르면 0이다. Funcs 검사 오류도 진단(TGV-033~037, 참조 Go 패키지를 읽지 못하면 TGV-040)이라 다른 진단과 함께 정렬해 낸다. 오류가 없으면 stdout에 `ok`를 쓰고 종료 0(경고만 있어도 0), 오류가 있으면 종료 1이다.
+`tango check <경로>`는 파일이면 그 파일 하나만(문서 하나짜리 패키지 — 단일 문서 규칙) 검사한다. `.md`는 `## tango:` 섹션 머리의 언어(한국어·영어)로 파싱하고 `.geul`은 타일링을 확인하고 읽는다. 디렉터리면 그 아래를 재귀로 돌며 TANGO 문서가 든 디렉터리마다 한 패키지로 패키지 검사(`registry.CheckPackage`: 문서별 규칙 + 패키지 규칙)를 한다. TANGO 문서가 없는 디렉터리와 TANGO이 아닌 파일은 건너뛴다. 오류가 없는 문서(패키지)는 이어서 `gen.CheckFuncs`로 Funcs를 검사한다. 진단은 오류·경고 모두 stderr에 한 줄씩 `path:line:col: CODE severity: message`(예: `orders/b.md:7:3: TGV-030 error: …`) 꼴로, 경로·줄·열 순으로 낸다. 줄·열은 1부터 세고 모르면 0이다. Funcs 검사 오류도 진단(TGV-033~037, 참조 Go 패키지를 읽지 못하면 TGV-040)이라 다른 진단과 함께 정렬해 낸다. 오류가 없으면 stdout에 `ok`를 쓰고 종료 0(경고만 있어도 0), 오류가 있으면 종료 1이다.
 
-`tangl check <dir>`·`tangl gen <dir>`이 받은 디렉터리의 `.tgignore`는 그 탐색에서 디렉터리를 뺀다. 문법과 동작은 gitignore와 같다(filefunc `.ffignore`와 같음): `#` 주석, `!`로 되살리고 마지막에 맞은 패턴이 이김, 끝 `/`는 디렉터리에만, 앞·중간 `/`는 그 디렉터리에 고정, `*`·`?`·`[...]`는 `/`를 넘지 않음, `**`는 여러 단계, 제외된 디렉터리 안은 되살릴 수 없음. 그 파일 하나만 읽고 위쪽 폴더는 찾지 않으며, 없으면 아무것도 빼지 않는다(기본 제외 없음). 빠진 디렉터리는 패키지가 아니므로 검사도 생성도 하지 않는다. 검사하는 문서의 참조가 빠진 TANGL 패키지를 가리키면 오류(TGV-039)다 — 생성 코드가 생성하지 않은 패키지를 import하게 되기 때문이다. 파일을 직접 지정하면(`tangl check a.md`, `tangl gen a.md`) `.tgignore`와 상관없이 처리한다. `.tgignore`는 디렉터리(패키지) 단위로 정한다 — 문서 파일 하나를 가리키는 패턴은 그 문서를 패키지에서 빼지 않는다.
+`tango check <dir>`·`tango gen <dir>`이 받은 디렉터리의 `.tgignore`는 그 탐색에서 디렉터리를 뺀다. 문법과 동작은 gitignore와 같다(filefunc `.ffignore`와 같음): `#` 주석, `!`로 되살리고 마지막에 맞은 패턴이 이김, 끝 `/`는 디렉터리에만, 앞·중간 `/`는 그 디렉터리에 고정, `*`·`?`·`[...]`는 `/`를 넘지 않음, `**`는 여러 단계, 제외된 디렉터리 안은 되살릴 수 없음. 그 파일 하나만 읽고 위쪽 폴더는 찾지 않으며, 없으면 아무것도 빼지 않는다(기본 제외 없음). 빠진 디렉터리는 패키지가 아니므로 검사도 생성도 하지 않는다. 검사하는 문서의 참조가 빠진 TANGO 패키지를 가리키면 오류(TGV-039)다 — 생성 코드가 생성하지 않은 패키지를 import하게 되기 때문이다. 파일을 직접 지정하면(`tango check a.md`, `tango gen a.md`) `.tgignore`와 상관없이 처리한다. `.tgignore`는 디렉터리(패키지) 단위로 정한다 — 문서 파일 하나를 가리키는 패턴은 그 문서를 패키지에서 빼지 않는다.
 
-`tangl gen <경로> --target go -o <폴더>`는 먼저 `<경로>`를 `tangl check <경로>`와 똑같이 검사한다(디렉터리는 그 아래 모든 패키지, `.md`는 그 디렉터리의 패키지, `.geul`은 그 문서 하나, Funcs 검사 포함). 오류 진단이 하나라도 있으면 `tangl check`가 내는 것과 같은 줄을 stderr에 내고 종료 1, 아무것도 생성하지 않는다. 경고는 stderr에 내고 생성을 이어 간다. `--target`(`-t`)은 필수이고 대상은 `go`뿐이다 — 없거나 모르는 값이면 사용법 오류(종료 2)다. 디렉터리나 `.md`는 패키지마다(`tango.Translate`) `-o` 아래, 입력에서의 상대 위치에 생성한다(`services/shop` → `out/shop`): 문서마다 문서 파일 이름의 `.go` 하나와 `tangl_helpers.go`. 이 파일만 쓴다 — 같은 이름의 파일은 덮어쓰고 `-o` 아래 다른 파일은 건드리지 않으며 아무것도 지우지 않는다. `.geul`은 문서 하나(도우미 함수 포함)를 `-o`가 없으면 stdout으로, 있으면 `<폴더>/<이름>.go`로 쓴다(`.go`로 끝나는 `-o`는 오류). 생성 코드는 다른 TANGL 패키지를 그 패키지 **문서** 디렉터리의 Go import 경로로 가져오고 자기 패키지의 호스트 함수를 한정 없이 부르므로, `-o`가 입력 디렉터리 자신일 때(`tangl gen services -t go -o services`) 그대로 빌드된다.
+`tango gen <경로> --target go -o <폴더>`는 먼저 `<경로>`를 `tango check <경로>`와 똑같이 검사한다(디렉터리는 그 아래 모든 패키지, `.md`는 그 디렉터리의 패키지, `.geul`은 그 문서 하나, Funcs 검사 포함). 오류 진단이 하나라도 있으면 `tango check`가 내는 것과 같은 줄을 stderr에 내고 종료 1, 아무것도 생성하지 않는다. 경고는 stderr에 내고 생성을 이어 간다. `--target`(`-t`)은 필수이고 대상은 `go`뿐이다 — 없거나 모르는 값이면 사용법 오류(종료 2)다. 디렉터리나 `.md`는 패키지마다(`translatego.Translate`) `-o` 아래, 입력에서의 상대 위치에 생성한다(`services/shop` → `out/shop`): 문서마다 문서 파일 이름의 `.go` 하나와 `tango_helpers.go`. 이 파일만 쓴다 — 같은 이름의 파일은 덮어쓰고 `-o` 아래 다른 파일은 건드리지 않으며 아무것도 지우지 않는다. `.geul`은 문서 하나(도우미 함수 포함)를 `-o`가 없으면 stdout으로, 있으면 `<폴더>/<이름>.go`로 쓴다(`.go`로 끝나는 `-o`는 오류). 생성 코드는 다른 TANGO 패키지를 그 패키지 **문서** 디렉터리의 Go import 경로로 가져오고 자기 패키지의 호스트 함수를 한정 없이 부르므로, `-o`가 입력 디렉터리 자신일 때(`tango gen services -t go -o services`) 그대로 빌드된다.
 
 오류는 stderr에 한 번만 출력한다(사용법 안내는 사용법 오류일 때만). 종료 코드: 0 성공(경고만 있음), 1 검증·파싱 오류나 I/O 오류, 2 사용법 오류, 3 내부 오류. [MANUAL.md](MANUAL.md#commands) 참조.
 
 ```
-$ tangl encode pkg/parser/testdata/transfer.md -o transfer.geul
+$ tango encode pkg/parser/testdata/transfer.md -o transfer.geul
 
-$ tangl check transfer.geul
+$ tango check transfer.geul
 ok
 
-$ tangl effects transfer.geul transfer
+$ tango effects transfer.geul transfer
 do   bank.withdraw        once (can withdraw / balance sufficient)
 undo bank.refund               (can withdraw / balance sufficient)
 do   bank.deposit         once (can deposit / recipient valid)
@@ -53,22 +53,22 @@ do   log.TransferComplete      (can deposit / recipient valid)
 
 | 패키지 | 설명 | 주요 API |
 |---|---|---|
-| `pkg/tangl` | 생성 코드가 쓰는 런타임: saga 보상, once 가드 | `Required`, `InitCompensation`, `PushCompensation`, `Compensate`, `OnceDone`, `Review` |
+| `pkg/tango` | 생성 코드가 쓰는 런타임: saga 보상, once 가드 | `Required`, `InitCompensation`, `PushCompensation`, `Compensate`, `OnceDone`, `Review` |
 | `pkg/ast`, `pkg/parser` | 로케일 독립 AST, 마크다운 → AST | `parser.Parse` |
 | `pkg/validate`, `pkg/effects` | 구조 검증과 lint, 정적 effect summary 분석기 | `validate.Diagnose`, `validate.Validate`, `effects.Closure` |
 | `pkg/diag` | 파서·검증기가 함께 쓰는 진단(코드·심각도·위치·메시지). 코드표는 [DIAGNOSTICS.ko.md](DIAGNOSTICS.ko.md) | `diag.Diagnostic`, `diag.List`, `diag.FromError` |
 | `pkg/eval`, `pkg/gen`, `pkg/materialize`, `pkg/types` | 참조 평가기, Go 코드 생성, 파일 목록 스냅샷, 필드 타입 | `eval.CompileDocument`, `gen.GenerateWithOptions` |
 | `pkg/codec/en`, `pkg/codec/ko`, `pkg/codec/scan` | 로케일 무관 span 스캐너 위의 한·영 표면 코덱 | `codec/en.ENCodec`, `codec/ko.KoCodec` |
 | `pkg/tangeul` | TANGEUL 이진 단일 진실(`.geul` = GEUL t002 DOC 하나, TOULMIN 코덱): 로드/저장, AST+prose 타일링 | `tangeul.Load`, `tangeul.Save` |
-| `pkg/tangeul/registry` | TANGL 패키지: 참조 경로의 종류 판정, 패키지 적재, 패키지 검사 | `registry.DiagnosePackage`, `registry.CheckPackage`, `registry.TanglImports`, `registry.ReadDocument`, `registry.PackageDirs` |
-| `pkg/tango` | `.geul`을 거치지 않는 직접 번역 경로(`.md` → `.go`)의 단일 진입점 | `tango.Translate` |
-| `cmd/tangl`, `internal/tanglcli` | CLI 진입점과 구현 | |
+| `pkg/tangeul/registry` | TANGO 패키지: 참조 경로의 종류 판정, 패키지 적재, 패키지 검사 | `registry.DiagnosePackage`, `registry.CheckPackage`, `registry.TangoImports`, `registry.ReadDocument`, `registry.PackageDirs` |
+| `pkg/translatego` | `.geul`을 거치지 않는 직접 번역 경로(`.md` → `.go`)의 단일 진입점 | `translatego.Translate` |
+| `cmd/tango`, `internal/tangocli` | CLI 진입점과 구현 | |
 
-## tango — 직접 번역 경로
+## translatego — 직접 번역 경로
 
-`pkg/tango`는 `.md` 문서를 `.geul`을 거치지 않고 Go로 바로 옮기는 직접 경로의 단일 진입점이다. 장기적으로 정규 경로는 `.md → .geul → .go`이고, tango는 그 사이에 `.md → .go`를 직접 잇는다.
+`pkg/translatego`는 `.md` 문서를 `.geul`을 거치지 않고 Go로 바로 옮기는 직접 경로의 단일 진입점이다. 장기적으로 정규 경로는 `.md → .geul → .go`이고, translatego는 그 사이에 `.md → .go`를 직접 잇는다.
 
-`tango.Translate(dirs, opts)`는 디렉터리마다(디렉터리 하나가 TANGL 패키지 하나) 한국어·영어 문서(언어는 `## tangl:` 섹션 머리로 정한다)를 `registry.CheckPackage`로 검사한다(파싱 TGP, 문서별 규칙, 패키지 규칙·참조 TGV·TGL). 오류 진단이 하나라도 있으면 생성하지 않고 오류 진단을 돌려준다. 오류가 없으면 `gen.CheckFuncs`로 Funcs를 검사하고, 패키지마다 `gen.GeneratePackage`로 생성한다. TANGL 패키지 참조의 import 경로는 `registry.TanglImports`만 정한다. 결과 파일은 문서마다 문서 옆의 `<문서 파일 이름>.go`, 패키지마다 `tangl_helpers.go`이며, 쓰는 일은 호출자가 한다.
+`translatego.Translate(dirs, opts)`는 디렉터리마다(디렉터리 하나가 TANGO 패키지 하나) 한국어·영어 문서(언어는 `## tango:` 섹션 머리로 정한다)를 `registry.CheckPackage`로 검사한다(파싱 TGP, 문서별 규칙, 패키지 규칙·참조 TGV·TGL). 오류 진단이 하나라도 있으면 생성하지 않고 오류 진단을 돌려준다. 오류가 없으면 `gen.CheckFuncs`로 Funcs를 검사하고, 패키지마다 `gen.GeneratePackage`로 생성한다. TANGO 패키지 참조의 import 경로는 `registry.TangoImports`만 정한다. 결과 파일은 문서마다 문서 옆의 `<문서 파일 이름>.go`, 패키지마다 `tango_helpers.go`이며, 쓰는 일은 호출자가 한다.
 
 ## 문서
 

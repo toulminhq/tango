@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what nameProblem — explain why a backtick-quoted name is ill-formed ("" when well-formed)
 package parser
 

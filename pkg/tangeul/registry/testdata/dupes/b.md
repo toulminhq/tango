@@ -1,12 +1,12 @@
-## tangl:Subject
+## tango:Subject
 - this document is `a` of `dupes`
 
-## tangl:Definitions
+## tango:Definitions
 - `limit` means 4
 
-## tangl:Rules
+## tango:Rules
 - `big` uses `isBig`
 
-## tangl:Cases
+## tango:Cases
 - in case of `x`
   1. `big` is a general rule

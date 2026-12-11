@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what addDocEdges — records the cross-document checking edges contributed by one document
 package registry
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // addDocEdges records into edges/lines the checking edges of every case in d,
 // keyed by "<docPath>#<case>". Node-level resolution is delegated to

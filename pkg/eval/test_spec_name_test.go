@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what SpecName — returns the test spec's name
 package eval
 

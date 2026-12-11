@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what judgmentOnly — test-only: a copy of a document with every provides do statement removed
 package tangeul
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // judgmentOnly returns a shallow copy of a whose provides endpoints carry no do
 // statements (Execs nil); a itself is not modified. A provides do statement has

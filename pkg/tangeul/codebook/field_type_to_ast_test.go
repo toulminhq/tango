@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestFieldTypeToAST — every code maps to its surface value; an unknown code fails
 package codebook
 

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=engine control=iteration dimension=1
+//ff:func feature=tango type=engine control=iteration dimension=1
 //ff:what CompileDocument — materialize definitions, then compile every doc rule with derived rule Specs
 package eval
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/materialize"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/materialize"
 )
 
 // CompileDocument compiles a document after eagerly materializing its definitions.

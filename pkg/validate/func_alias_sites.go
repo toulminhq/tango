@@ -1,15 +1,15 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what funcAliasSites — every function a document calls through a package alias, in document order
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // funcAliasSites lists every alias-qualified function doc calls, in document
-// order: a definition's `as` Spec factory, a tangl:Rules entry's `uses`
+// order: a definition's `as` Spec factory, a tango:Rules entry's `uses`
 // function (ruleCallAliases), a case node's `uses` function, a case exec's function, and
 // the do/undo function of every provides and internal body statement.
 func funcAliasSites(doc *ast.Document) []aliasSite {

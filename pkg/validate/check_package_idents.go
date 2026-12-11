@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what checkPackageIdents — rejects names whose generated package-level Go identifiers collide or hit reserved ones
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkPackageIdents predicts every package-level identifier gen emits
 // (cases, Definitions, expression rules, endpoints, Internal runners —

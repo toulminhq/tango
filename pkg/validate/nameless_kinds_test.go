@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestNamelessKind — identifier-bearing kinds vs reference kinds
 package validate
 

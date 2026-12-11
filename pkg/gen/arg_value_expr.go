@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=selection pattern=recursive
+//ff:func feature=tango type=codegen control=selection pattern=recursive
 //ff:what argValueExpr — the Go value expression of an argument value (literal, bool, nil, toulmin.CtxRef, map[string]any, []any)
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // argValueExpr renders an argument value as a Go expression: a string literal

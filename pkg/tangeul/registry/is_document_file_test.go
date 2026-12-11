@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
-//ff:what TestIsDocumentFile — a .geul and a .md with a tangl header are documents; a directory, other files and a plain .md are not
+//ff:func feature=tango type=util control=iteration dimension=1
+//ff:what TestIsDocumentFile — a .geul and a .md with a tango header are documents; a directory, other files and a plain .md are not
 package registry
 
 import (
@@ -11,11 +11,11 @@ import (
 func TestIsDocumentFile(t *testing.T) {
 	dir := t.TempDir()
 	writeTestFile(t, filepath.Join(dir, "a.geul"), "stream")
-	writeTestFile(t, filepath.Join(dir, "b.md"), "## tangl:Subject\n")
+	writeTestFile(t, filepath.Join(dir, "b.md"), "## tango:Subject\n")
 	writeTestFile(t, filepath.Join(dir, "c.md"), "# notes\n")
-	writeTestFile(t, filepath.Join(dir, "d.txt"), "## tangl:Subject\n")
-	writeTestFile(t, filepath.Join(dir, "e.md", "x.md"), "## tangl:Subject\n")
-	writeTestFile(t, filepath.Join(dir, "z.md"), "## tangl:Subject\n")
+	writeTestFile(t, filepath.Join(dir, "d.txt"), "## tango:Subject\n")
+	writeTestFile(t, filepath.Join(dir, "e.md", "x.md"), "## tango:Subject\n")
+	writeTestFile(t, filepath.Join(dir, "z.md"), "## tango:Subject\n")
 	if err := os.Chmod(filepath.Join(dir, "z.md"), 0o000); err != nil {
 		t.Fatal(err)
 	}

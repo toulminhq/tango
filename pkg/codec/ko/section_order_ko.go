@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what sectionOrderKo — resolve a KO section header's code and check it is known, unique, and in order
 package ko
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // sectionOrderKo maps sec's Korean header to its SectionCode and checks it
@@ -16,14 +16,14 @@ import (
 func sectionOrderKo(sec scan.Section, first map[toulmin.SectionCode]int, maxCode toulmin.SectionCode, path string) (toulmin.SectionCode, error) {
 	canon, ok := koSectionNames(sec.Name)
 	if !ok {
-		return 0, errAtKo(path, sec.HeaderNo, diag.CodeUnknownSection, "unknown tangl section: %q", sec.Name)
+		return 0, errAtKo(path, sec.HeaderNo, diag.CodeUnknownSection, "unknown tango section: %q", sec.Name)
 	}
 	code, _ := sectionCodeKo(canon)
 	if line, dup := first[code]; dup {
-		return 0, errAtKo(path, sec.HeaderNo, diag.CodeDuplicateSection, "duplicate tangl:%s section (first declared at line %d)", sec.Name, line)
+		return 0, errAtKo(path, sec.HeaderNo, diag.CodeDuplicateSection, "duplicate tango:%s section (first declared at line %d)", sec.Name, line)
 	}
 	if code < maxCode {
-		return 0, errAtKo(path, sec.HeaderNo, diag.CodeSectionOrder, "tangl:%s appears out of order", sec.Name)
+		return 0, errAtKo(path, sec.HeaderNo, diag.CodeSectionOrder, "tango:%s appears out of order", sec.Name)
 	}
 	return code, nil
 }

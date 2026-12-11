@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseDefinitionFields — tests parseDefinitionFields for empty input, all-success accumulation, and error collection across fields
 package parser
 

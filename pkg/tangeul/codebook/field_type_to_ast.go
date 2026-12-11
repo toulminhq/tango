@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what FieldTypeToAST — map a FieldTypeCode back to its ast.Field.Type string
 package codebook
 

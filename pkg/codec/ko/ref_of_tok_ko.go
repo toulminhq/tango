@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what refOfTokKo — the ast.Ref of a name-chain token (`f` or `alias`.`f`)
 package ko
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // refOfTokKo turns a tkNameKo token of one or two names into an ast.Ref:
 // `f` is a local name, `alias`.`f` a qualified one.

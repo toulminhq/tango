@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestSplitEdges — label edges and relation edges partition correctly, including the empty and single-kind cases
 package stream
 

@@ -1,15 +1,15 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what collectFlags — scans the Document once to decide optional imports/helpers needed
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // collectFlags scans the Document once to decide which optional imports
-// and shared helper functions (tangl runtime, time, tanglCaseVerdict) the
+// and shared helper functions (tango runtime, time, tangoCaseVerdict) the
 // generated file needs.
 func collectFlags(doc *ast.Document) genFlags {
 	return genFlags{
-		NeedsTangl:      needsTangl(doc),
+		NeedsTango:      needsTango(doc),
 		NeedsTime:       needsTime(doc),
 		NeedsCaseHelper: needsCaseHelper(doc),
 	}

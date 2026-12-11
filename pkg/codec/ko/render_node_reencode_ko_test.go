@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRenderNodeReencodeKo — parseNodeKo(renderNodeKo(n)) ≡ n for the 7 확정 예시 seeds (Line 제외)
 package ko
 
@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // TestRenderNodeReencodeKo seeds the 7 확정 정규형 예시 as ASTs (0~3 modifiers ×

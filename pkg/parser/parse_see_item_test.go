@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseSeeItem — tests parseSeeItem for see/alias/from/package/trailing/success branches
 package parser
 

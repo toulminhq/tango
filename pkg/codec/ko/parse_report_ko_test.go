@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseReportKo — 실패를/검토를→level, 붙임·띄움 병기 동등성, 미개시 후퇴, 보고하는 누락 에러
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestParseReportKo(t *testing.T) {

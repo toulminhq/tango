@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestFuncSiteErrs — unreadable package (a Problem), no Funcs, unlisted name, kind mismatch, unknown kind, Usage name checks
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 func TestFuncSiteErrs(t *testing.T) {
@@ -17,7 +17,7 @@ func TestFuncSiteErrs(t *testing.T) {
 		t.Errorf("table with a Problem: got %v", errs)
 	}
 	errs := funcSiteErrs("doc.md", site, &funcsTable{ImportPath: "ex/p"})
-	if len(errs) != 1 || errs[0].Code != diag.CodeFuncsMissing || errs[0].Error() != where+`: package "ex/p" has no Funcs; TANGL can call only functions listed in Funcs` {
+	if len(errs) != 1 || errs[0].Code != diag.CodeFuncsMissing || errs[0].Error() != where+`: package "ex/p" has no Funcs; TANGO can call only functions listed in Funcs` {
 		t.Errorf("undeclared: got %v", errs)
 	}
 	tbl := &funcsTable{ImportPath: "ex/p", Declared: true, Entries: map[string]funcsEntry{"H": {}, "G": {}}}

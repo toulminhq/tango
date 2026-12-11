@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what controlsOf — test helper: decode a run of framing records back into ControlPackets
 package stream
 

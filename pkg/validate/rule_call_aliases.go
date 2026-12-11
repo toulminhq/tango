@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
-//ff:what ruleCallAliases — the package alias a tangl:Rules entry calls through: its uses function
+//ff:func feature=tango type=validator control=sequence
+//ff:what ruleCallAliases — the package alias a tango:Rules entry calls through: its uses function
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // ruleCallAliases returns the alias of r's `uses` function, skipping an
 // unqualified reference and a rule without a host function.

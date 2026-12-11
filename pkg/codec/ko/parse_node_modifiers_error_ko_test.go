@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestParseNodeModifiersErrorKo — 가중치 값 비실수, 개시어 없는 레벨어는 잔여 없이 에러
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestParseNodeModifiersErrorKo(t *testing.T) {

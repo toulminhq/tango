@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what caseState — the Writer's open-case tracker while walking Blocks
 package stream
 

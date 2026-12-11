@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what usedNodeNames — collects every node name referenced by a case's Attacks
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // usedNodeNames collects every node name a case's Attacks (as target or
 // attacker) actually reference. A node var absent from this set has no

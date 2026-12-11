@@ -1,15 +1,15 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what checkDoCondAliasRefs — verifies a body do condition's `alias`.`case` package alias is declared in See (TGV-010)
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // checkDoCondAliasRefs verifies that the package alias of every
 // alias-qualified do condition (`alias`.`case`) in a provides or internal
-// body was declared in the document's tangl:See section.
+// body was declared in the document's tango:See section.
 func checkDoCondAliasRefs(doc *ast.Document) []error {
 	aliases := seeAliasSet(doc)
 	var errs []error

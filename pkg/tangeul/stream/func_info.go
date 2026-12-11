@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what funcInfo — a decoded Func node's package alias TID and its function name
 package stream
 

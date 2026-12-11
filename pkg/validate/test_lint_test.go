@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestLint — unguarded internal-body do statements warn, the newsletter fixed form and the parser fixtures stay silent
 package validate
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // TestLint checks the tick idempotency lint on the newsletter pair: the warn

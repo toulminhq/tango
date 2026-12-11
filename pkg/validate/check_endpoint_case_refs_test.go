@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what TestCheckEndpointCaseRefs — tests checkEndpointCaseRefs for no endpoints, missing/unconditional do conditions and ignored legacy run/check via subtests
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCheckEndpointCaseRefs(t *testing.T) {

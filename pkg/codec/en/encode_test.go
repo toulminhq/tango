@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestEncode — Encode returns a tiled en Doc for valid input and the parser's error (no Doc) for invalid input
 package en
 
@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 func TestEncode(t *testing.T) {
-	src := "## tangl:Subject\n- this document is `t` of `p`\n\n## tangl:Cases\n- in case of `c`\n  1. `a` is a general rule\n"
+	src := "## tango:Subject\n- this document is `t` of `p`\n\n## tango:Cases\n- in case of `c`\n  1. `a` is a general rule\n"
 	d, err := ENCodec{}.Encode([]byte(src), "f.md")
 	if err != nil || d.Locale != "en" || string(d.Source) != src {
 		t.Fatalf("unexpected %+v %v", d, err)

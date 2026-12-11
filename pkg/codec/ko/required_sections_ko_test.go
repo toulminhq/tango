@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestRequiredSectionsKo — missing 주제, none of 사안/업무/내부 at line 1, 사안 without a case at its header, case-less 업무/내부 accepted
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 func TestRequiredSectionsKo(t *testing.T) {
@@ -24,9 +24,9 @@ func TestRequiredSectionsKo(t *testing.T) {
 		{"ok", withCase, []scan.Section{subj, cases}, ""},
 		{"provides only", &ast.Document{}, []scan.Section{subj, provides}, ""},
 		{"internal only", &ast.Document{}, []scan.Section{subj, internal}, ""},
-		{"no subject", withCase, []scan.Section{cases}, "t.md:1: tangl:주제 section is required"},
-		{"none of 사안/업무/내부", withCase, []scan.Section{subj}, "t.md:1: at least one of tangl:사안, tangl:업무, tangl:내부 sections is required"},
-		{"empty cases", &ast.Document{}, []scan.Section{subj, cases, provides}, "t.md:6: tangl:사안 requires at least one '`이름` 의 경우에' item"},
+		{"no subject", withCase, []scan.Section{cases}, "t.md:1: tango:주제 section is required"},
+		{"none of 사안/업무/내부", withCase, []scan.Section{subj}, "t.md:1: at least one of tango:사안, tango:업무, tango:내부 sections is required"},
+		{"empty cases", &ast.Document{}, []scan.Section{subj, cases, provides}, "t.md:6: tango:사안 requires at least one '`이름` 의 경우에' item"},
 	}
 	for _, c := range tests {
 		err := requiredSectionsKo(c.a, c.secs, "t.md")

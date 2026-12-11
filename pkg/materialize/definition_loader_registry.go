@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=interface
+//ff:type feature=tango type=interface
 //ff:what DefinitionLoaderRegistry — resolves a surface loader type name to a DefinitionLoader
 package materialize
 

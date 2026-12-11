@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what matchSectionBodies — match one Provides/Internal section's endpoints to their body slots
 package en
 
@@ -7,9 +7,9 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // matchSectionBodies walks the scanned top-level items of one Provides or Internal
@@ -24,7 +24,7 @@ func matchSectionBodies(a *ast.Document, code toulmin.SectionCode, sec scan.Sect
 		}
 		runs, checks, idx, ok := bodySlices(a, code, head.No)
 		if !ok {
-			return fmt.Errorf("tangl/codec/en: no AST %s entry for item at line %d", sec.Name, head.No)
+			return fmt.Errorf("tango/codec/en: no AST %s entry for item at line %d", sec.Name, head.No)
 		}
 		if err := assignBodySlots(head.Children, code, idx, runs, checks, refByLine); err != nil {
 			return err

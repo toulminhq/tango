@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what tidKey — the canonical string key of a StmtRef (section code + index path)
 package stream
 
@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // tidKey renders ref into a canonical, collision-free string so the tidTable can

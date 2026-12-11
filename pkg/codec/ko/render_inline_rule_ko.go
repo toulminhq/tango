@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what renderInlineRuleKo — render a 규칙 host declaration ('`n` 은 … `별칭`.`함수` 쓰는 규칙이다')
 package ko
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
-// renderInlineRuleKo renders a tangl:규칙 entry, a host rule declaration: the
+// renderInlineRuleKo renders a tango:규칙 entry, a host rule declaration: the
 // name, the 기준 clause (terms, then the {…} rule argument block), the 근거
 // clause, and the function. A rule without a host function has no surface form
 // (the condition rule was removed) and is an error.

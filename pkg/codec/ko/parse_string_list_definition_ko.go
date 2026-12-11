@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what parseStringListDefinitionKo — parse a JSON string-array 정의 body into a StringListDef
 package ko
 
@@ -7,9 +7,9 @@ import (
 	"io"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/diag"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func parseStringListDefinitionKo(name, source, path string, line int) (ast.Definition, bool, error) {

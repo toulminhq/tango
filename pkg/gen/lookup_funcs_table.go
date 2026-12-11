@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what lookupFuncsTable — returns the alias's Funcs table, loading it once per CheckFuncs call
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // lookupFuncsTable returns the Funcs table of the package alias resolves to,
 // reading it on first use and caching the result.

@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what termsNamedItems — a list of with / grounds terms as namedItems
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // termsNamedItems returns every term in terms as a namedItem of the given
 // kind at line.

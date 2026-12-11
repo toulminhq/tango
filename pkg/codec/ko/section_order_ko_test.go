@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestSectionOrderKo — known, unknown, duplicate, and out-of-order headers
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 func TestSectionOrderKo(t *testing.T) {
@@ -17,9 +17,9 @@ func TestSectionOrderKo(t *testing.T) {
 		want string
 	}{
 		{"사안", toulmin.SectionSubject, ""},
-		{"모름", toulmin.SectionSubject, `t.md:7: unknown tangl section: "모름"`},
-		{"주제", toulmin.SectionSubject, "t.md:7: duplicate tangl:주제 section (first declared at line 1)"},
-		{"정의", toulmin.SectionCases, "t.md:7: tangl:정의 appears out of order"},
+		{"모름", toulmin.SectionSubject, `t.md:7: unknown tango section: "모름"`},
+		{"주제", toulmin.SectionSubject, "t.md:7: duplicate tango:주제 section (first declared at line 1)"},
+		{"정의", toulmin.SectionCases, "t.md:7: tango:정의 appears out of order"},
 	}
 	for _, c := range cases {
 		code, err := sectionOrderKo(scan.Section{Name: c.name, HeaderNo: 7}, first, c.max, "t.md")

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestRegisterFuncNodes — records alias/name per Func node TID, zero and non-zero alias, empty input
 package stream
 

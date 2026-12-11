@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Block — one stream-order tile: a Source span plus its kind and AST coordinate
 package doc
 

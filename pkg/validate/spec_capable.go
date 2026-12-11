@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what specCapable — whether a definition materializes to a Spec (termSpecGraph finds no violation)
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // specCapable reports whether d materializes to a Spec: string-list and file
 // definitions always do; a const does only when it names a Spec constructor.

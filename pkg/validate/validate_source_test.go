@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what validateSource — test helper: parses src as iv.md and returns Validate's error
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // validateSource parses src as "iv.md" (failing the test on a parse error)

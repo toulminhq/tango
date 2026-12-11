@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what wrapClosures — wraps each compiled rule as a public (ctx, specs) rule func
 package eval
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // wrapClosures wraps every compiled rule closure with a fresh-scope seeder,

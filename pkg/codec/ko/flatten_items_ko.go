@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
 //ff:what flattenItemsKo — list every item of a tree in source-line order
 package ko
 
-import "github.com/park-jun-woo/tangl/pkg/codec/scan"
+import "github.com/toulminhq/tango/pkg/codec/scan"
 
 // flattenItemsKo lists every item of the tree (each followed by its
 // descendants), which is source-line order.

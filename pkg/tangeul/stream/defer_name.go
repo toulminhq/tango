@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what deferName — fill a node-name reference now if the node is known, else once every node is read
 package stream
 

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestWithTexts — withTexts issues one TEXT per term in order; no terms issue nothing
 package stream
 

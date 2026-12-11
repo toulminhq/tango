@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestCloseCase — closeCase is a no-op for a closed case and emits CASE-END for an open one
 package stream
 

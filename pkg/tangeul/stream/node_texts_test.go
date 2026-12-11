@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestNodeTexts — with/grounds lists resolve; an unknown id in either errors
 package stream
 

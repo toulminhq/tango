@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestSupersedeChainRoundTrip — English codec preserves chain surface while AST contains the closure
 package en
 
@@ -6,11 +6,11 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 func TestSupersedeChainRoundTrip(t *testing.T) {
-	src := []byte("## tangl:Subject\n- this document is `x` of `p`\n\n## tangl:Cases\n- in case of `c`\n  1. `A` is a general rule\n  2. `B` is a counter rule\n  3. `C` is an except rule\n  4. supersede in order: `A` > `B` > `C`\n")
+	src := []byte("## tango:Subject\n- this document is `x` of `p`\n\n## tango:Cases\n- in case of `c`\n  1. `A` is a general rule\n  2. `B` is a counter rule\n  3. `C` is an except rule\n  4. supersede in order: `A` > `B` > `C`\n")
 	d, err := (ENCodec{}).Encode(src, "t.md")
 	if err != nil {
 		t.Fatal(err)

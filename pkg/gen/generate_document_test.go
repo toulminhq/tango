@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestGenerateDocument — Funcs, loader, rule, case, provides and internal errors abort; helpers inline or left to the package helper file
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestGenerateDocument(t *testing.T) {
@@ -27,12 +27,12 @@ func TestGenerateDocument(t *testing.T) {
 		Rules: []ast.InlineRule{{Name: "big", Using: &ast.Ref{Name: "isBig"}}},
 		Cases: []ast.Case{{Name: "gate", Nodes: []ast.Node{{Name: "big", Role: ast.GeneralRule}}}}}
 	inline, err := generateDocument(ok, GenerateOptions{}, true)
-	if err != nil || !strings.Contains(inline, "func tanglCaseVerdict(") {
+	if err != nil || !strings.Contains(inline, "func tangoCaseVerdict(") {
 		t.Fatalf("inline helpers missing (%v):\n%s", err, inline)
 	}
 	bare, err := generateDocument(ok, GenerateOptions{}, false)
-	if err != nil || strings.Contains(bare, "func tangl") ||
-		!strings.Contains(bare, "tanglCaseVerdict(gateGraph, ctx)") || !strings.Contains(bare, "func newGateGraph() *toulmin.Graph") {
+	if err != nil || strings.Contains(bare, "func tango") ||
+		!strings.Contains(bare, "tangoCaseVerdict(gateGraph, ctx)") || !strings.Contains(bare, "func newGateGraph() *toulmin.Graph") {
 		t.Fatalf("bare file must call but not declare the helpers (%v):\n%s", err, bare)
 	}
 }

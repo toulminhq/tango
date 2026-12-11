@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what TestFnKind — top-level function, method of the same name, variable, and selector Fn values
 package gen
 

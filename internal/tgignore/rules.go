@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Rules — the compiled patterns of a .tgignore, in file order
 package tgignore
 

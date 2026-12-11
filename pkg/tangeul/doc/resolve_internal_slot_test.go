@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestResolveInternalSlot — all three slotKinds resolve valid indices and reject negative/out-of-range/unknown (0 included)
 package doc
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestResolveInternalSlot verifies resolveInternalSlot's three Internal slot

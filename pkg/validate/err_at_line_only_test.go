@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what errAtLineOnly — wraps one already-formatted violation line as an error for errLine
 package validate
 

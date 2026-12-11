@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what testLoader — recording test DefinitionLoader (call count, last request, optional failure)
 package materialize
 

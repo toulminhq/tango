@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what caseNodeLineIndex — maps each node name in one case to its declared name span
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // caseNodeLineIndex maps every node name registered in c to the span of its
 // declared name (its statement when the name has none).

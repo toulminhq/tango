@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what doSpecsExpr — the toulmin.Specs argument of a do call (nil without arguments/outputs)
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // doSpecsExpr renders the specs a do statement passes to its host function:

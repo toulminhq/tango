@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=iteration dimension=1
+//ff:func feature=tango type=parser control=iteration dimension=1
 //ff:what TestParseCaseHead — a case head parses with its spans; a missing keyword, name or trailing text is a coded error
 package parser
 
@@ -6,8 +6,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // TestParseCaseHead covers every branch of parseCaseHead.

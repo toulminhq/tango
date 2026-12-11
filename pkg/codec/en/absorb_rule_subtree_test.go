@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestAbsorbRuleSubtree — a Rules head absorbs its nested condition subtree through the last line
 package en
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/codec/scan"
+	"github.com/toulminhq/tango/pkg/codec/scan"
 )
 
 // TestAbsorbRuleSubtree checks that a rule head's absorbed span reaches the end of

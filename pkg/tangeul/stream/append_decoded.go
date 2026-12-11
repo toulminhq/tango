@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what appendDecoded — decode a body record into the node or edge list, register its Edge Id, return its span
 package stream
 

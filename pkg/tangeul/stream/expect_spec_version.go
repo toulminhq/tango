@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what expectSpecVersion — require Meta SPEC-VERSION to name the spec this build reads
 package stream
 

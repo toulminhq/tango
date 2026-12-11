@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what buildTransferDoc — the §10 account-transfer Doc fixture (programmatic, tiling spans)
 package tangeul
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // buildTransferDoc builds the judgment-only account-transfer Doc of grammar §10
@@ -16,7 +16,7 @@ import (
 // the shared fixture for Load/Save and the toolchain-roundtrip tests.
 func buildTransferDoc() *doc.Doc {
 	a := &ast.Document{Package: "p", Subject: "transfer"}
-	a.Sees = []ast.See{{Alias: "bank", Package: "bank/core"}, {Alias: "log", Package: "tangl/log"}}
+	a.Sees = []ast.See{{Alias: "bank", Package: "bank/core"}, {Alias: "log", Package: "tango/log"}}
 	a.Cases = []ast.Case{
 		{
 			Name:     "can withdraw",

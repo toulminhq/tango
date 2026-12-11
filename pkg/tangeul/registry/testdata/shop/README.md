@@ -1,8 +1,8 @@
 # shop
 
-Not a TANGL document: the header below is inside a code block.
+Not a TANGO document: the header below is inside a code block.
 
 ```
-## tangl:Subject
+## tango:Subject
 - this document is `readme` of `shop`
 ```

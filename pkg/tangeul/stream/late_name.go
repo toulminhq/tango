@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what lateName — a node-name reference resolved after the whole stream is read
 package stream
 

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what assertValidateStable — test helper: parses src and asserts Validate yields want on every one of 50 runs
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // assertValidateStable parses src as path and checks that Validate returns

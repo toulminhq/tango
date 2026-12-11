@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestAddText — addText issues sequential Edge Ids and appends TEXT records to the prefix
 package stream
 

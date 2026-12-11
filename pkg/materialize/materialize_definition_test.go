@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=engine control=iteration dimension=1
+//ff:func feature=tango type=engine control=iteration dimension=1
 //ff:what TestMaterializeDefinition — lists and file definitions yield Specs; other kinds are skipped; load errors propagate
 package materialize
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestMaterializeDefinition(t *testing.T) {

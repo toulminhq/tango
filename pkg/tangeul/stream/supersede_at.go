@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what supersedeAt — append a supersede edge to case ci with its two node names resolved by Edge Id
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // supersedeAt appends a Supersede to case ci and fills its Superseder (src) and

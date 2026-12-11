@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what renderNodeKo — render a node (`` `X` 은 [관형절들] [<fn>|`Y` 판정 쓰는] <역할> 규칙이다 ``)
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderNodeKo renders a case node in the adnominal canonical form: the subject,

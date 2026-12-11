@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestAppendDecoded — NODE and LINK records decode into their lists; bad, repeated-id and span-less records fail
 package stream
 

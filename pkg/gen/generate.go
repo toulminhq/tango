@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what Generate — compiles a TANGEUL v0.3 Document into a single Go source file
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // Generate compiles doc into a single Go source file string: definitions,
 // inline rules, case graph builders, provided endpoints, and internal

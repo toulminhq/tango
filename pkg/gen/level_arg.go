@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=codegen control=selection
+//ff:func feature=tango type=codegen control=selection
 //ff:what levelArg — maps a Node's Level to its toulmin.Level codegen argument
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // levelArg maps a Node's Level to the toulmin.Level identifier it codegens
 // to: fail maps to toulmin.Fail, review maps to toulmin.Review. LevelUnset

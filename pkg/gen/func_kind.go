@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what funcKind — what a Funcs entry's Fn is, read from its Go signature (unknown/rule/do/invalid)
 package gen
 

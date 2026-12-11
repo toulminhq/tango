@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what TestCompileDocumentStringListSpec — a string-list definition named in a rule's with clause reaches the host rule as a Spec
 package eval
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestCompileDocumentStringListSpec(t *testing.T) {

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestCompileDoSpecs — a do with JSON-literal/2-step ctx/nested object-array arguments and two outputs runs against toulmin's in/out Specs
 package gen
 
@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/internal/demomod"
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/internal/demomod"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // TestCompileDoSpecs generates a provides body whose do carries a number, a
@@ -27,9 +27,9 @@ import (
 // exist only in toulmin after v0.9.1, so the test is skipped when the toulmin
 // the checkout resolves (go.mod, or its local replace) has no in_spec.go.
 func TestCompileDoSpecs(t *testing.T) {
-	src := "## tangl:Subject\n- this document is `specs` of `specs`\n\n" +
-		"## tangl:Cases\n- in case of `c`\n  1. `a` is a general rule\n\n" +
-		"## tangl:Provides\n- provides `pay`\n" +
+	src := "## tango:Subject\n- this document is `specs` of `specs`\n\n" +
+		"## tango:Cases\n- in case of `c`\n  1. `a` is a general rule\n\n" +
+		"## tango:Provides\n- provides `pay`\n" +
 		"  1. do `charge` with {code: 403, message: \"m\", session-id: ctx[\"me\"][\"sid\"], " +
 		"claims: {sid: ctx[\"me\"][\"sid\"], gone: ctx[\"nope\"], tags: [\"a\", 2, {x: ctx[\"me\"]}]}, " +
 		"rate: -1.5e3, neg: -1, on: true, none: null, mix: [0.5, false, null, \"q\\\"}\"]} " +
@@ -51,7 +51,7 @@ func TestCompileDoSpecs(t *testing.T) {
 		t.Fatal(err)
 	}
 	env := append(os.Environ(), "GOFLAGS=-mod=mod", "GOPROXY=off", "GOWORK=off")
-	list := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", "github.com/park-jun-woo/toulmin/go")
+	list := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", "github.com/toulminhq/toulmingo")
 	list.Dir, list.Env = dir, env
 	tdir, err := list.Output()
 	if _, serr := os.Stat(filepath.Join(strings.TrimSpace(string(tdir)), "pkg", "toulmin", "in_spec.go")); err != nil || serr != nil {
@@ -59,7 +59,7 @@ func TestCompileDoSpecs(t *testing.T) {
 	}
 	files := map[string]string{
 		"specs.go": out,
-		"stub.go": "package specs\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n\n\t\"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"\n)\n\n" +
+		"stub.go": "package specs\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n\n\t\"github.com/toulminhq/toulmingo/pkg/toulmin\"\n)\n\n" +
 			"func a(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 1, nil }\n\n" +
 			"func charge(ctx toulmin.Context, specs toulmin.Specs) error {\n" +
 			"\tcode, err := toulmin.Arg[int64](ctx, specs, \"code\")\n\tif err != nil {\n\t\treturn err\n\t}\n" +
@@ -79,7 +79,7 @@ func TestCompileDoSpecs(t *testing.T) {
 			"\t\treturn fmt.Errorf(\"literals = %v %v %v %#v %v %#v\", rate, neg, on, none, present, mix)\n\t}\n" +
 			"\tif err := specs.Set(ctx, \"count\", len(tags)); err != nil {\n\t\treturn err\n\t}\n" +
 			"\treturn specs.Set(ctx, \"token-hash\", fmt.Sprintf(\"%d/%s/%s\", code, msg, sid))\n}\n",
-		"specs_test.go": "package specs\n\nimport (\n\t\"testing\"\n\n\t\"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"\n)\n\n" +
+		"specs_test.go": "package specs\n\nimport (\n\t\"testing\"\n\n\t\"github.com/toulminhq/toulmingo/pkg/toulmin\"\n)\n\n" +
 			"func TestPay(t *testing.T) {\n\tctx := toulmin.NewContext()\n\tctx.Set(\"me\", map[string]any{\"sid\": \"S1\"})\n" +
 			"\tif err := Pay(ctx, nil); err != nil {\n\t\tt.Fatal(err)\n\t}\n" +
 			"\tgot, _ := ctx.Get(\"out\")\n\tif m, ok := got.(map[string]any); !ok || m[\"token\"] != \"403/m/S1\" {\n\t\tt.Fatalf(\"ctx[out] = %#v\", got)\n\t}\n" +

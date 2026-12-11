@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Field — a struct definition field (`has `f` as Type`)
 package ast
 

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestDoSpecPath — one- and two-step ctx paths render as []string literals
 package gen
 

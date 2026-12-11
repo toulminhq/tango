@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestDoSpecsExpr — nil without arguments/outputs; InSpec per argument then OutSpec per output otherwise
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestDoSpecsExpr checks the nil form, an arguments-only form and the full

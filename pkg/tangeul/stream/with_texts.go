@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what withTexts — issue a Text payload per `with` term, returning their TIDs for the F_WITH slot
 package stream
 

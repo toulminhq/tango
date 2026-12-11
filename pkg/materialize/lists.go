@@ -1,12 +1,12 @@
-//ff:func feature=tangl type=engine control=iteration dimension=1
+//ff:func feature=tango type=engine control=iteration dimension=1
 //ff:what Lists — eagerly materialize every string-list and file-backed Definition exactly once
 
 // Package materialize resolves syntax-directed Definition values before evaluation or generation.
 package materialize
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // Lists eagerly materializes every syntax-directed list Definition exactly once.

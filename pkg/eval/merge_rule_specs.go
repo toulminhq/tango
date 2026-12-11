@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=engine control=iteration dimension=1
+//ff:func feature=tango type=engine control=iteration dimension=1
 //ff:what mergeRuleSpecs — merge rule-owned Specs with caller-supplied Specs, rejecting same-name conflicts
 package eval
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
 )
 
 // mergeRuleSpecs returns owned followed by every supplied Spec whose name is not

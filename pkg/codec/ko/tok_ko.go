@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what tokKo — one delimiter-unit token of a KO statement
 package ko
 

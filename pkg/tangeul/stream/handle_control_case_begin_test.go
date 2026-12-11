@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestHandleControlCaseBegin — CASE-BEGIN of an already-declared case reopens it
 package stream
 

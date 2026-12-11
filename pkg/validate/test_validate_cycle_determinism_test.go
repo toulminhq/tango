@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestValidateCycleDeterminism — cycle diagnostics are identical across runs and report every independent cycle once
 package validate
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestValidateCycleDeterminism pins the cycle diagnostics (B4): the same
@@ -13,7 +13,7 @@ import (
 // iteration order must not leak), every independent cycle is reported exactly
 // once with its path, and per-case cycles name their case.
 func TestValidateCycleDeterminism(t *testing.T) {
-	head := "## tangl:Subject\n- this document is `t` of `p`\n\n## tangl:See\n- see `m` from `x/m`\n\n## tangl:Cases\n"
+	head := "## tango:Subject\n- this document is `t` of `p`\n\n## tango:See\n- see `m` from `x/m`\n\n## tango:Cases\n"
 	cases := []struct {
 		name string
 		src  string

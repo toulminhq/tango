@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2 pattern=error-collection
+//ff:func feature=tango type=validator control=iteration dimension=2 pattern=error-collection
 //ff:what checkWeights — verifies every node qualifier and explicit attack force is a weight in [0, 1] at 4 decimals
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // checkWeights verifies every case node's qualifier (`qualified`/`가중치`) and

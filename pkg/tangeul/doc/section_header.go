@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=util control=selection
-//ff:what sectionHeader — the `## tangl:<name>` heading line for a locale and SectionCode
+//ff:func feature=tango type=util control=selection
+//ff:what sectionHeader — the `## tango:<name>` heading line for a locale and SectionCode
 package doc
 
 import (
@@ -11,7 +11,7 @@ import (
 // sectionHeader returns the mode-2 section heading line for the given locale and
 // SectionCode. The markdown skeleton is the core renderer's concern (README
 // contract §3); the heading keyword is locale specific (EN `Cases` <-> KO `사안`,
-// files/TANGL문법v0.3-한국어.md §일곱 섹션). An unknown locale or section is an error.
+// files/TANGO문법v0.3-한국어.md §일곱 섹션). An unknown locale or section is an error.
 func sectionHeader(locale string, sec toulmin.SectionCode) (string, error) {
 	var names map[toulmin.SectionCode]string
 	switch locale {
@@ -42,5 +42,5 @@ func sectionHeader(locale string, sec toulmin.SectionCode) (string, error) {
 	if !ok {
 		return "", fmt.Errorf("tangeul/doc: unknown SectionCode %d for locale %q", uint16(sec), locale)
 	}
-	return "## tangl:" + name, nil
+	return "## tango:" + name, nil
 }

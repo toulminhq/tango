@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what refRoot — the Go identifier a Ref's generated selector starts with (alias, or the bare name)
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // refRoot returns the identifier gen's refSelector output starts with: the
 // package's import name (importName) for `alias`.`Name`, the verbatim name

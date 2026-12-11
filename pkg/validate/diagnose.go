@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=sequence pattern=error-collection
+//ff:func feature=tango type=validator control=sequence pattern=error-collection
 //ff:what Diagnose — every validation error (TGV) and lint warning (TGL) of a Document as one diag.List
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // Diagnose returns the diagnostics of doc: every Validate violation

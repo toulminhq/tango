@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestRenderAttackKo — renderAttackKo emits the 무효다 (omitted force) and 세기로 공격한다 (explicit force) forms
 package ko
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestRenderAttackKo checks both defeat edge forms: the attacker leads with a

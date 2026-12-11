@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=sequence
-//ff:what parseSubjectSection — parse the tangl:Subject section's document and package names
+//ff:func feature=tango type=parser control=sequence
+//ff:what parseSubjectSection — parse the tango:Subject section's document and package names
 package parser
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // parseSubjectSection parses "this document is `<document>` of `<package>`":
 // exactly one item, without nested items, returning a Document holding the

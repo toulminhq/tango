@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what packageIdentIndex.report — the TGV-025 error of one cross-document collision, once per owner pair
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/diag"
+import "github.com/toulminhq/tango/pkg/diag"
 
 // report returns the TGV-025 error, at e's line of the document at path, of e
 // becoming the same Go identifier as prev of an earlier document: `<owner>

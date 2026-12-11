@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestRunTarget — tests runTarget for no-run-exec, single-run-exec, non-run-exec-skip, and duplicate-run-exec error branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestRunTarget(t *testing.T) {

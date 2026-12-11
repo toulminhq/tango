@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestRoundTripRich — every-section fixture round-trips on AST/Source/Blocks and re-writes identically
 package stream
 
@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // TestRoundTripRich runs the all-sections fixture (prose, Definitions const +

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what TestLoadFuncsTable — missing package and unreadable Funcs (a Problem), package without Funcs, readable Funcs
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestLoadFuncsTable(t *testing.T) {

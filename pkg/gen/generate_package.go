@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
-//ff:what GeneratePackage — emit the documents of one TANGL package as one Go package: one file per document plus one shared helper file
+//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:what GeneratePackage — emit the documents of one TANGO package as one Go package: one file per document plus one shared helper file
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
-// GeneratePackage generates the documents of one TANGL package (the documents
+// GeneratePackage generates the documents of one TANGO package (the documents
 // of one directory, declaring one package — registry.DiagnosePackage checks
 // them together) as one Go package. files[i] is the Go file of docs[i],
-// generated with opts[i] (its own Loaders and Imports, registry.TanglImports)
-// like GenerateWithOptions but without the shared tangl* helpers; helpers is
+// generated with opts[i] (its own Loaders and Imports, registry.TangoImports)
+// like GenerateWithOptions but without the shared tango* helpers; helpers is
 // one more Go file of the same package holding those helpers once
 // (renderHelperFile, the union of what the documents need). A document calls
 // a case another document of the package declares as Checking<Case>, and

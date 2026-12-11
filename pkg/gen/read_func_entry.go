@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=iteration dimension=1
+//ff:func feature=tango type=analyzer control=iteration dimension=1
 //ff:what readFuncEntry — reads one FuncEntry literal's Fn kind and Usage names
 package gen
 

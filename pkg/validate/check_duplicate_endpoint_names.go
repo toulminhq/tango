@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
-//ff:what checkDuplicateEndpointNames — reports repeated tangl:Provides endpoint names
+//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:what checkDuplicateEndpointNames — reports repeated tango:Provides endpoint names
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkDuplicateEndpointNames reports every `provides` endpoint name
 // declared more than once.

@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=codegen
+//ff:type feature=tango type=codegen
 //ff:what nodeInfo — a registered case node's Go variable identifier plus its AST definition
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // nodeInfo records a registered case node's Go variable identifier
 // alongside its AST definition, keyed by node name in the enclosing

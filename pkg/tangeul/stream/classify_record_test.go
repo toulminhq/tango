@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestClassifyRecord — each record family gets its reader class; foreign records and the removed PREDICATE-DECLARE fail
 package stream
 

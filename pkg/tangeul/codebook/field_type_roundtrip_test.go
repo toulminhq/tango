@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestFieldTypeRoundTrip — all 10 field-type names map and roundtrip, unknown errors
 package codebook
 

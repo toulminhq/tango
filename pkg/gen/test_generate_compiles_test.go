@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestCompileSyntheticDoc — Generate output builds and its endpoint do func runs required/when/unless/unconditional/once/gate/error-stop as specified
 package gen
 
@@ -8,12 +8,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/internal/demomod"
-	"github.com/park-jun-woo/tangl/pkg/parser"
+	"github.com/toulminhq/tango/internal/demomod"
+	"github.com/toulminhq/tango/pkg/parser"
 )
 
 // TestCompileSyntheticDoc generates a synthetic document whose only `see`
-// package is toulmin's expression — a tangl:Rules host rule, a "checking" node, a provides body mixing
+// package is toulmin's expression — a tango:Rules host rule, a "checking" node, a provides body mixing
 // is-required declarations with when / unless / unconditional / once / gated
 // do statements, and an on and an every-until Internal — and runs `go test`
 // on the generated package in a throwaway module (no network) together with
@@ -24,17 +24,17 @@ import (
 // Checking rule func returns the case verdict and its results.
 func TestCompileSyntheticDoc(t *testing.T) {
 	src := "" +
-		"## tangl:Subject\n- this document is `demo` of `demo`\n\n" +
-		"## tangl:See\n- see `expression` from `github.com/park-jun-woo/tanglstd/expression`\n\n" +
-		"## tangl:Definitions\n- `threshold` means 5\n\n" +
-		"## tangl:Rules\n- `qualifies` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
-		"## tangl:Cases\n" +
+		"## tango:Subject\n- this document is `demo` of `demo`\n\n" +
+		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/expression`\n\n" +
+		"## tango:Definitions\n- `threshold` means 5\n\n" +
+		"## tango:Rules\n- `qualifies` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
+		"## tango:Cases\n" +
 		"- in case of `can approve`\n" +
 		"  1. `amount` is required\n" +
 		"  2. `qualifies` is a general rule\n\n" +
 		"- in case of `can review`\n" +
 		"  1. `approved` is a general rule checking `can approve`\n\n" +
-		"## tangl:Provides\n" +
+		"## tango:Provides\n" +
 		"- provides `approve`\n" +
 		"  1. `amount` is required\n" +
 		"  2. do `logIt` once when `can approve`\n" +
@@ -42,7 +42,7 @@ func TestCompileSyntheticDoc(t *testing.T) {
 		"  4. do `audit`\n" +
 		"  5. `score` is required\n" +
 		"  6. do `celebrate` when `can review` if at least 75% certain\n\n" +
-		"## tangl:Internal\n" +
+		"## tango:Internal\n" +
 		"- on `start`\n" +
 		"  1. do `audit`\n" +
 		"- every 1s until `can review`\n" +
@@ -58,7 +58,7 @@ func TestCompileSyntheticDoc(t *testing.T) {
 	dir := t.TempDir()
 	files := map[string]string{
 		"demo.go": out,
-		"stub.go": "package demo\n\nimport (\n\t\"errors\"\n\n\t\"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"\n)\n\n" +
+		"stub.go": "package demo\n\nimport (\n\t\"errors\"\n\n\t\"github.com/toulminhq/toulmingo/pkg/toulmin\"\n)\n\n" +
 			"var calls []string\n\nvar failAudit bool\n\n" +
 			"func logIt(ctx toulmin.Context, specs toulmin.Specs) error { calls = append(calls, \"logIt\"); return nil }\n" +
 			"func deny(ctx toulmin.Context, specs toulmin.Specs) error { calls = append(calls, \"deny\"); return nil }\n" +
@@ -66,18 +66,18 @@ func TestCompileSyntheticDoc(t *testing.T) {
 			"func audit(ctx toulmin.Context, specs toulmin.Specs) error {\n\tcalls = append(calls, \"audit\")\n" +
 			"\tif failAudit {\n\t\treturn errors.New(\"audit failed\")\n\t}\n\treturn nil\n}\n",
 		"demo_test.go": "package demo\n\nimport (\n\t\"errors\"\n\t\"reflect\"\n\t\"testing\"\n\n" +
-			"\t\"github.com/park-jun-woo/tangl/pkg/tangl\"\n\t\"github.com/park-jun-woo/toulmin/go/pkg/toulmin\"\n)\n\n" +
+			"\t\"github.com/toulminhq/tango/pkg/tango\"\n\t\"github.com/toulminhq/toulmingo/pkg/toulmin\"\n)\n\n" +
 			"func run(t *testing.T, ctx toulmin.Context, want []string) error {\n\tt.Helper()\n\tcalls = nil\n" +
 			"\terr := Approve(ctx, nil)\n\tif !reflect.DeepEqual(calls, want) {\n\t\tt.Fatalf(\"calls = %v, want %v\", calls, want)\n\t}\n\treturn err\n}\n\n" +
 			"func TestApprove(t *testing.T) {\n" +
-			"\tif err := run(t, toulmin.NewContext(), nil); !errors.Is(err, tangl.ErrRequired) {\n\t\tt.Fatalf(\"missing amount: %v\", err)\n\t}\n" +
+			"\tif err := run(t, toulmin.NewContext(), nil); !errors.Is(err, tango.ErrRequired) {\n\t\tt.Fatalf(\"missing amount: %v\", err)\n\t}\n" +
 			"\tctx := toulmin.NewContext()\n\tctx.Set(\"amount\", 10)\n\tctx.Set(\"score\", 9)\n" +
 			"\tif err := run(t, ctx, []string{\"logIt\", \"audit\", \"celebrate\"}); err != nil {\n\t\tt.Fatal(err)\n\t}\n" +
 			"\tif err := run(t, ctx, []string{\"audit\", \"celebrate\"}); err != nil {\n\t\tt.Fatal(err)\n\t}\n" +
 			"\tlow := toulmin.NewContext()\n\tlow.Set(\"amount\", 10)\n\tlow.Set(\"score\", 1)\n" +
 			"\tif err := run(t, low, []string{\"deny\", \"audit\"}); err != nil {\n\t\tt.Fatal(err)\n\t}\n" +
 			"\tnoScore := toulmin.NewContext()\n\tnoScore.Set(\"amount\", 10)\n" +
-			"\tif err := run(t, noScore, []string{\"deny\", \"audit\"}); !errors.Is(err, tangl.ErrRequired) {\n\t\tt.Fatalf(\"missing score: %v\", err)\n\t}\n" +
+			"\tif err := run(t, noScore, []string{\"deny\", \"audit\"}); !errors.Is(err, tango.ErrRequired) {\n\t\tt.Fatalf(\"missing score: %v\", err)\n\t}\n" +
 			"\tfailAudit = true\n" +
 			"\tif err := run(t, low, []string{\"deny\", \"audit\"}); err == nil || err.Error() != \"audit failed\" {\n\t\tt.Fatalf(\"failing do: %v\", err)\n\t}\n\tfailAudit = false\n" +
 			"\tif v, ev := CheckingCanApprove(ctx, nil); v != 1 || len(ev.([]toulmin.EvalResult)) != 1 {\n\t\tt.Fatalf(\"CheckingCanApprove = %v, %v\", v, ev)\n\t}\n" +

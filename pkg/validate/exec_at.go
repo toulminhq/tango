@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what execAt — the source span of an exec (do) statement
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // execAt returns the span of an exec (do) statement: its Line, Col, EndLine and EndCol.
 func execAt(x ast.Exec) ast.Span {

@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=selection
+//ff:func feature=tango type=parser control=selection
 //ff:what renderCertaintyKo — render a Certainty gate as `확신 <N>% <문턱>이면` (the inverse of parseCertaintyKo)
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderCertaintyKo renders a confidence gate back to "확신 <N>% <문턱>", where the

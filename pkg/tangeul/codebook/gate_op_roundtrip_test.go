@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestGateOpRoundTrip — Certainty.Op↔GateOp for all 4 ops, roundtrip, unknown errors
 package codebook
 

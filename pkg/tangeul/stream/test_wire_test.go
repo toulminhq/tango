@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what testWire — the 1-word SPAN width stream unit tests encode and decode with
 package stream
 

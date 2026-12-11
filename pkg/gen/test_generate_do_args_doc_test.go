@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestGenerateDoArgsDoc — gen hands a KO document's named arguments/outputs to the host as toulmin.InSpec/OutSpec
 package gen
 

@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what TestArgValueExpr — string, int64/float64 number, bool, nil, ctx reference as toulmin.CtxRef (1 and 2 steps), object and array values render as Go expressions
 package gen
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestArgValueExpr(t *testing.T) {

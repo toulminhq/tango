@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=engine control=sequence
+//ff:func feature=tango type=engine control=sequence
 //ff:what TestMergeRuleSpecsRejectsConflict — equal same-name Specs merge, new names append, different same-name Specs conflict
 package eval
 
 import (
 	"testing"
 
-	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
+	"github.com/toulminhq/toulmingo/pkg/toulmin"
 )
 
 func TestMergeRuleSpecsRejectsConflict(t *testing.T) {

@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what supersedeAt — the source span of a supersede statement
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // supersedeAt returns the span of a supersede statement: its Line, Col, EndLine and EndCol.
 func supersedeAt(x ast.Supersede) ast.Span {

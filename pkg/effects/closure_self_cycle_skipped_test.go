@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=sequence
+//ff:func feature=tango type=analyzer control=sequence
 //ff:what TestClosureSelfCycleSkipped — a legacy case that runs itself is not walked; the endpoint's own do is listed
 package effects
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // TestClosureSelfCycleSkipped keeps the previous self-cycle fixture (a case

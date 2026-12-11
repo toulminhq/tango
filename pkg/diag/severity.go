@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Severity — how serious a diagnostic is: error (stops encode/check/gen) or warning (advisory)
 package diag
 

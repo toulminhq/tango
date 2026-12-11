@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what toList — the collected violations (each a diag.Diagnostic built by errAt) as a diag.List
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/diag"
+import "github.com/toulminhq/tango/pkg/diag"
 
 // toList returns errs as a diag.List. Every violation is built by errAt, so
 // each is a diag.Diagnostic.

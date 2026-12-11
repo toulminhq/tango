@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what textsOf — the strings of a list of TEXT Edge Ids, in order; an unknown Edge Id is an error
 package stream
 

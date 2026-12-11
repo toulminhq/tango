@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what TestRenderEndpointRun — tests renderEndpointRun for run-only (error return) and run-with-checks (results return) branches
 package gen
 
@@ -15,10 +15,10 @@ func TestRenderEndpointRun(t *testing.T) {
 		if !strings.Contains(out, "func RunOrder(ctx toulmin.Context) error {") {
 			t.Errorf("expected error-return signature: %q", out)
 		}
-		if !strings.Contains(out, "tangl.InitCompensation(ctx)") {
+		if !strings.Contains(out, "tango.InitCompensation(ctx)") {
 			t.Errorf("missing init compensation: %q", out)
 		}
-		if !strings.Contains(out, "tangl.CommitCompensation(ctx)") {
+		if !strings.Contains(out, "tango.CommitCompensation(ctx)") {
 			t.Errorf("missing commit compensation: %q", out)
 		}
 	})

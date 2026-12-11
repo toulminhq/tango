@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Level — a node's crisp reporting level (unset/fail/review)
 package ast
 

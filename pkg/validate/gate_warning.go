@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=validator control=selection
+//ff:func feature=tango type=validator control=selection
 //ff:what gateWarning — the advisory for one do statement's certainty gate outside (50%, 100%]
 package validate
 
 import (
-	"github.com/park-jun-woo/tangl/pkg/ast"
-	"github.com/park-jun-woo/tangl/pkg/diag"
+	"github.com/toulminhq/tango/pkg/ast"
+	"github.com/toulminhq/tango/pkg/diag"
 )
 
 // gateWarning returns the warning for e's certainty gate when it can never pass

@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=util control=sequence
-//ff:what FromError — recover the diagnostics carried by an error returned by tangl (a List or a Diagnostic)
+//ff:func feature=tango type=util control=sequence
+//ff:what FromError — recover the diagnostics carried by an error returned by tango (a List or a Diagnostic)
 package diag
 
 import "errors"

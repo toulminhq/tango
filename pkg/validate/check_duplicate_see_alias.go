@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
-//ff:what checkDuplicateSeeAlias — reports repeated tangl:See aliases
+//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:what checkDuplicateSeeAlias — reports repeated tango:See aliases
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkDuplicateSeeAlias reports every `see` alias declared more than once.
 func checkDuplicateSeeAlias(doc *ast.Document) []error {

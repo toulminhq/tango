@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence dimension=1
+//ff:func feature=tango type=codegen control=sequence dimension=1
 //ff:what TestQuoteGraphName — tests quoteGraphName formats a quoted subject.case string
 package gen
 

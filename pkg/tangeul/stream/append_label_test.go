@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what TestAppendLabel — a TEXT on the prefix and a LABEL on the body; a SPAN past the width records an error
 package stream
 

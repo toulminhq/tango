@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestBuildLabelMap — buildLabelMap groups label edges by src TID in order, erroring on an unknown Text
 package stream
 

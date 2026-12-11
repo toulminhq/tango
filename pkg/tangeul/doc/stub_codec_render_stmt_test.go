@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what stubCodec.RenderStmt — canned single-line and multi-line statements per section
 package doc
 

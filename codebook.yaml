@@ -1,6 +1,6 @@
 required:
   feature:
-    tangl: "TANGEUL markdown policy language: parser, codecs, validator, evaluator, codegen, effects, .geul stream"
+    tango: "TANGEUL markdown policy language: parser, codecs, validator, evaluator, codegen, effects, .geul stream"
     cli: "cobra command entrypoint"
   type:
     command: "cobra command entrypoint"

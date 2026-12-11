@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=sequence
+//ff:func feature=tango type=validator control=sequence
 //ff:what checkRunCycle — rejects circular case->case run cascade composition
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // checkRunCycle rejects a cyclic `run <case> when <node>` cascade graph
 // (case A running case B running ... case A).

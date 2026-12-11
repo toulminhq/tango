@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what TestApplySection — tests applySection dispatch for the Subject, See, Definitions, and Rules section success/error branches
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 func TestApplySection(t *testing.T) {
@@ -28,7 +28,7 @@ func TestApplySection(t *testing.T) {
 		if err == nil {
 			t.Fatal("expected an error for an empty Subject section")
 		}
-		if !strings.Contains(err.Error(), "tangl:Subject requires") {
+		if !strings.Contains(err.Error(), "tango:Subject requires") {
 			t.Errorf("expected Subject requires error, got %v", err)
 		}
 	})

@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what seeAt — the span of a See statement
 package registry
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // seeAt returns the span of See statement s.
 func seeAt(s ast.See) ast.Span {

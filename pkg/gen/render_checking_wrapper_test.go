@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence dimension=1
+//ff:func feature=tango type=codegen control=sequence dimension=1
 //ff:what TestRenderCheckingWrapper — tests renderCheckingWrapper emits the case rule func body (max verdict, results; panic on error)
 package gen
 
@@ -13,7 +13,7 @@ func TestRenderCheckingWrapper(t *testing.T) {
 	out := w.String()
 
 	want := "func checkOrderWrapper(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {\n" +
-		"\tv, results, err := tanglCaseVerdict(targetCaseGraph, ctx)\n" +
+		"\tv, results, err := tangoCaseVerdict(targetCaseGraph, ctx)\n" +
 		"\tif err != nil {\n" +
 		"\t\tpanic(err) // surfaced by the engine as this rule's Evaluate/Run error\n" +
 		"\t}\n" +

@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what renderRefKo — render an ast.Ref as `alias`.`name` or a bare `name` (the inverse of parseRefKo)
 package ko
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // renderRefKo renders a FUNC_REF back to its KO surface form: a qualified
 // `alias`.`name` when Alias is set, or a bare `name` otherwise. It is the exact

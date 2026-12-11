@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what nodeTexts — a rule node's `with` and `grounded on` strings from its F_WITH/F_GROUNDS lists
 package stream
 

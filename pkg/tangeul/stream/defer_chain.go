@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what deferChain — give the chain head at Supersedes[si] of case ci its Chain names from node Edge Ids
 package stream
 

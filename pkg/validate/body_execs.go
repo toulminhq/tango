@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what bodyExecs — every provides and internal body statement with its owner prefix, in document order
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // bodyExecs lists the execution statements of every provides endpoint body

@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what Registry — every loaded document in a multi-document checking graph, keyed by canonical path
 package registry
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // Registry holds every ast.Document reachable from a root document via
 // checking-alias See references, keyed by canonical absolute .geul path

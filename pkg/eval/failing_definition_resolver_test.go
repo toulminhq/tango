@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what failingDefinitionResolver — test DefinitionResolver returning a fixed error or a nil Spec
 package eval
 

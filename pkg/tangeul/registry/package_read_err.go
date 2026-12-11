@@ -1,5 +1,5 @@
-//ff:func feature=tangl type=util control=sequence
-//ff:what packageReadErr — why a referenced TANGL package cannot be used: its directory or one of its documents cannot be read
+//ff:func feature=tango type=util control=sequence
+//ff:what packageReadErr — why a referenced TANGO package cannot be used: its directory or one of its documents cannot be read
 package registry
 
 import "fmt"
@@ -7,7 +7,7 @@ import "fmt"
 // packageReadErr returns nil when every part of p was read, else the reason
 // (if-else, one level): the directory's read error, or the first problem of a
 // document that could not be read.
-func packageReadErr(p *tanglPackage) error {
+func packageReadErr(p *tangoPackage) error {
 	if p.Err != nil {
 		return p.Err
 	}

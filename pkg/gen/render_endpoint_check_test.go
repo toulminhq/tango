@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence dimension=1
+//ff:func feature=tango type=codegen control=sequence dimension=1
 //ff:what TestRenderEndpointCheck — tests renderEndpointCheck emits the check-endpoint function with guard and checks
 package gen
 
@@ -15,7 +15,7 @@ func TestRenderEndpointCheck(t *testing.T) {
 		if !strings.Contains(out, "func CheckOrder(ctx toulmin.Context) ([]toulmin.EvalResult, error) {") {
 			t.Errorf("missing function signature: %q", out)
 		}
-		if !strings.Contains(out, "tangl.Required(ctx,") {
+		if !strings.Contains(out, "tango.Required(ctx,") {
 			t.Errorf("missing required guard: %q", out)
 		}
 		if !strings.Contains(out, "caseAGraph.Evaluate(ctx)") {
@@ -30,7 +30,7 @@ func TestRenderEndpointCheck(t *testing.T) {
 		if !strings.Contains(out, "func CheckPlain(ctx toulmin.Context) ([]toulmin.EvalResult, error) {") {
 			t.Errorf("missing function signature: %q", out)
 		}
-		if strings.Contains(out, "tangl.Required") {
+		if strings.Contains(out, "tango.Required") {
 			t.Errorf("unexpected required guard: %q", out)
 		}
 	})

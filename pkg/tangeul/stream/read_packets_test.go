@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestReadPackets — readPackets classifies BODY records and rejects records outside the profile
 package stream
 

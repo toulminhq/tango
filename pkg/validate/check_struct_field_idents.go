@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2 pattern=error-collection
+//ff:func feature=tango type=validator control=iteration dimension=2 pattern=error-collection
 //ff:what checkStructFieldIdents — rejects struct Definition fields that become the same Go field name
 package validate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // checkStructFieldIdents rejects two fields of one struct Definition whose

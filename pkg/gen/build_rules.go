@@ -1,14 +1,14 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
-//ff:what buildRules — checks every tangl:Rules entry: a host function and well-formed `{…}` rule arguments
+//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:what buildRules — checks every tango:Rules entry: a host function and well-formed `{…}` rule arguments
 package gen
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
-// buildRules checks every tangl:Rules entry in document order. An entry is a
+// buildRules checks every tango:Rules entry in document order. An entry is a
 // host rule declaration that renders no code of its own (case nodes call its
 // function), but its `{…}` rule arguments, which flow into the nodes, are
 // checked (checkRuleArgs). An entry without a host function is an error.

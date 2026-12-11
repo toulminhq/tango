@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=parser control=sequence
+//ff:func feature=tango type=parser control=sequence
 //ff:what Parse — read a TANGEUL v0.3 markdown file and parse it into a Document
 package parser
 
 import (
 	"os"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // Parse reads the file at path and parses it into an ast.Document.

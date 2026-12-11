@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what decodeBody — decode a statement's NODE/LINK records and return them with the shared span
 package stream
 

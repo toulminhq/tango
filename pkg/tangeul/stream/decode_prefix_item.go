@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what decodePrefixItem — decode one statement-prefix TEXT record and register its Edge Id
 package stream
 

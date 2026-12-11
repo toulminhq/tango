@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what hcControlRaw — encode a Control packet as a rawPacket for handleControl tests
 package stream
 

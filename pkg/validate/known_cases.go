@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what knownCases — the case names an unqualified case reference may name: the document's own plus its package's
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // knownCases returns the case names an unqualified case reference of doc may
 // name: doc's own cases (caseNameSet) plus pkgCases, the cases of the other

@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=selection
+//ff:func feature=tango type=validator control=selection
 //ff:what definitionFieldsInvalid — whether a definition populates fields that its Kind does not allow
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // definitionFieldsInvalid reports whether d carries fields foreign to its Kind:
 // a const has no fields/strings/loader; a struct has no value/spec/strings/loader;

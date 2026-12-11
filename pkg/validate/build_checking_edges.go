@@ -1,8 +1,8 @@
-//ff:func feature=tangl type=validator control=iteration dimension=2
+//ff:func feature=tango type=validator control=iteration dimension=2
 //ff:what buildCheckingEdges — the case->case graph induced by checking clauses
 package validate
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // buildCheckingEdges returns, for every case, the list of target case names
 // referenced by its nodes' `checking <case>` clauses (document order).

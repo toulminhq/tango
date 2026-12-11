@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what importNames — a superset of the file-scope names gen's import block binds for doc
 package validate
 
 import (
 	"sort"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // importNames returns a sorted superset of gen.ImportNames(doc): the fixed

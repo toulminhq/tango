@@ -1,11 +1,11 @@
-//ff:func feature=tangl type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what CheckFuncs — checks every alias-qualified call against the referenced package's Funcs registry
 package gen
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
-// CheckFuncs reports every alias-qualified TANGL call that the referenced Go
-// package does not list in its Funcs registry. It checks tangl:Rules entries
+// CheckFuncs reports every alias-qualified TANGO call that the referenced Go
+// package does not list in its Funcs registry. It checks tango:Rules entries
 // and case nodes using an aliased function (the entry must be a rule and each
 // `{…}` argument name an `in:` name of its Usage) and the do statements of
 // provides and internal bodies (the entry must be a do, each argument name

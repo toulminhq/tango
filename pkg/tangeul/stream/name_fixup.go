@@ -1,4 +1,4 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what nameFixup — a deferred case-name reference (AST coordinate + the case TID that resolves it)
 package stream
 

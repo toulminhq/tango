@@ -1,14 +1,14 @@
 # 로케일 대응 시험 문서
 
-## tangl:주제
+## tango:주제
 - 이 문서는 `testdata` 의 `대응` 이다
 
-## tangl:참조
+## tango:참조
 - `정책` 은 `app/policy` 에서 참조한다
-- `expression` 은 `github.com/park-jun-woo/tanglstd/expression` 에서 참조한다
+- `expression` 은 `github.com/toulminhq/tangostd/expression` 에서 참조한다
 - `관리자` 은 `admin` 에서 참조한다
 
-## tangl:정의
+## tango:정의
 - `신용 기준` 은 650 을 뜻한다, 타입 `정책`.`Threshold`
 - `차단 목록` 은 ["203.0.113.7", "198.51.100.9"] 을 뜻한다
 - `파일 목록` 은 `JSON list` 을 "./blocked.json" 파일에서 읽는다
@@ -16,7 +16,7 @@
   - `연소득` 을 가진다, 타입 Currency
   - `신용점수` 를 가진다, 타입 Integer
 
-## tangl:규칙
+## tango:규칙
 - `신용 충분` 은 {value: 맥락["신용점수"], target: 650} 을 기준으로 하는 `expression`.`IsAtLeast` 쓰는 규칙이다
 - `IP 차단` 은 `차단 목록` 그리고 {ip: 맥락["request"]["ip"]} 을 기준으로 하는 `정책`.`IsIPBlocked` 쓰는 규칙이다
 - `소스에 없음` 은 `차단 목록` 을 기준으로 하는 `source-body` 를 근거로 하는 `정책`.`Lacks` 쓰는 규칙이다
@@ -25,7 +25,7 @@
 - `우선 2` 는 `정책`.`P2` 쓰는 규칙이다
 - `우선 3` 은 `정책`.`P3` 쓰는 규칙이다
 
-## tangl:사안
+## tango:사안
 - `접근 가능` 의 경우에
   1. `사용자` 는 필수다, 타입 Text
   2. `신용 충분` 은 일반 규칙이다
@@ -45,7 +45,7 @@
   3. `우선 3` 은 일반 규칙이다
   4. `우선 1` > `우선 2` > `우선 3` 순서로 배제한다
 
-## tangl:업무
+## tango:업무
 - `접근` 을 한다면
   1. `사용자` 는 필수다
   2. `정책`.`Load` 해서 {user: 맥락["user"], hash: 맥락["hash"]} 에 쓴다
@@ -55,7 +55,7 @@
   6. `관리자`.`관리 가능` 이면 `정책`.`Elevate` 한다
   7. `관리자`.`관리 가능` 이 아니면 `정책`.`Drop` 한다
 
-## tangl:내부
+## tango:내부
 - start 발생 시
   1. 한 번만 `정책`.`Boot` 한다
 - `정책`.`buttonPress` 발생 시

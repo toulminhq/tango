@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what supersedePacket — resolve one supersede edge's endpoints in its case into an EdgePacket
 package stream
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // supersedePacket resolves s's superseder and superseded through the pass-1

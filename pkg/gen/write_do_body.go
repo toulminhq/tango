@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=1
 //ff:what writeDoBody — writes a do func's body: each step in written order, each case judged once at its first reference
 package gen
 
@@ -10,7 +10,7 @@ import (
 // writeDoBody writes the statements of a do func
 // func(ctx toulmin.Context, specs toulmin.Specs) error for a provides or
 // internal body: each step in written order — an is-required declaration as a
-// tangl.Required check at its position, a do statement as a gated call
+// tango.Required check at its position, a do statement as a gated call
 // (writeDoStep). A condition case is judged once, at its first reference
 // (writeCaseJudgment), and its verdict variable is reused by every later do
 // naming it — even when a do in between changed ctx (which clears the toulmin

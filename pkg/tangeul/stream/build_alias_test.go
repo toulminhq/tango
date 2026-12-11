@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what TestBuildAlias — buildAlias resolves the package path from importedFrom, or leaves it empty without one
 package stream
 

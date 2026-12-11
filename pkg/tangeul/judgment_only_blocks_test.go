@@ -1,10 +1,10 @@
-//ff:func feature=tangl type=util control=iteration dimension=1
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what judgmentOnlyBlocks — test-only: a Doc's blocks without the provides do-statement blocks
 package tangeul
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/park-jun-woo/tangl/pkg/tangeul/doc"
+	"github.com/toulminhq/tango/pkg/tangeul/doc"
 )
 
 // judgmentOnlyBlocks returns blocks without the StmtBlocks of provides do

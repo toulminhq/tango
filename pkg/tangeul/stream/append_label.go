@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=sequence
+//ff:func feature=tango type=util control=sequence
 //ff:what appendLabel — add a TEXT for s to the prefix and a LABEL record (src → that TEXT) to the body
 package stream
 

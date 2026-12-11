@@ -1,8 +1,8 @@
-//ff:type feature=tangl type=model
+//ff:type feature=tango type=model
 //ff:what declaredName — one case, definition or rule name a document declares, with its kind and line
 package registry
 
-import "github.com/park-jun-woo/tangl/pkg/ast"
+import "github.com/toulminhq/tango/pkg/ast"
 
 // declaredName is one name a document declares in a package-wide namespace:
 // Kind is "case", "definition", "rule" or "endpoint", At the declared name's

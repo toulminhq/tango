@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=util control=selection
+//ff:func feature=tango type=util control=selection
 //ff:what GateOpFromAST — map an ast.Certainty.Op string to its toulmin.GateOp
 package codebook
 

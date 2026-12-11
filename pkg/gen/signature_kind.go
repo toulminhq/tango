@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=analyzer control=selection
+//ff:func feature=tango type=analyzer control=selection
 //ff:what signatureKind — classifies a function signature as a rule, a do, or invalid
 package gen
 

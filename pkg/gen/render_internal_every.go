@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what renderInternalEvery — writes an unexported ticker-driven runner executing its do statements once per tick
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/park-jun-woo/tangl/pkg/ast"
+	"github.com/toulminhq/tango/pkg/ast"
 )
 
 // renderInternalEvery writes an unexported ticker-driven runner for an
@@ -32,7 +32,7 @@ func renderInternalEvery(w *strings.Builder, subject string, in ast.Internal, id
 	fmt.Fprintln(w, "\tdefer ticker.Stop()")
 	fmt.Fprintln(w, "\tfor range ticker.C {")
 	if in.Until != "" {
-		fmt.Fprintf(w, "\t\tif v, _, err := tanglCaseVerdict(%sGraph, ctx); err == nil && v > 0 {\n", goIdent(in.Until))
+		fmt.Fprintf(w, "\t\tif v, _, err := tangoCaseVerdict(%sGraph, ctx); err == nil && v > 0 {\n", goIdent(in.Until))
 		fmt.Fprintln(w, "\t\t\treturn")
 		fmt.Fprintln(w, "\t\t}")
 	}

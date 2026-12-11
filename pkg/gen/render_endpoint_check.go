@@ -1,4 +1,4 @@
-//ff:func feature=tangl type=codegen control=sequence
+//ff:func feature=tango type=codegen control=sequence
 //ff:what renderEndpointCheck — writes a Provides check-only endpoint's pure Evaluate function
 package gen
 
